@@ -1,62 +1,62 @@
 {
   "Policies": {
-    "0d738b8dbf259a85d176381626d8bcf04f1319b5539aa9a9a363efc73d4d3fba": {
-      "SANs": [
-        "continuum-etcd-client",
-        "workload-whisper-qwen3-voxtral"
-      ],
-      "WorkloadSecretID": "apps/v1/Deployment/continuum-13d78c/workload-whisper-qwen3-voxtral"
-    },
-    "10a2265576c135aedcd427e3b66772a4ff4f4e65a9546771270d6b8cde45a715": {
-      "SANs": [
-        "continuum-etcd-client",
-        "workload-deepseek-ocr-2"
-      ],
-      "WorkloadSecretID": "apps/v1/Deployment/continuum-13d78c/workload-deepseek-ocr-2"
-    },
-    "2ca27d0c361dfe4e098a9d650f013729113d0fde3496612eaee959cd47e7b7dc": {
-      "SANs": [
-        "continuum-etcd-client",
-        "workload-glm-5-3-flash"
-      ],
-      "WorkloadSecretID": "apps/v1/Deployment/continuum-13d78c/workload-glm-5-3-flash"
-    },
-    "3ce42aa373d6bede62c11d8cd22a74f899af62c79da5d303f0adc4a3b1a37ac3": {
-      "SANs": [
-        "coordinator"
-      ],
-      "WorkloadSecretID": "apps/v1/StatefulSet/continuum-13d78c/coordinator",
-      "Role": "coordinator"
-    },
-    "69b8c49ca751575b9ef0128479932b53a63e38479e6aeed5b2e8319aa2a28457": {
-      "SANs": [
-        "root",
-        "secret-service",
-        "secret-service-internal.continuum-13d78c.svc.cluster.local",
-        "*.secret-service-headless.continuum-13d78c.svc.cluster.local"
-      ],
-      "WorkloadSecretID": "apps/v1/StatefulSet/continuum-13d78c/secret-service"
-    },
-    "76935b0a1e35bc078815c8439ecf9f8aab336e04c40c56fd4c6cffcd057804e8": {
+    "0a055a7ab616cef445682a35b3e877f4327e461084792805ff1230927d903be6": {
       "SANs": [
         "continuum-etcd-client",
         "workload-glm-5-3"
       ],
-      "WorkloadSecretID": "apps/v1/Deployment/continuum-13d78c/workload-glm-5-3"
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-c26fa4/workload-glm-5-3"
     },
-    "d1e6c4f1bf1388244d04d587d45913133ef9dfaaac5f1b2149823abf14226c19": {
+    "143eac8f6d930ff115740559f95e568b36426ece8820f22025992f49ff240219": {
+      "SANs": [
+        "coordinator"
+      ],
+      "WorkloadSecretID": "apps/v1/StatefulSet/continuum-c26fa4/coordinator",
+      "Role": "coordinator"
+    },
+    "149bba6298d9e25217140f07c7bf3071d0dfdc0de92dd6d35216bd7d471b55c9": {
+      "SANs": [
+        "continuum-etcd-client",
+        "workload-glm-5-3-flash"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-c26fa4/workload-glm-5-3-flash"
+    },
+    "2a6e65bb95db3dc0281a37db618e509a82f9dcd53fa6053df47503a850f61f55": {
+      "SANs": [
+        "continuum-etcd-client",
+        "workload-deepseek-ocr-2"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-c26fa4/workload-deepseek-ocr-2"
+    },
+    "5426a1e8f7600bc30baecdb83b3c411e1892941f194721435895fcb707aa1c28": {
       "SANs": [
         "continuum-etcd-client",
         "workload-gpt-oss-120b"
       ],
-      "WorkloadSecretID": "apps/v1/Deployment/continuum-13d78c/workload-gpt-oss-120b"
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-c26fa4/workload-gpt-oss-120b"
     },
-    "f095242202b4ff2549344ea9674601515e1eecaedd7cc6ae80ac8ac5e903b151": {
+    "65d6e5543dfc1071704d545fd671c374148b2db933b06371042083e6cf44033c": {
+      "SANs": [
+        "root",
+        "secret-service",
+        "secret-service-internal.continuum-c26fa4.svc.cluster.local",
+        "*.secret-service-headless.continuum-c26fa4.svc.cluster.local"
+      ],
+      "WorkloadSecretID": "apps/v1/StatefulSet/continuum-c26fa4/secret-service"
+    },
+    "9d64d89afacf2e59b2809f21235b807a9254168836b939651a19962ae66a8528": {
+      "SANs": [
+        "continuum-etcd-client",
+        "workload-whisper-qwen3-voxtral"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-c26fa4/workload-whisper-qwen3-voxtral"
+    },
+    "caa17f24f4698a41ff2dbf00496353cf0c3c79323b678f1dbd56315928f4cc61": {
       "SANs": [
         "continuum-etcd-client",
         "unstructured-api"
       ],
-      "WorkloadSecretID": "apps/v1/Deployment/continuum-13d78c/unstructured-api"
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-c26fa4/unstructured-api"
     }
   },
   "ReferenceValues": {
@@ -124,6 +124,6 @@
     ]
   },
   "SeedshareOwnerPubKeys": [
-    "3082020a02820201009eb7f023da4fd8ed56e6e1963e53d6434840259bcc2e9f90ce6414d9dac79be36fef1d542e188a5864b6bf4495534c53e5d29880bd053002957d5f80317e8da44a5aca09ab99c9d7ad7820d922b000488f51531e3ad4e981aaca1629cdec436ae55d8953605af919fa4e069610989d8ee146d8a55c89bb5166f98115721f881c955fb03a51bb5b7829da80a67f0ca75f659750ba91f07255b644b8814e7cacd85fdbf34c24933bd3ce61e4e1088ce388f28479ac983d5c7535e1e787c82686601a92c1bd0a2b2e0be549d55afba32392bb22e28f62b150d9dddd2e31b153e074713a739cd12aa4f66b2bf51c9910af6f2d56d470d906fd88b94f3e8942fcc68ad4a4b0d7809f611983ffba051951d2845f761948f9cd347f843dac3b3b4fd5b1cb0b42f6d663e548ee2bd8095f8e2547c462471dc129a21cf3b8913c12ca7f7edbee8b741d124b688a190e1c38402eb78199fc8648fb04580d87cca1c4d5194760eaf35fe66cc80b4c46627c065eae9a9478a3d2eb02d0c9dbe0fc5a4452427abf31648af76112f8c23d59f38e9319828a813f7447c1eda60847de41233628d1a0055e951329c412b59e96bef11159ad960d886fe6c4e78c58b11055c2539d38f8ac75bbae7af6b36de7df79864155872a7d9b518255283e1ac516dc35d7786d4347768dd69e68a248ccebf80f7dd57da1aea4c67fd64fba2cdae0fde74bf6430203010001"
+    "3082020a0282020100d96e9a06dae7812e230cd64d28de681664d43486de805fef2febf9d82eba6bdf033a3f52cf9887e371c903092c4d126e6d81093fcf3191081b1f7fe0f234ab5a89963db035117fdef7d1888fa6abf9048ae2d1b9092e19782b1eb817f99a18812ea37bd975c7f5c6c8950c09cf89159903b055212a26f794a36f6a7397c1a656e25c0def16ffa73c4eddc1bead0ba857afed2dbcf7201e3b164e02e3da2453d80e69a30e449ba0703d1a84930b8beb05aacd8b661544a140def656da7ca6acfdd63ee000e8e8d95a29ac41efdd5947f8fd6b6936e6ff2787888a3fbf6337510b260e5cbb4b7dd48f8fec0b80648fa6b5d4ee2547255d2a4c99929aa614720851affae79cd45fd1fbd6dd84c027ff6cd59466be133346c7d502148cd25683dc1a7ec25c3161083caecc5c16a315f39bc4ab8327a75362e6032739620afab2368a272b01db6f5d5484734d55c57b9c4a55a3fd905001d98ade280c0372ef8f21c26cbd9d46a0081f97bf0cfa443f295ea1f489ccae894b49a46c4da1ff5068eb919fb98fcedb76ebc5c2c00df10c3022036f2f74027533993be6465859bd0ba98958acb728a7e462a01914f6b82142179c14e36a5ba82b44aea0028c8b224444291f9246540062e9745dbda0275f7105e8fe0cb07faf4d889218a21ba39963647f550cdf05799efe3c81f7b944cee70a6ac80d822172eb67f60e3083d9e3ef91e90203010001"
   ]
 }
