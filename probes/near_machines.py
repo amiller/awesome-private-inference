@@ -25,6 +25,8 @@ import requests
 from cryptography import x509
 from cryptography.hazmat.primitives import serialization
 
+from probes import blobstore
+from probes.machine_facts import app_compose_facts, service_facts
 from probes.observations import _replace, _write_new, digest, new_run_id, utc_now
 from verifiers import dstack_tdx, near_ai, near_deployments
 
@@ -42,10 +44,7 @@ FETCH_ERRORS = (near_ai.FetchError, requests.RequestException, OSError, ValueErr
 
 
 def store(value) -> str:
-    path = EVIDENCE / f"{digest(value)}.json"
-    if not path.exists():
-        _write_new(path, value)
-    return str(path.relative_to(ROOT))
+    return str(blobstore.path(blobstore.put(value)).relative_to(ROOT))
 
 
 def sha256(text: str) -> str:
@@ -130,10 +129,14 @@ class Run:
                        "direct": {}, "findings": []}
         self.machines: dict[str, list] = {}
         self.logs: dict[str, list] = {}
+        self.composes: dict[str, str] = {}
+        self.files: dict[tuple, dict] = {}
         self.full: set = set()
 
     def add(self, m: dict, rec: dict) -> None:
         self.machines.setdefault(iid_of(m), []).append(rec)
+        if near_ai._tcb_info(m).get("app_compose"):
+            self.composes.setdefault(iid_of(m), near_ai._tcb_info(m)["app_compose"])
         if rec["compose_manager"]:
             self.logs.setdefault(iid_of(m), []).append((m["compose_manager_attestation"]["actions"],
                                                         rec["compose_manager"]["bound"]))
@@ -175,13 +178,38 @@ class Run:
         self.add(m, rec)
         return iid_of(m)
 
+    def deployment(self, d: dict) -> dict:
+        """A running deployment's compose file from the public repo, and the facts of the services it started."""
+        key = (d["commit"], d["file"])
+        if key not in self.files:
+            r = requests.get(near_deployments.RAW_URL.format(commit=d["commit"], file=d["file"]), timeout=30)
+            if r.status_code not in (200, 404):
+                r.raise_for_status()
+            self.files[key] = (r.status_code, r.content if r.status_code == 200 else None)
+        status, body = self.files[key]
+        out = {**d, "http_status": status}
+        if body is not None:
+            out.update(public_sha256=hashlib.sha256(body).hexdigest(), file_ref=store(body.decode()))
+            out["public_sha256_matches"] = out["public_sha256"] == d["file_sha256"]
+            if out["public_sha256_matches"]:
+                out.update(service_facts(body.decode(), d["services"]))
+        return out
+
+    def machine_facts(self, iid: str) -> dict:
+        compose = self.composes.get(iid)
+        running = {(d["file"], d["commit"], d["file_sha256"]): d for e in self.machines[iid]
+                   if e["compose_manager"] and e["compose_manager"]["bound"] for d in e["compose_manager"]["running"]}
+        return {"app_compose": compose and app_compose_facts(compose),
+                "deployments": [self.deployment(running[k]) for k in sorted(running, key=str)] if running else None}
+
     def finish(self, now: datetime) -> dict:
         run_id = self.record["run_id"]
         for iid, entries in self.machines.items():
             path = OUT / iid / "captures" / f"{run_id}.json"
             _write_new(path, {"run_id": run_id, "kind": self.record["kind"], "instance_id": iid,
                               "captured_at": self.record["started_at"],
-                              "label": entries[0]["identity"]["label"], "entries": entries})
+                              "label": entries[0]["identity"]["label"], "entries": entries,
+                              **({"machine_facts": self.machine_facts(iid)} if self.record["kind"] == "live" else {})})
             self.record["findings"] += update_actions(iid, self.logs.get(iid, []), self.record["started_at"],
                                                       str(path.relative_to(ROOT)), now)
         failed = [m for m, r in {**self.record["models"], **self.record["direct"]}.items() if r["status"] != "ok"]
@@ -248,7 +276,7 @@ def collect(api_key: str | None, now: datetime) -> dict:
     attested = [m for m in listing["models"] if m["metadata"].get("attestationSupported")]
     selected = [m["modelId"] for m in attested
                 if m["metadata"].get("ownedBy") == "nearai" and m["modelId"] not in EXCLUDED]
-    run.record.update(model_list_ref=store(listing), selected=selected, excluded=EXCLUDED,
+    run.record.update(model_list_ref=store(listing), selected=selected, excluded=EXCLUDED, api_key_sent=bool(api_key),
                       not_nearai={m["modelId"]: m["metadata"].get("ownedBy") for m in attested
                                   if m["metadata"].get("ownedBy") != "nearai"})
     for model in selected:
@@ -339,6 +367,8 @@ def facts(capture: dict) -> dict:
         if e["compose_manager"] and e["compose_manager"]["bound"]:
             for d in e["compose_manager"]["running"]:
                 add("running", f"{d['file']}@{d['commit']}:{d['file_sha256']}")
+    if capture.get("machine_facts"):
+        f["machine_facts_sha256"] = {digest(capture["machine_facts"])}
     if capture["kind"] == "live":
         f["models"] = {e["model"] for e in capture["entries"]}
         for m in f["models"]:

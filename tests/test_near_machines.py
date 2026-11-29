@@ -4,10 +4,13 @@ Replays the 11-20 GLM capture (cc796618 listed twice, compose-manager logs on ev
 entry). Transport and appraisal are stubbed; quotes and logs are the captured bytes.
 """
 import copy
+import hashlib
 import json
+from types import SimpleNamespace
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from probes import blobstore
 from probes import near_machines as nm
 from verifiers import near_ai
 from verifiers.common import AttestationReport
@@ -24,6 +27,8 @@ def _setup(monkeypatch, tmp_path, fetch, nonce=None):
     monkeypatch.setattr(nm, "EVIDENCE", tmp_path / "evidence")
     monkeypatch.setattr(nm, "ROOT", tmp_path)
     monkeypatch.setattr(nm, "DIRECT_UNTIL", date(2000, 1, 1))
+    monkeypatch.setattr(blobstore, "BLOBS", tmp_path / "data" / "blobs")
+    monkeypatch.setattr(nm.requests, "get", lambda url, timeout: SimpleNamespace(status_code=404, content=b""))
     models = ["z-ai/glm-5.3-flash", "Qwen/Qwen3.8-27B"]
     monkeypatch.setattr(nm, "get_json", lambda url, **p: {"total": 2, "models": [
         {"modelId": m, "metadata": {"attestationSupported": True, "ownedBy": "nearai"}} for m in models]})
@@ -92,3 +97,29 @@ def test_pruned_log_keeps_every_archived_action(monkeypatch, tmp_path):
     # 11-06, 11-07 and the twin are within 6 days of `now` but absent from the pruned log
     assert findings == [{"kind": "actions_missing_within_retention", "instance_id": "m",
                          "sha256": sorted(nm.digest(a) for a in (long_log[5], long_log[6], twin))}]
+
+
+def test_live_capture_records_machine_facts(monkeypatch, tmp_path):
+    """The measured compose-manager compose and each bound running deployment become per-machine facts."""
+    capture = _capture()
+    _setup(monkeypatch, tmp_path, lambda *a: copy.deepcopy(capture), nonce=capture["nonce"])
+    nm.main([])
+    iid = capture["model_attestations"][0]["info"]["instance_id"]
+    cap = json.loads(next((tmp_path / "near-machines" / iid / "captures").glob("*.json")).read_text())
+    facts = cap["machine_facts"]
+    assert "/run/docker.sock" in facts["app_compose"]["socket_access"]["compose-manager"]
+    assert facts["deployments"] and all(d["http_status"] == 404 for d in facts["deployments"])
+    assert "machine_facts_sha256" in nm.facts(cap)
+
+    compose = "services:\n  engine:\n    image: vllm@sha256:" + "ab" * 32 + \
+              "\n    volumes: ['/var/run:/var/run']\n  other:\n    build: .\n"
+    monkeypatch.setattr(nm.requests, "get", lambda url, timeout: SimpleNamespace(
+        status_code=200, content=compose.encode()))
+    run = nm.Run("live", "t", "r")
+    d = {"file": "f.yaml", "commit": "c", "tag": "v", "services": ["engine"],
+         "file_sha256": hashlib.sha256(compose.encode()).hexdigest()}
+    out = run.deployment(d)
+    assert out["public_sha256_matches"] and out["images"] == {"engine": "vllm@sha256:" + "ab" * 32}
+    assert out["socket_access"] == {"engine": ["/run/docker.sock", "/run/dstack.sock", "/run/tappd.sock"]}
+    run.files.clear()
+    assert "images" not in run.deployment({**d, "file_sha256": "00" * 32})
