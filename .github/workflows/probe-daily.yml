@@ -71,6 +71,13 @@ jobs:
           fi
           python -m probes.collect $FLAGS
 
+      - name: Place NEAR certificate keys in Certificate Transparency
+        # Own step so a Cert Spotter or NEAR outage shows as a failed step without blocking the snapshot.
+        continue-on-error: true
+        run: |
+          source .venv/bin/activate
+          python -m verifiers.near_ct --write
+
       - name: Capture reference publications and weekly catalogs
         env:
           NEAR_API_KEY: ${{ secrets.NEAR_API_KEY }}
@@ -113,7 +120,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshots/ data/latest.json data/quality.json data/observations/ data/continuity/ data/references/ docs/
+          git add data/snapshots/ data/latest.json data/quality.json data/observations/ data/continuity/ data/references/ data/near-ct/ data/near-ct-keys-seen.json docs/
           if ! git diff --staged --quiet; then
             git commit -m "ci: refresh snapshot + dashboard [skip ci]"
             git push
