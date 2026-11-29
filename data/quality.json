@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T21:16:58.664542Z",
+  "generated_at": "2026-11-29T21:38:09.036957Z",
   "window": {
     "first": "2026-04-21",
     "last": "2026-11-29",
@@ -171,6 +171,23 @@
     },
     {
       "provider": "near-ai",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "shape": "tdx+gpu",
+      "status": "invalid",
+      "proven": 8,
+      "required": 11,
+      "missing": [
+        "backend_attested",
+        "compose_hash_committed",
+        "tee_boot_config"
+      ],
+      "version_identity": "content-hash",
+      "version_source": "control-plane",
+      "error": null,
+      "hidden_layers": []
+    },
+    {
+      "provider": "near-ai",
       "model": "openai/gpt-oss-120b",
       "shape": "retired",
       "status": "unreachable",
@@ -186,25 +203,17 @@
       "provider": "near-ai",
       "model": "z-ai/glm-5.3-flash",
       "shape": "tdx+gpu",
-      "status": "unreachable",
-      "proven": 0,
+      "status": "invalid",
+      "proven": 8,
       "required": 11,
       "missing": [
         "backend_attested",
         "compose_hash_committed",
-        "event_log_replayed",
-        "gpu_attested",
-        "key_derives_to_address",
-        "nonce_bound",
-        "report_data_binds_key",
-        "tcb_current",
-        "tdx_verified",
-        "tee_boot_config",
-        "tee_debug_disabled"
+        "tee_boot_config"
       ],
       "version_identity": "content-hash",
       "version_source": "control-plane",
-      "error": "model_attestations entries need distinct instance ids",
+      "error": null,
       "hidden_layers": []
     },
     {
@@ -360,10 +369,10 @@
     }
   ],
   "coverage_summary": {
-    "invalid": 5,
+    "invalid": 7,
     "verified": 2,
     "not_checked": 4,
-    "unreachable": 7,
+    "unreachable": 6,
     "partial": 1
   },
   "unmeasurable_providers": [
@@ -397,10 +406,10 @@
     }
   },
   "density": {
-    "published_cells": 532,
-    "carrying_signal": 92,
-    "dashes": 440,
-    "signal_fraction": 0.173
+    "published_cells": 560,
+    "carrying_signal": 114,
+    "dashes": 446,
+    "signal_fraction": 0.204
   },
   "hidden_layer_targets": [],
   "cadence": [
