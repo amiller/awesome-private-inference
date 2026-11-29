@@ -68,7 +68,7 @@ def _replay(monkeypatch, *, evidence=None, host=None, tcb_status="UpToDate", arc
             return SimpleNamespace(status=tcb_status, advisory_ids=["INTEL-SA-01192"]
                                    if tcb_status == "OutOfDate" else [])
     monkeypatch.setattr(aci.dstack_tdx, "dcap_verify", _tcb)
-    monkeypatch.setattr(aci, "_sessions_carry_evidence", lambda base: (True, "1/1"))
+    monkeypatch.setattr(aci, "_sessions_carry_evidence", lambda base: (True, "1/1", []))
 
     class ArchiveResponse:
         headers = {"Content-Length": str(OS_IMAGE_FIXTURE.stat().st_size)}

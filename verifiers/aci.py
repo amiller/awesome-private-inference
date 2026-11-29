@@ -211,14 +211,14 @@ def _os_image_is_production(os_image_hash: str) -> bool:
     return not json.loads(metadata)["is_dev"]
 
 
-def _sessions_carry_evidence(base: str) -> tuple[bool, str]:
+def _sessions_carry_evidence(base: str) -> tuple[bool, str, list]:
     """§8.1 keeps `evidence.digest` on list entries, so one request tells us whether
     any adapter publishes sessions no client can deep-audit (§9.2 steps 2 and 4)."""
     sessions = requests.get(f"{base}/v1/aci/sessions", timeout=60).json()["sessions"]
     missing = [s["verifier_id"] for s in sessions if not (s.get("evidence") or {}).get("digest")]
     counts = {v: missing.count(v) for v in sorted(set(missing))}
     return not missing, f"{len(sessions) - len(missing)}/{len(sessions)} with evidence" + (
-        f"; missing: {counts}" if counts else "")
+        f"; missing: {counts}" if counts else ""), sessions
 
 
 def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
@@ -287,7 +287,7 @@ def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
     app_compose = json.loads(evidence["app_compose"])
     tee_only = _tee_only_domains(app_compose["docker_compose_file"])
 
-    sessions_ok, sessions_note = _sessions_carry_evidence(base)
+    sessions_ok, sessions_note, sessions = _sessions_carry_evidence(base)
     catalog = requests.get(f"{base}/v1/models", timeout=60).json()
 
     archive_status = "not_checked"
@@ -342,6 +342,8 @@ def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
         "vm_config": evidence["vm_config"],
         "source_provenance": attestation.get("source_provenance"),
         "appraisal": {"verified": tdx_verified, "body": body},
+        "sessions_source": f"{base}/v1/aci/sessions",
+        "sessions": sessions,
     }
     raw_evidence.update(public_compose_preimage(evidence["app_compose"]))
     if checked_ok:
