@@ -106,7 +106,8 @@ def test_live_capture_records_machine_facts(monkeypatch, tmp_path):
     nm.main([])
     iid = capture["model_attestations"][0]["info"]["instance_id"]
     cap = json.loads(next((tmp_path / "near-machines" / iid / "captures").glob("*.json")).read_text())
-    facts = cap["machine_facts"]
+    facts = json.loads((tmp_path / "near-machines" / iid / "facts" / f"{cap['machine_facts']['sha256']}.json")
+                       .read_text())
     assert "/run/docker.sock" in facts["app_compose"]["socket_access"]["compose-manager"]
     assert facts["deployments"] and all(d["http_status"] == 404 for d in facts["deployments"])
     assert "machine_facts_sha256" in nm.facts(cap)
@@ -123,3 +124,19 @@ def test_live_capture_records_machine_facts(monkeypatch, tmp_path):
     assert out["socket_access"] == {"engine": ["/run/docker.sock", "/run/dstack.sock", "/run/tappd.sock"]}
     run.files.clear()
     assert "images" not in run.deployment({**d, "file_sha256": "00" * 32})
+
+
+def test_a_failed_compose_file_fetch_keeps_captures_and_actions(monkeypatch, tmp_path):
+    """Facts come after the archive: a GitHub 500 must not cost the day's deployment log."""
+    capture = _capture()
+    _setup(monkeypatch, tmp_path, lambda *a: copy.deepcopy(capture), nonce=capture["nonce"])
+
+    def fail(url, timeout):
+        return SimpleNamespace(status_code=500, raise_for_status=lambda: (_ for _ in ()).throw(
+            nm.requests.HTTPError("500 Server Error")))
+    monkeypatch.setattr(nm.requests, "get", fail)
+    assert nm.main([]) == 1
+    iid = capture["model_attestations"][0]["info"]["instance_id"]
+    assert any(a["bound"] for a in _actions(tmp_path, iid))
+    run = json.loads(next((tmp_path / "near-machines" / "runs").glob("*.json")).read_text())
+    assert f"machine_facts:{iid}" in run["failed"] and "500" in run["machine_facts"][iid]["error"]

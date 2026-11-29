@@ -196,23 +196,37 @@ class Run:
         return out
 
     def machine_facts(self, iid: str) -> dict:
-        compose = self.composes.get(iid)
-        running = {(d["file"], d["commit"], d["file_sha256"]): d for e in self.machines[iid]
-                   if e["compose_manager"] and e["compose_manager"]["bound"] for d in e["compose_manager"]["running"]}
-        return {"app_compose": compose and app_compose_facts(compose),
-                "deployments": [self.deployment(running[k]) for k in sorted(running, key=str)] if running else None}
+        """Written to <instance>/facts/<sha256>.json; an error is recorded and fails the run."""
+        try:
+            compose = self.composes.get(iid)
+            running = {(d["file"], d["commit"], d["file_sha256"]): d for e in self.machines[iid]
+                       if e["compose_manager"] and e["compose_manager"]["bound"]
+                       for d in e["compose_manager"]["running"]}
+            f = {"app_compose": compose and app_compose_facts(compose),
+                 "deployments": [self.deployment(running[k]) for k in sorted(running, key=str)] if running else None}
+        except Exception as exc:  # recorded and fails the run; the capture and actions are still written
+            return {"error": f"{type(exc).__name__}: {exc}"}
+        h = digest(f)
+        path = OUT / iid / "facts" / f"{h}.json"
+        if not path.exists():
+            _write_new(path, f)
+        return {"sha256": h}
 
     def finish(self, now: datetime) -> dict:
-        run_id = self.record["run_id"]
+        run_id, live = self.record["run_id"], self.record["kind"] == "live"
         for iid, entries in self.machines.items():
             path = OUT / iid / "captures" / f"{run_id}.json"
+            mf = self.machine_facts(iid) if live else None
             _write_new(path, {"run_id": run_id, "kind": self.record["kind"], "instance_id": iid,
                               "captured_at": self.record["started_at"],
                               "label": entries[0]["identity"]["label"], "entries": entries,
-                              **({"machine_facts": self.machine_facts(iid)} if self.record["kind"] == "live" else {})})
+                              **({"machine_facts": mf} if live else {})})
             self.record["findings"] += update_actions(iid, self.logs.get(iid, []), self.record["started_at"],
                                                       str(path.relative_to(ROOT)), now)
+            if live:
+                self.record.setdefault("machine_facts", {})[iid] = mf
         failed = [m for m, r in {**self.record["models"], **self.record["direct"]}.items() if r["status"] != "ok"]
+        failed += [f"machine_facts:{iid}" for iid, mf in self.record.get("machine_facts", {}).items() if "error" in mf]
         self.record.update(finished_at=utc_now(), status="failed" if failed else "ok", failed=failed)
         _write_new(OUT / "runs" / f"{run_id}.json", self.record)
         derive()
@@ -367,8 +381,8 @@ def facts(capture: dict) -> dict:
         if e["compose_manager"] and e["compose_manager"]["bound"]:
             for d in e["compose_manager"]["running"]:
                 add("running", f"{d['file']}@{d['commit']}:{d['file_sha256']}")
-    if capture.get("machine_facts"):
-        f["machine_facts_sha256"] = {digest(capture["machine_facts"])}
+    if "sha256" in capture.get("machine_facts", {}):
+        f["machine_facts_sha256"] = {capture["machine_facts"]["sha256"]}
     if capture["kind"] == "live":
         f["models"] = {e["model"] for e in capture["entries"]}
         for m in f["models"]:

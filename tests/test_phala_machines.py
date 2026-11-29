@@ -106,3 +106,14 @@ def test_an_unfetchable_session_is_recorded_and_fails_the_run(monkeypatch, tmp_p
     bad = next(r for r in run["sessions"] if r["session_id"] == sid)
     assert bad["status"] == "fetch_failed" and bad["http_status"] == 401
     assert sum(r["status"] == "ok" for r in run["sessions"]) == 3
+
+
+def test_unreadable_evidence_is_recorded_and_the_rest_archived(monkeypatch, tmp_path):
+    sid = LIST["sessions"][2]["session_id"]
+    _setup(monkeypatch, tmp_path, lambda s: (200, {**_session(s), "evidence": {"data": "nope"}}) if s == sid
+           else (200, _session(s)))
+    assert pm.main([]) == 1
+    run = json.loads(next((tmp_path / "phala-machines" / "runs").glob("*.json")).read_text())
+    bad = next(r for r in run["sessions"] if r["session_id"] == sid)
+    assert bad["status"] == "error" and "base64 JSON data URL" in bad["error"]
+    assert sum(r["status"] == "ok" for r in run["sessions"]) == 3

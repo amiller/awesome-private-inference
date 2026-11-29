@@ -6,8 +6,8 @@ check it: SHA256(evidence) equals the list's digest, SHA256(app_compose) equals 
 compose hash, and the event log replays to the quote with app-id and compose-hash
 events naming the same app and compose. No DCAP or on-chain check is run here.
 
-A non-200 is recorded as that session's fact for the day and fails the run, as does
-a failed check; nothing is retried.
+A non-200 is recorded as that session's fact for the day and fails the run, as do a
+failed check and an error reading the evidence; nothing is retried.
 
     python -m probes.phala_machines
 """
@@ -88,13 +88,16 @@ def capture(listed: dict) -> dict:
     rec["http_status"] = r.status_code
     if r.status_code != 200:
         return {**rec, "status": "fetch_failed", "error": r.text[:300]}
-    session = r.json()
-    raw = evidence_bytes(session)
-    rec["evidence_ref"] = archive(raw)
-    rec["session_ref"] = blobstore.store({**session, "evidence": {
-        k: v for k, v in session["evidence"].items() if k != "data"}})
-    rec["identity"], rec["checks"] = check(raw, listed, session)
-    f = facts(raw)
+    try:
+        session = r.json()
+        raw = evidence_bytes(session)
+        rec["evidence_ref"] = archive(raw)
+        rec["session_ref"] = blobstore.store({**session, "evidence": {
+            k: v for k, v in session["evidence"].items() if k != "data"}})
+        rec["identity"], rec["checks"] = check(raw, listed, session)
+        f = facts(raw)
+    except Exception as exc:  # recorded and fails the run; the other sessions are still archived
+        return {**rec, "status": "error", "error": f"{type(exc).__name__}: {exc}"}
     rec["facts_sha256"] = sha256(blobstore.encode(f))
     path = OUT / rec["identity"]["app_id"] / "facts" / f"{rec['facts_sha256']}.json"
     if not path.exists():
@@ -131,7 +134,7 @@ def collect() -> dict:
 def group(recs: list[dict]) -> dict:
     out: dict = {}
     for r in recs:
-        if "identity" in r:
+        if "facts_sha256" in r:
             out.setdefault((r["identity"]["app_id"], r["identity"]["instance_id"]), []).append(r)
     return out
 
