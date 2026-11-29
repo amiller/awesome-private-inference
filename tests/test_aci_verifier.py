@@ -103,7 +103,7 @@ configs:
             aci.ArchiveTooLarge("cap")))
     else:
         monkeypatch.setattr(aci, "_os_image_is_production", lambda value: True)
-    monkeypatch.setattr(aci, "_sessions_carry_evidence", lambda value: (True, "1/1"))
+    monkeypatch.setattr(aci, "_sessions_carry_evidence", lambda value: (True, "1/1", []))
     return aci.verify("", "", host)
 
 

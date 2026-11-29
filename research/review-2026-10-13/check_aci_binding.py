@@ -61,7 +61,7 @@ def main():
              patch.object(aci, "quote_body", return_value=quote_body), \
              patch.object(aci, "is_verified", return_value=True), \
              patch.object(aci, "_os_image_is_production", return_value=True), \
-             patch.object(aci, "_sessions_carry_evidence", return_value=(True, "mock")):
+             patch.object(aci, "_sessions_carry_evidence", return_value=(True, "mock", [])):
             result = aci.verify("", "", host)
         print(json.dumps({"revision": REV, "offline_mock_only": True,
                           "authenticated_quote_reportdata": quote_body["reportdata"],
