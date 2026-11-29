@@ -1,6 +1,36 @@
 {
-  "captures": 8,
-  "changes": [],
+  "captures": 9,
+  "changes": [
+    {
+      "at": "2026-11-29T21:41:47.702274Z",
+      "field": "running",
+      "new": [
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@0a51138ef3ec104706c40a53dab0c3bcea75d7b3:b2d8b87cf185ff809f662ce276c2487da852e9903fe5fe0f0dbc3980af49f4ba",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@0eb5c6d9f0842af579e24e39d661ede0ed79e440:a2d3f073aa2f01864bb8eac72ba1f4292ad8391aebdc28e29b84fe8cde48afab",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@5ba5a5bb92b7b1bbbe72fe9b7a8fbaec729627a1:afe6a626b91b8c18d9b8addd22fc50aabfcc7824b488f635b72af96c5a324e5a",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@7e8e1aba17ba2e358c29049925d59a4fe40f2ee5:0844864e1ba1b477cd0e57a1f98e01bbfef9f3dd535e3b8bbbacf2cac97a570f",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@8f97e8f22db8a32b915b7b59702fc09635a8ac24:dac8e7bd277ba8f6dbf51201a859374f956e92d2546637e17c73608911e65bf4",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@d36548db2486f91cc527792ea0c735068eede5de:d76413cd231a4e871a515e4fa829c6510a374fe335e77fae3ea5a6dccf783909",
+        "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml@b0f89e4538bdb623abe2216c4d30f0f60c1950cf:83b9d335a771fcca1d9dd4e48acbc292fe2c79f7b085ff143833123d1fc44391",
+        "prod/sage.yaml@92a67a08fca81e86cb27a5626bfc26df6e8b52c5:1a8a0aa79ff15ca319b0f6ea9d133adab4d06d531429d94cdc2f259cf873e9d4",
+        "prod/util-empty-volume.yaml@b6c59d58bdd1dad2ab22f8bd1de2d7f8c7160f18:b07ef648048f9f7a83ebd689c4c85c7407ec41b13748c9c61ffee15087b7e15a"
+      ],
+      "old": [
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@0a51138ef3ec104706c40a53dab0c3bcea75d7b3:b2d8b87cf185ff809f662ce276c2487da852e9903fe5fe0f0dbc3980af49f4ba",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@0eb5c6d9f0842af579e24e39d661ede0ed79e440:a2d3f073aa2f01864bb8eac72ba1f4292ad8391aebdc28e29b84fe8cde48afab",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@5ba5a5bb92b7b1bbbe72fe9b7a8fbaec729627a1:afe6a626b91b8c18d9b8addd22fc50aabfcc7824b488f635b72af96c5a324e5a",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@7e8e1aba17ba2e358c29049925d59a4fe40f2ee5:0844864e1ba1b477cd0e57a1f98e01bbfef9f3dd535e3b8bbbacf2cac97a570f",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@8f97e8f22db8a32b915b7b59702fc09635a8ac24:dac8e7bd277ba8f6dbf51201a859374f956e92d2546637e17c73608911e65bf4",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@d36548db2486f91cc527792ea0c735068eede5de:d76413cd231a4e871a515e4fa829c6510a374fe335e77fae3ea5a6dccf783909",
+        "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml@30fbba879f83dcd046f1b5e5f47c827e57dfdc1c:0faf0a037c662094be342a5c128fc531bc0145c869e27dc55bab7b1192d605e6",
+        "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml@cdc7ce7d1ec28e93d28aef60b305eb9331261631:ddd3773b7fac6b85c9697b7b54085c6e8e23340d73d41fefa40e94daa9976fce",
+        "prod/pack-small-models.yaml@2a23eb9c0503d730cb87bf65628a08e0ee8f74b0:f4916294365d6ee89143de1a4838625b96ccc1b682812a19a8642ff857058cf4",
+        "prod/pack-small-models.yaml@fb9cf6b578a45f4a0993e1b13778d31ef9d838a9:b6eeef7569051d07578968f852d57edeec4ddecbb72e1930e03def3add6dec5e",
+        "prod/sage.yaml@92a67a08fca81e86cb27a5626bfc26df6e8b52c5:1a8a0aa79ff15ca319b0f6ea9d133adab4d06d531429d94cdc2f259cf873e9d4"
+      ],
+      "run_id": "20261129T214147.702283Z-c1b16cc9b0d4"
+    }
+  ],
   "deploy_actions": [
     {
       "action": "compose_up",
@@ -2565,10 +2595,84 @@
       "bound": true,
       "sha256": "43791ba9eb496e24a71cbbbe56048c66675a863cb0af1aafec8cef4a53c1756b",
       "timestamp": "2026-11-24T18:33:00.430932142+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "b6c59d58bdd1dad2ab22f8bd1de2d7f8c7160f18",
+      "file": "prod/util-empty-volume.yaml",
+      "file_sha256": "b07ef648048f9f7a83ebd689c4c85c7407ec41b13748c9c61ffee15087b7e15a",
+      "services": [
+        "empty-volume"
+      ],
+      "sha256": "0c2de6e47501065a81fb719e2e146e6f09e9575780dfb911af5c516679413fc8",
+      "tag": "v0.0.644",
+      "timestamp": "2026-11-24T21:40:53.886430216+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "b0f89e4538bdb623abe2216c4d30f0f60c1950cf",
+      "file": "prod/DeepSeek-V4.1-Flash-1017-vLLM-DEP8-Abliterated.yaml",
+      "file_sha256": "7e583319caaf70dc6d327053054d788d9e4fb8c74a754a46f385976b9196ddd7",
+      "services": [
+        "proxy-dsv41",
+        "proxy-dsv41-abliterated"
+      ],
+      "sha256": "b34f94d47a2da1d7f03e91071746576bf82024ae7587111a7bfa927fdf3936a6",
+      "tag": "b0f89e4538bdb623abe2216c4d30f0f60c1950cf",
+      "timestamp": "2026-11-25T04:45:50.967083135+00:00"
+    },
+    {
+      "action": "compose_down",
+      "bound": true,
+      "commit": "30fbba879f83dcd046f1b5e5f47c827e57dfdc1c",
+      "file": "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml",
+      "services": [
+        "model-proxy-registrar"
+      ],
+      "sha256": "d5c0abc5386d4a3ce84c4ac71699ad2462f51f9923026d865d0f9f4a014f77de",
+      "tag": "30fbba879f83dcd046f1b5e5f47c827e57dfdc1c",
+      "timestamp": "2026-11-25T07:27:16.356910979+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "b0f89e4538bdb623abe2216c4d30f0f60c1950cf",
+      "file": "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml",
+      "file_sha256": "83b9d335a771fcca1d9dd4e48acbc292fe2c79f7b085ff143833123d1fc44391",
+      "services": [
+        "proxy-dsv41",
+        "proxy-dsv41-abliterated",
+        "model-proxy-registrar"
+      ],
+      "sha256": "37c1ca8aafa25e4ab8540910d939298625bbcdef07622798dd92f23cd853091b",
+      "tag": "b0f89e4538bdb623abe2216c4d30f0f60c1950cf",
+      "timestamp": "2026-11-25T07:55:26.687223336+00:00"
+    },
+    {
+      "action": "docker_restart",
+      "bound": true,
+      "container": "nginx",
+      "sha256": "29849d59807d7c71ea1ceffefeabafa2941840383d39e1b595af7d4631cf961b",
+      "timestamp": "2026-11-25T08:03:50.749325008+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "b0f89e4538bdb623abe2216c4d30f0f60c1950cf",
+      "file": "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml",
+      "file_sha256": "83b9d335a771fcca1d9dd4e48acbc292fe2c79f7b085ff143833123d1fc44391",
+      "services": [
+        "otelcol-contrib"
+      ],
+      "sha256": "9566b059b57af7f8f23bc1c634dda6b8fc266d7133a0a81462f90889dd430015",
+      "tag": "b0f89e4538bdb623abe2216c4d30f0f60c1950cf",
+      "timestamp": "2026-11-25T08:26:23.869599622+00:00"
     }
   ],
   "first_seen": "2026-11-22T15:41:45.000000Z",
   "instance_id": "7bb9af0ac5b0e22dde3903218f58e56f743164a1",
   "label": "gpu04",
-  "last_seen": "2026-11-24T19:36:28.124043Z"
+  "last_seen": "2026-11-29T21:41:47.702274Z"
 }

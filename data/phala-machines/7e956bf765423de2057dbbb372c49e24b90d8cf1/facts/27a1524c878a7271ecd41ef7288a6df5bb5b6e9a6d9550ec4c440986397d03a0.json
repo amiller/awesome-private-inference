@@ -1,0 +1,67 @@
+{
+  "app_compose": {
+    "allowed_envs": [
+      "TOKEN",
+      "CERTBOT_EMAIL",
+      "CLOUDFLARE_API_TOKEN"
+    ],
+    "builds_in_vm": [],
+    "compose_hash": "ce752b44aaeeed0c5a45634928b10a929629a2d1f5320c86c4a51a02088fba2e",
+    "dstack_envs": [],
+    "gateway_enabled": true,
+    "images": {
+      "alloy-cvm-runtime": "grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
+      "cvm-log-collector": "ghcr.io/phala-network/cvm-log-collector:v0.1.0@sha256:6f29b15de629b1517b72f843aed20029d49d5b2d4bf43ecf2461f24341ddef82",
+      "dstack-ingress-qwen3-8-27b": "ghcr.io/dstack-tee/dstack-ingress:2.8@sha256:60e682449534715a2f2e5b72326ca4229209c8e26c931c6f34d27e02200ac086",
+      "haproxy-qwen3-8-27b": "haproxy:3.4.8-alpine@sha256:8aa6458a9d22a8364a2d2ee9ce93de0cc4a2789e3cf63f0b44adc972863724d7",
+      "model-downloader-qwen3-8-27b": "ghcr.io/phala-network/sglang:phala-v0.5.23-1@sha256:fdf817319f25ec54ce6e84113337117f24f2dbf694b8e519e017bcbed86bc9e6",
+      "model-downloader-qwen3-8-27b-uncensored-lora": "ghcr.io/phala-network/sglang:phala-v0.5.23-1@sha256:fdf817319f25ec54ce6e84113337117f24f2dbf694b8e519e017bcbed86bc9e6",
+      "phala-inference-guard-qwen3-8-27b": "ghcr.io/phala-network/phala-inference-guard:v0.12.41@sha256:e72d0402412fb8fb9192e675ff0f54bc3741d6f9b62d4a96632cc12f68ef260d",
+      "sglang-qwen3-8-27b": "ghcr.io/phala-network/sglang:phala-v0.5.23-1@sha256:fdf817319f25ec54ce6e84113337117f24f2dbf694b8e519e017bcbed86bc9e6"
+    },
+    "images_from_env": [],
+    "images_without_digest": [],
+    "kms_enabled": true,
+    "local_key_provider_enabled": false,
+    "no_instance_id": false,
+    "privileged": [
+      "phala-inference-guard-qwen3-8-27b",
+      "sglang-qwen3-8-27b"
+    ],
+    "public_logs": false,
+    "public_sysinfo": true,
+    "script_sha256": {
+      "pre_launch_script": "c452d7122315255914858880fa3d7931f965f57d04631ead4b7164736bcd0765"
+    },
+    "socket_access": {
+      "dstack-ingress-qwen3-8-27b": [
+        "/run/dstack.sock",
+        "/run/tappd.sock"
+      ],
+      "phala-inference-guard-qwen3-8-27b": [
+        "/run/dstack.sock"
+      ]
+    }
+  },
+  "os_image_hash": "4771a29e03e93f0e2d5e37174cd8bb1112942c9689deb36b16c5df9e183d8623",
+  "vm_config": {
+    "cpu_count": 24,
+    "host_share_mode": "9p",
+    "hotplug_off": true,
+    "hugepages": false,
+    "image": "dstack-0.6.5",
+    "memory_size": 206158430208,
+    "num_gpus": 1,
+    "num_nvswitches": 0,
+    "os_image_hash": "4771a29e03e93f0e2d5e37174cd8bb1112942c9689deb36b16c5df9e183d8623",
+    "ovmf_variant": "pre202505",
+    "pci_hole64_size": 1125899906842624,
+    "qemu_version": "9.2.1",
+    "spec_version": 1,
+    "tdx_attestation_variant": "lite",
+    "tdx_measurement": {
+      "checksum_file": "Y2E5ZjFhYzJmZjI1MDk2ZjAzNjNmODU0NTBkYzdkYjU4YzJkYzI3MGMyNzE5OGQ3OTBjMGUzMGVhYmQwMWM4YyAgb3ZtZi5mZAo2Zjg4Nzg4ZGRmMTNiZTcxYmIzOWVmMzFiYWZlZDk2MTA0NjRmYjgyNDVhMGQwZmYwMjFhOTdkNDdhOTkxZTk2ICBiekltYWdlCjYzMjA3YmRlOTc0MDA1MDg3ZWZiYzdkNGM3NzcxZDljMWQ3M2VkY2M3NDI1ZmIwMmY0ODhkOGZmYzA1ZTdhZjEgIGluaXRyYW1mcy5jcGlvLmd6CjkwZjRlNDkzM2VlZjUxZDRjNDE5ZDJjNDEwMDFjN2RmYjJiMTAxNDY2ODE4Yzk5NDIxYjdmYWVhM2ZiMTU5ZmMgIG1ldGFkYXRhLmpzb24KNGMwZWI0NTUyMDU4ZmFhNjRjYmQyMmM2NzY2NGI3MTEyODdjMWExNjVlZGFiY2U4YWJhZGM3YTVmMjdiZTE4ZiAgbWVhc3VyZW1lbnQudGR4LmNib3IKMjY5YjdmZjcxOTQyMjcyMmE2NTRiYjMwNzMyYmQ2ZmYzYWViODNiMDc5MWM3YWQ2YjVlZTMxMzdhMzJjZDdkZSAgbWVhc3VyZW1lbnQuc25wLmNib3IKMDNhZjgwMzE0ODZjNTYwZWUzYjllMDA0M2U3ODgyNTJiNGEzZTYyYjU0NTAwNzViMzdlYjM1M2ZhZDQzYTllNiAgbWVhc3VyZW1lbnQuZ2NwLmNib3IKZmJmNDFmYjFjODZkNzlhZDhiYzQ3OTU4MTU5MmFmY2RkMWVjZjM3OWIwZTE1YTI4ZDU5MTFiOWY2YzE4NzE4ZSAgbWVhc3VyZW1lbnQuYXdzLmNib3IKMDU3NjcxYzI0ZWE1ZmZhOTViNjgzNzNiMjU4NTNiZWJkYzQzYzNjMjE2YTEzM2RjNDIwNjYwMmVmY2ViYTQ1NyAgbWVhc3VyZW1lbnQuYXdzLnJlcGxheS5qc29uCg==",
+      "measurement": "o2d2ZXJzaW9uBGVpbWFnZaRnY21kbGluZXkBQ2NvbnNvbGU9dHR5UzAgaW5pdD0vaW5pdCBwYW5pYz0xIG5ldC5pZm5hbWVzPTAgYmlvc2Rldm5hbWU9MCBtY2U9b2ZmIG9vcHM9cGFuaWMgcGNpPW5vZWFybHkgcmFuZG9tLnRydXN0X2NwdT15IHJhbmRvbS50cnVzdF9ib290bG9hZGVyPW4gdHNjPXJlbGlhYmxlIG5vLWt2bWNsb2NrIHN5c3RlbWQuZ3B0X2F1dG89MCBzeXN0ZW1kLmltcG9ydF9jcmVkZW50aWFscz1ubyBkc3RhY2sucm9vdGZzX2hhc2g9YzkwOTJjZjc0NjE1NWE4NWZhNmU5MDczN2I1NTY0MTY4NGYzYWY3ZmM5ZDk2MDI2NzkwY2UzZmFiNjI3ZjA3MCBkc3RhY2sucm9vdGZzX3NpemU9NjA1NzMyODY0c2tlcm5lbF9hdXRoZW50aWNvZGVYMNwPDviRItmusJtCieV6kdmOMENHe7esAd7ZwC4P5A2Xo6027nQbljm41kyFkwy91XgYa2VybmVsX2hlYWRlcl9ub3JtYWxpemVk9W1pbml0cmRfc2hhMzg0WDDFClav7d2hf1sFguKAuyx+vYNueVod8pRoBqPC/Df8tVSHTqGoanPnVm/7btSkrr5kdGR2ZqNkb3ZtZmlwcmUyMDI1MDVkbXJ0ZKJrc2luZ2xlX3Bhc3NYMIO68ASgbIP2Nx1NnhnIux6tc0unaW5W1rUicQETlKbyTv7MJ687XB2kFZTb+nBul2h0d29fcGFzc1gwKmdDJ8UCGNuogAZrNJuNVZ10ntaNzjP9ZRwYSod9CEsHqeWDdnp61doT7ZHe7CtwZnRkX2hvYkyAEAkEAAYJAgsCEBA="
+    }
+  }
+}

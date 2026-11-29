@@ -1,5 +1,5 @@
 {
-  "captures": 8,
+  "captures": 9,
   "changes": [
     {
       "at": "2026-11-19T21:32:19.000000Z",
@@ -205,6 +205,21 @@
         "prod/glm-5.3-flash-vllm-pd2x2.yaml@df023e50e85f7b7024e6d2c77e23e5f64636f4c2:b293e27a110083d437934040a46913f59269ed9ea822583691a4614acfc31317"
       ],
       "run_id": "20261124T193628.124058Z-7a120d62fb2b"
+    },
+    {
+      "at": "2026-11-29T21:41:47.702274Z",
+      "field": "running",
+      "new": [
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@0a51138ef3ec104706c40a53dab0c3bcea75d7b3:b2d8b87cf185ff809f662ce276c2487da852e9903fe5fe0f0dbc3980af49f4ba",
+        "prod/glm-5.3-flash-vllm-pd2x2.yaml@c3598d4005c80c797139e66800dd11bddae09431:654a53d14dfb5226fd5060c088dc027c61049fb5ad953b94429ce47bdd7a8b63"
+      ],
+      "old": [
+        "prod/GLM-5.3-Flash-SGL-TP2x4-W4AFP8-V12Q8.yaml@30fbba879f83dcd046f1b5e5f47c827e57dfdc1c:589665319589566bc3a9fd6ece1e068bd07f131604e3399cda4581e548759f9f",
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@0a51138ef3ec104706c40a53dab0c3bcea75d7b3:b2d8b87cf185ff809f662ce276c2487da852e9903fe5fe0f0dbc3980af49f4ba",
+        "prod/glm-5.3-flash-vllm-pd2x2.yaml@d45e789e317b2e9754bbc86c4e6e8523631b6574:97497715ad13822fd7bd6469722e7dc13ac4d85ce4c27261a458593cfbaa7df8",
+        "prod/glm-5.3-flash-vllm-pd2x2.yaml@df023e50e85f7b7024e6d2c77e23e5f64636f4c2:b293e27a110083d437934040a46913f59269ed9ea822583691a4614acfc31317"
+      ],
+      "run_id": "20261129T214147.702283Z-c1b16cc9b0d4"
     }
   ],
   "deploy_actions": [
@@ -4386,10 +4401,96 @@
       "sha256": "c5ab1117c46c0619d66d7d09fe240b07c650c88bad9e80299f92a32d86e1ba51",
       "tag": "d45e789e317b2e9754bbc86c4e6e8523631b6574",
       "timestamp": "2026-11-24T19:30:06.918698682+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "d45e789e317b2e9754bbc86c4e6e8523631b6574",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "97497715ad13822fd7bd6469722e7dc13ac4d85ce4c27261a458593cfbaa7df8",
+      "services": [
+        "otelcol-contrib"
+      ],
+      "sha256": "62b62521914250abbdfb1ed55ffa926413d1a62999d122562760082d2a2ce078",
+      "tag": "d45e789e317b2e9754bbc86c4e6e8523631b6574",
+      "timestamp": "2026-11-25T07:00:28.880840440+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "c3598d4005c80c797139e66800dd11bddae09431",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "654a53d14dfb5226fd5060c088dc027c61049fb5ad953b94429ce47bdd7a8b63",
+      "services": [
+        "model-vllm-glm53-a-prefill0",
+        "model-vllm-glm53-a-prefill1",
+        "model-vllm-glm53-a-decode0",
+        "model-vllm-glm53-a-decode1",
+        "model-vllm-glm53-b-prefill0",
+        "model-vllm-glm53-b-prefill1",
+        "model-vllm-glm53-b-decode0",
+        "model-vllm-glm53-b-decode1",
+        "pd-router-glm53-a",
+        "pd-router-glm53-b",
+        "proxy-glm53",
+        "otelcol-contrib"
+      ],
+      "sha256": "2a5ee9bcbc21a0930b544446ba2234fd5109e6dff0478b91ca5ccc78b625af05",
+      "tag": "c3598d4005c80c797139e66800dd11bddae09431",
+      "timestamp": "2026-11-27T04:41:25.423551570+00:00"
+    },
+    {
+      "action": "compose_down",
+      "bound": true,
+      "commit": "c3598d4005c80c797139e66800dd11bddae09431",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "services": [
+        "model-proxy-registrar"
+      ],
+      "sha256": "f8749bd2c7773adac78294029e97020ef03fdce43708c2d580a8f35f44de028e",
+      "tag": "c3598d4005c80c797139e66800dd11bddae09431",
+      "timestamp": "2026-11-27T04:46:01.822500286+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "c3598d4005c80c797139e66800dd11bddae09431",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "654a53d14dfb5226fd5060c088dc027c61049fb5ad953b94429ce47bdd7a8b63",
+      "services": [
+        "model-vllm-glm53-a-prefill0",
+        "model-vllm-glm53-a-prefill1",
+        "model-vllm-glm53-a-decode0",
+        "model-vllm-glm53-a-decode1",
+        "model-vllm-glm53-b-prefill0",
+        "model-vllm-glm53-b-prefill1",
+        "model-vllm-glm53-b-decode0",
+        "model-vllm-glm53-b-decode1",
+        "pd-router-glm53-a",
+        "pd-router-glm53-b",
+        "proxy-glm53",
+        "otelcol-contrib"
+      ],
+      "sha256": "130165db3efb401f40a81630a20f7ac43a5d0e7a8673dc03e364dd2a699637c2",
+      "tag": "c3598d4005c80c797139e66800dd11bddae09431",
+      "timestamp": "2026-11-27T05:02:47.955235069+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "c3598d4005c80c797139e66800dd11bddae09431",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "654a53d14dfb5226fd5060c088dc027c61049fb5ad953b94429ce47bdd7a8b63",
+      "services": [
+        "model-proxy-registrar"
+      ],
+      "sha256": "c95f86ea5ae25843a5ffd63b0b31ea37c8026a06b3d3f29ad8b5e50f38e27b14",
+      "tag": "c3598d4005c80c797139e66800dd11bddae09431",
+      "timestamp": "2026-11-27T05:36:44.620272237+00:00"
     }
   ],
   "first_seen": "2026-11-17T21:45:37.000000Z",
   "instance_id": "19aea1693533dc2d529db03e3f725f20bde8d66d",
   "label": "gpu03",
-  "last_seen": "2026-11-24T19:36:28.124043Z"
+  "last_seen": "2026-11-29T21:41:47.702274Z"
 }

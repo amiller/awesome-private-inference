@@ -1,0 +1,102 @@
+{
+  "app_compose": {
+    "allowed_envs": [
+      "BEARER_TOKEN",
+      "CM_MIN_TAG_AGE_HOURS",
+      "SLACK_WEBHOOK_URL",
+      "CERTBOT_EMAIL",
+      "CLOUDFLARE_API_TOKEN",
+      "DOCKER_REGISTRY_USER",
+      "DOCKER_REGISTRY_TOKEN",
+      "LAUNCHER_CHANNEL",
+      "DD_API_KEY",
+      "HUGGING_FACE_HUB_TOKEN",
+      "PROXY_TOKEN",
+      "ENV",
+      "HOST_IP",
+      "DD_HOSTNAME",
+      "HOSTNAME",
+      "MONITORING_INGEST_TOKEN",
+      "CVM_NAME",
+      "CVM_HOST"
+    ],
+    "builds_in_vm": [],
+    "compose_hash": "edabf8039210336d90fe966dfc4e48216551dfd8b05d54e96d3f3f0e0da850d4",
+    "dstack_envs": [],
+    "gateway_enabled": false,
+    "images": {
+      "certbot": "certbot/dns-cloudflare@sha256:742dbd2e61c8709b930712c38958386c3cb3928e09eeb1f1e490600c127e2edb",
+      "certbot-init": "certbot/dns-cloudflare@sha256:742dbd2e61c8709b930712c38958386c3cb3928e09eeb1f1e490600c127e2edb",
+      "compose-manager": "${COMPOSE_MANAGER_IMAGE:-nearaidev/compose-manager@sha256:ae4332fdb0bfccf6410bc153a58d0b72a596a989cbb98fd5b6461fe32e079814}",
+      "compose-manager-launcher": "nearaidev/compose-manager-launcher@sha256:69055bd12da3d2f065768a8551e73750f095662212beb4190f3c16859cd7dd9b",
+      "otelcol-management": "${OTELCOL_MANAGEMENT_IMAGE:-nearaidev/compose-manager-otelcol@sha256:ac9b349081fc86413c2e25b44558daa14e8b33669f9e50fc0fec92dc77ce768a}"
+    },
+    "images_from_env": [
+      "compose-manager",
+      "otelcol-management"
+    ],
+    "images_without_digest": [],
+    "kms_enabled": true,
+    "local_key_provider_enabled": false,
+    "no_instance_id": false,
+    "privileged": [],
+    "public_logs": false,
+    "public_sysinfo": true,
+    "script_sha256": {
+      "pre_launch_script": "5b0160625f2849d5f827917d51acb252940c5511bd5c2e7614391051da8bd420"
+    },
+    "socket_access": {
+      "compose-manager": [
+        "/run/docker.sock",
+        "/run/dstack.sock"
+      ],
+      "compose-manager-launcher": [
+        "/run/docker.sock"
+      ],
+      "otelcol-management": [
+        "/run/docker.sock",
+        "/run/dstack.sock",
+        "/run/tappd.sock"
+      ]
+    }
+  },
+  "deployments": [
+    {
+      "builds_in_vm": [],
+      "commit": "b0f89e4538bdb623abe2216c4d30f0f60c1950cf",
+      "file": "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml",
+      "file_ref": "data/blobs/b2/b2c55e0991d4f422832e5d9480916b5755d43f092cdcb867694704d388193553.json.gz",
+      "file_sha256": "83b9d335a771fcca1d9dd4e48acbc292fe2c79f7b085ff143833123d1fc44391",
+      "http_status": 200,
+      "images": {
+        "model-proxy-registrar": "curlimages/curl@sha256:d94d07ba9e7d6de898b6d96c1a072f6f8266c687af78a74f380087a0addf5d17",
+        "otelcol-contrib": "otel/opentelemetry-collector-contrib@sha256:85ac41c2db88d0df9bd6145e608a3cb023f5d8443868adbfbbf66efb51087917",
+        "proxy-dsv41": "nearaidev/vllm-proxy-rs@sha256:ed8537214f2c5cc5e3fba237c480162af9c298ee60a9b3cbdb68ba2c346d7bb4",
+        "proxy-dsv41-abliterated": "nearaidev/vllm-proxy-rs@sha256:ed8537214f2c5cc5e3fba237c480162af9c298ee60a9b3cbdb68ba2c346d7bb4"
+      },
+      "images_from_env": [],
+      "images_without_digest": [],
+      "privileged": [
+        "proxy-dsv41",
+        "proxy-dsv41-abliterated"
+      ],
+      "public_sha256": "83b9d335a771fcca1d9dd4e48acbc292fe2c79f7b085ff143833123d1fc44391",
+      "public_sha256_matches": true,
+      "services": [
+        "proxy-dsv41",
+        "proxy-dsv41-abliterated",
+        "model-proxy-registrar",
+        "otelcol-contrib"
+      ],
+      "socket_access": {
+        "proxy-dsv41": [
+          "/run/dstack.sock"
+        ],
+        "proxy-dsv41-abliterated": [
+          "/run/dstack.sock"
+        ]
+      },
+      "tag": "b0f89e4538bdb623abe2216c4d30f0f60c1950cf"
+    }
+  ]
+}

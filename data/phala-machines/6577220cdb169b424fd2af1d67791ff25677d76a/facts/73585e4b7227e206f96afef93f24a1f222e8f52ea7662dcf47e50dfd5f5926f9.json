@@ -1,0 +1,101 @@
+{
+  "app_compose": {
+    "allowed_envs": [
+      "CERTBOT_EMAIL",
+      "CLOUDFLARE_API_TOKEN",
+      "TOKEN"
+    ],
+    "builds_in_vm": [],
+    "compose_hash": "be47982462a6afc4ad532cb7e2743fe90b915e4dd848a5464cba5e77dce8cb39",
+    "dstack_envs": [],
+    "gateway_enabled": false,
+    "images": {
+      "alloy-cvm-runtime": "offline.invalid/ccimage/alloy@sha256:036800bc67a8f8eca152238d299639c0c20071d6ec4d2ac1c5b53d057c342c96",
+      "ccbr-broker": "offline.invalid/ccimage/serving@sha256:da041889fb6f201ab37e740786a19a813dc82b80c13f3ab29dd58735a0ab9cd9",
+      "cvm-log-collector": "offline.invalid/ccimage/cvm-log-collector@sha256:4120eb522572f065e0cf7dfdaae70a134327b21442c07280449b1771431313e5",
+      "dstack-ingress": "offline.invalid/ccimage/ingress@sha256:4fb7383256c0d1e791f195478f9d049952f9da0536af4f5e064c1763c3e1d1e6",
+      "engine-watch": "offline.invalid/ccimage/serving@sha256:da041889fb6f201ab37e740786a19a813dc82b80c13f3ab29dd58735a0ab9cd9",
+      "gpu-exporter": "offline.invalid/ccimage/gpu-exporter@sha256:69185a87848679bf6f7a3849796508cbccb09664c02620b6934ef948ab59098c",
+      "haproxy": "offline.invalid/ccimage/haproxy@sha256:ded27daa35d143118104c6c72a9a29ffe7533d6916b95aba0bf3b8e6e9b2b658",
+      "node-exporter": "offline.invalid/ccimage/node-exporter@sha256:48161f90fe49e858c67c5b1e9362c87e2c06882dd16bc3bbe5f2699fcd7a1cf1",
+      "phala-inference-guard": "offline.invalid/ccimage/pig@sha256:169c139900059b1cfd0523fd10876b84b3c6a7530cddf387341b4e1da23b2e0b",
+      "sglang": "offline.invalid/ccimage/serving@sha256:da041889fb6f201ab37e740786a19a813dc82b80c13f3ab29dd58735a0ab9cd9"
+    },
+    "images_from_env": [],
+    "images_without_digest": [],
+    "kms_enabled": true,
+    "local_key_provider_enabled": false,
+    "no_instance_id": false,
+    "privileged": [
+      "ccbr-broker",
+      "engine-watch",
+      "phala-inference-guard"
+    ],
+    "public_logs": false,
+    "public_sysinfo": true,
+    "script_sha256": {
+      "init_script": "b7b84960af42c146d9cb98c74aaedf1e54a644502967b0f727b0da335011b0fd",
+      "pre_launch_script": "60beeac98be5b459cc1a9b30fba9ee169e82441c140605830e0345b6b7f9a23c"
+    },
+    "socket_access": {
+      "dstack-ingress": [
+        "/run/dstack.sock",
+        "/run/tappd.sock"
+      ],
+      "engine-watch": [
+        "/run/docker.sock"
+      ],
+      "node-exporter": [
+        "/run/docker.sock",
+        "/run/dstack.sock",
+        "/run/tappd.sock"
+      ],
+      "phala-inference-guard": [
+        "/run/dstack.sock"
+      ],
+      "sglang": [
+        "/run/dstack.sock"
+      ]
+    }
+  },
+  "os_image_hash": "38a6f97b60e47eb9d68c13246bbd872e83fb9b39d178b4e0d3091285cd07b572",
+  "vm_config": {
+    "cpu_count": 192,
+    "extra_root_devices": [
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint",
+      "endpoint"
+    ],
+    "host_share_mode": "9p",
+    "hotplug_off": true,
+    "hugepages": false,
+    "image": "dstack-0.6.3",
+    "memory_size": 549755813888,
+    "num_gpus": 8,
+    "num_nvswitches": 0,
+    "os_image_hash": "38a6f97b60e47eb9d68c13246bbd872e83fb9b39d178b4e0d3091285cd07b572",
+    "ovmf_variant": "pre202505",
+    "pci_hole64_size": 8796093022208,
+    "qemu_version": "10.1.0",
+    "spec_version": 1,
+    "tdx_attestation_variant": "lite",
+    "tdx_measurement": {
+      "checksum_file": "Y2E5ZjFhYzJmZjI1MDk2ZjAzNjNmODU0NTBkYzdkYjU4YzJkYzI3MGMyNzE5OGQ3OTBjMGUzMGVhYmQwMWM4YyAgb3ZtZi5mZApjYTBiZjVmNzIyZWZmMWEzYTZlNTA3YWYyNTg0YmQ2MDdjMDZjNGNhYzFmNmIzYzQ5MzJmYjIyMmVhM2QxNTBjICBiekltYWdlCmFjOWQ3MGZkYmQ2OTY1OWRmODM1NDQ1MjcxYmFmYWEzNTFkMTgxNTQ4ZTcxOTFlZDJjMDE4YWZmZjg2MTA4YTEgIGluaXRyYW1mcy5jcGlvLmd6CjQyNTQ3MzczNzZkNzE0ZTU5YjhkODE3NGJiYzViMTFlZWFmNGVlMzY2YWZiNjYyNjYyNGVlNGUyZDg4MDY0ZjQgIG1ldGFkYXRhLmpzb24KOTQ5YzUwMWFjNmRlZGUzNTM5ZGJlY2RmZTczMGEyZDI2ZGViNTM3NTdhYzE0ZGYxMjYyZWNkZmUyNzJlYzU4MCAgbWVhc3VyZW1lbnQudGR4LmNib3IKMTJlZGRhOTllYWJiNGYyNGU5NDc4NDJjOTdjNGE5YzYyNWI0Y2YzZDE3MzM0ZDM3MzdhZjBjYmQyNzVjZDRkMyAgbWVhc3VyZW1lbnQuc25wLmNib3IKOTZjMDNlYzJlMTFhOGQwZmU0ZTE5Y2Q5ZTVkMjIyYzVmOTM0MTRlZTg4NzZjM2JmMzBlMjEwZWNjYTkyNThmYyAgbWVhc3VyZW1lbnQuZ2NwLmNib3IKNmViNTY2ZGY2YThkYTdiZTc0MDIyZGQzYjk3OWI1MTI3ZWZhMmQ4N2JiMTRkODUzM2YzNGUwZGM2NDBhNWMyMSAgbWVhc3VyZW1lbnQuYXdzLmNib3IKYjMyN2M2M2FjNWI2MDdjNzZkOGU3ZDEwNzllNGRlY2Y2M2ZlYTQ2YjdmMDhlZTcyMTkyMDFiODIwN2M4YTkwOSAgbWVhc3VyZW1lbnQuYXdzLnJlcGxheS5qc29uCg==",
+      "measurement": "o2d2ZXJzaW9uBGVpbWFnZaRnY21kbGluZXkBQ2NvbnNvbGU9dHR5UzAgaW5pdD0vaW5pdCBwYW5pYz0xIG5ldC5pZm5hbWVzPTAgYmlvc2Rldm5hbWU9MCBtY2U9b2ZmIG9vcHM9cGFuaWMgcGNpPW5vZWFybHkgcmFuZG9tLnRydXN0X2NwdT15IHJhbmRvbS50cnVzdF9ib290bG9hZGVyPW4gdHNjPXJlbGlhYmxlIG5vLWt2bWNsb2NrIHN5c3RlbWQuZ3B0X2F1dG89MCBzeXN0ZW1kLmltcG9ydF9jcmVkZW50aWFscz1ubyBkc3RhY2sucm9vdGZzX2hhc2g9MjJhN2I3ZGFjMTczZDk3NDc3OTFiMWY2OTE2NzAyZWMwN2ViMzYwYzU5ZGU4YWIxYTcxM2U5OGVmZDBkNjBmNCBkc3RhY2sucm9vdGZzX3NpemU9NjA1NTMyMTYwc2tlcm5lbF9hdXRoZW50aWNvZGVYMLzP2pkUpSWngizInJvG9hpPn9+5tsP0+ZbDh6FUJaKAUh+fN9Q+8P47qBwELK2WWngYa2VybmVsX2hlYWRlcl9ub3JtYWxpemVk9W1pbml0cmRfc2hhMzg0WDAaMKwYorbBMh6gSYo07VMPguylYDyk75GgvuvxIej5FA/j/dfvPBOlN6Ltl4d8K/RkdGR2ZqNkb3ZtZmlwcmUyMDI1MDVkbXJ0ZKJrc2luZ2xlX3Bhc3NYMIO68ASgbIP2Nx1NnhnIux6tc0unaW5W1rUicQETlKbyTv7MJ687XB2kFZTb+nBul2h0d29fcGFzc1gwKmdDJ8UCGNuogAZrNJuNVZ10ntaNzjP9ZRwYSod9CEsHqeWDdnp61doT7ZHe7CtwZnRkX2hvYkyAEAkEAAYJAgsCEBA="
+    }
+  }
+}

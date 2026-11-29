@@ -1,0 +1,784 @@
+{
+  "captured_at": "2026-11-29T21:41:47.702274Z",
+  "entries": [
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": true,
+              "commit": "a15342105237019baf62d7b1c82a70cc19f4f4f8",
+              "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+              "file_sha256": "a509edf733e54a3cb433c0b5d910d2df8fddd0dcbda0dc87424b7ae4257eefe4",
+              "first_seen": "2026-11-15T20:51:08.327023+00:00",
+              "public_sha256_matches": true,
+              "services": [
+                "hicache-cuda-host-probe-gpu23"
+              ],
+              "tag": "gpu23-glm53-hicache-prefetch-probe-r8"
+            },
+            {
+              "aged": true,
+              "commit": "77a6ca71d94e49aa64dcdc97ac1757abec857f85",
+              "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+              "file_sha256": "dab6a4a4bd927136b20851908dce43ea2f5e245906beb850324200c621219b42",
+              "first_seen": "2026-11-15T20:51:08.327023+00:00",
+              "public_sha256_matches": true,
+              "services": [
+                "hicache-host-exporter",
+                "dcgm-glm53-gpu23-bench",
+                "otelcol-contrib"
+              ],
+              "tag": "gpu23-glm53-hicache-r3"
+            },
+            {
+              "aged": false,
+              "commit": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522",
+              "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+              "file_sha256": "a95548b1b15f1d143dcda5c9a841eec226b1509a5513d920fe8ccf20509ff499",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "otelcol-contrib"
+              ],
+              "tag": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522"
+            },
+            {
+              "aged": false,
+              "commit": "f7f20827b688265e02ff2cc5f8a72943dbc3252f",
+              "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+              "file_sha256": "17110b7a52ea6816b72613febc8cb37a61f2fd025b89a8cf6f7760ab1973ea0e",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-prefill1",
+                "model-vllm-glm53-a-decode0",
+                "model-vllm-glm53-a-decode1",
+                "pd-router-glm53-a",
+                "model-proxy-registrar"
+              ],
+              "tag": "f7f20827b688265e02ff2cc5f8a72943dbc3252f"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "cc796618bcd5a6b22907d8de7ac414a968d6a1aa",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "7584c75976fc1e0a267860ee9294b72e567e6bb6fff7dceaa57380fb7c941387",
+          "666e374d32bd60fc0a53ef403daa198a5127a66b61928e206e1b96b71f499cda",
+          "456c23304149a511fe0546377ea88ef646454965aa793a5849073ed7f8eae51f",
+          "de919ac63cc696ba5448ca26afea39d6a0a81d9a80a54731b1a47a024c950e6e",
+          "3d8b6bb04d656e0c79d179d16a5b3145356149b2b628070e481d120ea10ce28a",
+          "a8f070aca751ac39e87555b60876c2bab2269822a82c2eafdc673b235dcbd240",
+          "1999c0df6b922770bf708ae2fc13ca5f7b57c80a4a3f8be1ed8afcdd7b837c8c",
+          "f8c0a09d6a875acd17a654e75fafb4dd8ad4526f4de77409f90b697411c30d61",
+          "c1b80682cdcd3dd55fd0a5a597c2cde09693c501597970c4523e346b881cfef9",
+          "5ffcac5ec7d2bbe662094e533fbd8ac6d74ca58bf1f7ebf985e632f2a954305f",
+          "b41db7387cf6a71b991bae58a2359c0c87746ac21856029bdc67b74e54bfc36e",
+          "7c3d8faeaee32f13a48433f1f7a346a4b661cf56dd3fb9a507e57b5a25bd9ac8",
+          "aa14bd8bb30ec248ef2f8a3d1ab77d234afa09fe6adf6321c5052368855ef336",
+          "3a31f7657356c478e70fead018c2a1533717e094c29e07ed6e92fe4c9121273a",
+          "31d79efe4a40d6fde9c4d6b6b6c0649d7a1f871c10ae2bbe0bca4be6fb5581de",
+          "10d1f6335f35fd63ca9e7286b81ba69373fce6411a93d1a173df35ba2135b497",
+          "83fd35158414ba03971d088d0a45dc309c4704ceafee51b0e3cb0057b305bac5",
+          "53a550b519011da9244b73b55a99700c1ce8cdc5af6d3dd3c82a05e50937377b",
+          "7d0f62dca98388684c1231de693a76b12e6f93f0dde5bd9bd7ae49b752a27bb7",
+          "6baf97061607e93f9af2afc2af437c34ec74105cc738a891f6969fcee792b08e",
+          "51fd1e5fb8cbb5f3e35166a81ba10366d1f3d65e9295a1f51180659dbcb540f3",
+          "db5606df58904a391bc0c927ad17549b2d411931712c2666409fe32ed07c824e",
+          "4c42ce0a2eb2a7b3c8deab8a9fc1d2bc5d8b09dc0ad686752101c6ce7b315318",
+          "7a8cf140e3dac8a7dfe5f8b2dde28101c0be2e2f3a3b6b864d0de8aa084f1a2e",
+          "63e00211a1437a112807fcc2b2fff1a5f9c42feb1292989a37577f2a7bd0bd8b",
+          "0cb94cc254946a23f2c7143f1b490e0d80e396ed8c835482d78a2878d14c7c3c",
+          "565adfd5efd5f6f8dc76f873fc5a52a23a554aa27726984f71cc7b3314e3da35",
+          "898e0a921d8c3a065a7c6dd3894a1dda90621f9e971566443476a6b4fce64c85",
+          "3c5375ea3b0a2e4b78864e14a57f881738abaaf21e4aaff77d2ce3071e9ffc9b",
+          "eeb8cd0a8a16b0854a3b9f37aee7581e26101c1490a013d971ee25583d2de03d",
+          "d1c36ae7267b29cc58c1396c60d0231ee439d036eca38623a750284b2f5bbd9d",
+          "fcc9c6a0501b4e5dd049e5ff686467a3a0404c4b25b23eaec9ec2ee8cfa823c1",
+          "5851d6db49be90146dc04c2135a26104036468a9a61b7f806308dc99dd1df1f4",
+          "93f9b5a688c16c62fb4f7861f5b03a2c7cf09409e0f125fd5e809e6c1793dea0",
+          "31635e96708d152964aa25dcb6a48f6bc397dd9fdedfbadfe679f0d06408cac0",
+          "9cc83558f4ab7e6f01bd51750a87afb1b658497c20b92e4aeffd1c048076920f",
+          "49b4c195f57a566c862a0f41aaf3ec981be5c5517a820b7ecd43b18b6f712343",
+          "823dcf6afcb232b1fb5a8f764989e807dd17884bd00a7747ede9d099fed423ad",
+          "06f11cf5cef3466d4176294b33c1bafd501f0b6bcefb1dbf75d8586a79a1432c",
+          "b9561db43206936dd159381135c769174a62ddae044943900243890cc0f8dee1",
+          "caec52b78ffdd586293681bf9dcfd05ae16a93d6776f61942c3f1cfbaec8e827",
+          "fea8472fc23e30617eed2ccb139ad03b7ccf052dde370ed29c4ba7e2da81ecbb",
+          "790acd2d308225aa066be45d4db8eac9eb5bf7263c080cc59865dcdcfcc7bfc4",
+          "4996a2ac174cf5b946510b633cca2beb680cda1c8f3de3aa71fe15c2a725ccc2",
+          "6ee468bd5f4b917a57c7f9e71b8d0c3303df66195c924c2d28ddb67f843c2ab2",
+          "8d00a9e84b9d6bb1a2d63b9b0e95bd30eec73229e880c469a3bc87f5d2a3c762",
+          "a947239ecc453575a6d4329153efd5e88b304e4a48af68b1d04ba011931ac095",
+          "7d1063868c7d03cc59705495c515c91aa681aa429879a7d9d3304eb67352c61d",
+          "c0cca83502691aa5b3f89db64dff800cb60fd16665cf814798a9c8d084fb4e96",
+          "9ea42e70ead67f25ef9161ea337f8d5db238859efe009f1490589d9a8006293d",
+          "9a0bb03db856593154e0a65c7801f88b1047b0ac77907addb5aea754bca57bf1",
+          "a812e307cd68c3ae1d88a9cc190db6a75ca1c84f5b76c4a3ced5064a0daad06f",
+          "e7d485ebca833303cb391d20c460a10420c51ebd1fb1d3ae14cddf82e1ec637b",
+          "788a4dbe8ca2b28868182cbdfd9239c92f6d7ea79378b04c3da3c56da1031d6d",
+          "5272c9923d0b71b2b0aa8129bd8664c7dd30345f873af1591e2f6d33f87d0f25",
+          "778e2c9d4f1a9465c0ce52d6b2f37d7fa3a50ec6c779e7fe5509298c33b48f46"
+        ],
+        "actions_hash": "d4a3a1b5fbe4ce6c6d270de2b380f92a49af3b1666f2574660e654605ecc6bbd",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "9dca7430c471a5a70526e5035541b340272c263e79d95611acdc8e589833f865",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "a15342105237019baf62d7b1c82a70cc19f4f4f8",
+            "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+            "file_sha256": "a509edf733e54a3cb433c0b5d910d2df8fddd0dcbda0dc87424b7ae4257eefe4",
+            "services": [
+              "hicache-cuda-host-probe-gpu23"
+            ],
+            "tag": "gpu23-glm53-hicache-prefetch-probe-r8"
+          },
+          {
+            "commit": "77a6ca71d94e49aa64dcdc97ac1757abec857f85",
+            "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+            "file_sha256": "dab6a4a4bd927136b20851908dce43ea2f5e245906beb850324200c621219b42",
+            "services": [
+              "hicache-host-exporter",
+              "dcgm-glm53-gpu23-bench",
+              "otelcol-contrib"
+            ],
+            "tag": "gpu23-glm53-hicache-r3"
+          },
+          {
+            "commit": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522",
+            "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+            "file_sha256": "a95548b1b15f1d143dcda5c9a841eec226b1509a5513d920fe8ccf20509ff499",
+            "services": [
+              "otelcol-contrib"
+            ],
+            "tag": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522"
+          },
+          {
+            "commit": "f7f20827b688265e02ff2cc5f8a72943dbc3252f",
+            "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+            "file_sha256": "17110b7a52ea6816b72613febc8cb37a61f2fd025b89a8cf6f7760ab1973ea0e",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-prefill1",
+              "model-vllm-glm53-a-decode0",
+              "model-vllm-glm53-a-decode1",
+              "pd-router-glm53-a",
+              "model-proxy-registrar"
+            ],
+            "tag": "f7f20827b688265e02ff2cc5f8a72943dbc3252f"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu23",
+        "mrconfigid": "01fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "8d21721fd1dc8ba276ae849489b26e340377673d27193d9d27bdde868b8982000532d202815cdc367df6fdb78399dbf8",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "z-ai/glm-5.3-flash",
+      "nonce": "63c863082fe76710cb525f880ad132a8e5e5d501282e0d923475b86d026bac6c",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020da8c5a2429c23ca13bc29fbbcf6f665bfc43fb7190b4141aeac79ebcae746d1400080001000100010003",
+      "quote_sha256": "40de77020f065b502afdfee7bb3d9ed636e49b37a9a541c907fabeccef1ccbc0",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/e3/e308a2265e9317c6d638340f6bc785b55547718606b2f26de944495101cb4491.json.gz",
+      "served_model": "z-ai/glm-5.3-flash",
+      "signing_address": "0x3b753b4406613c5e70ae640508632b600424fa0c",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "42d42e51842e50841e08b096b62cdaf52786c7ce0b04577bb476cef327d42d8db9cc9dd35c9738bf7769e2b33d51c0a2d9aa01e85da0507ddb4e875a2b5bdfd1",
+      "source": "gateway",
+      "tls_cert_fingerprint": "50f39268dc89816aa722cb9758da8a6b905013ed788cd46787632996ae2f7ed6"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": true,
+              "commit": "a15342105237019baf62d7b1c82a70cc19f4f4f8",
+              "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+              "file_sha256": "a509edf733e54a3cb433c0b5d910d2df8fddd0dcbda0dc87424b7ae4257eefe4",
+              "first_seen": "2026-11-15T20:51:08.327023+00:00",
+              "public_sha256_matches": true,
+              "services": [
+                "hicache-cuda-host-probe-gpu23"
+              ],
+              "tag": "gpu23-glm53-hicache-prefetch-probe-r8"
+            },
+            {
+              "aged": true,
+              "commit": "77a6ca71d94e49aa64dcdc97ac1757abec857f85",
+              "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+              "file_sha256": "dab6a4a4bd927136b20851908dce43ea2f5e245906beb850324200c621219b42",
+              "first_seen": "2026-11-15T20:51:08.327023+00:00",
+              "public_sha256_matches": true,
+              "services": [
+                "hicache-host-exporter",
+                "dcgm-glm53-gpu23-bench",
+                "otelcol-contrib"
+              ],
+              "tag": "gpu23-glm53-hicache-r3"
+            },
+            {
+              "aged": false,
+              "commit": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522",
+              "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+              "file_sha256": "a95548b1b15f1d143dcda5c9a841eec226b1509a5513d920fe8ccf20509ff499",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "otelcol-contrib"
+              ],
+              "tag": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522"
+            },
+            {
+              "aged": false,
+              "commit": "f7f20827b688265e02ff2cc5f8a72943dbc3252f",
+              "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+              "file_sha256": "17110b7a52ea6816b72613febc8cb37a61f2fd025b89a8cf6f7760ab1973ea0e",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-prefill1",
+                "model-vllm-glm53-a-decode0",
+                "model-vllm-glm53-a-decode1",
+                "pd-router-glm53-a",
+                "model-proxy-registrar"
+              ],
+              "tag": "f7f20827b688265e02ff2cc5f8a72943dbc3252f"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "cc796618bcd5a6b22907d8de7ac414a968d6a1aa",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "7584c75976fc1e0a267860ee9294b72e567e6bb6fff7dceaa57380fb7c941387",
+          "666e374d32bd60fc0a53ef403daa198a5127a66b61928e206e1b96b71f499cda",
+          "456c23304149a511fe0546377ea88ef646454965aa793a5849073ed7f8eae51f",
+          "de919ac63cc696ba5448ca26afea39d6a0a81d9a80a54731b1a47a024c950e6e",
+          "3d8b6bb04d656e0c79d179d16a5b3145356149b2b628070e481d120ea10ce28a",
+          "a8f070aca751ac39e87555b60876c2bab2269822a82c2eafdc673b235dcbd240",
+          "1999c0df6b922770bf708ae2fc13ca5f7b57c80a4a3f8be1ed8afcdd7b837c8c",
+          "f8c0a09d6a875acd17a654e75fafb4dd8ad4526f4de77409f90b697411c30d61",
+          "c1b80682cdcd3dd55fd0a5a597c2cde09693c501597970c4523e346b881cfef9",
+          "5ffcac5ec7d2bbe662094e533fbd8ac6d74ca58bf1f7ebf985e632f2a954305f",
+          "b41db7387cf6a71b991bae58a2359c0c87746ac21856029bdc67b74e54bfc36e",
+          "7c3d8faeaee32f13a48433f1f7a346a4b661cf56dd3fb9a507e57b5a25bd9ac8",
+          "aa14bd8bb30ec248ef2f8a3d1ab77d234afa09fe6adf6321c5052368855ef336",
+          "3a31f7657356c478e70fead018c2a1533717e094c29e07ed6e92fe4c9121273a",
+          "31d79efe4a40d6fde9c4d6b6b6c0649d7a1f871c10ae2bbe0bca4be6fb5581de",
+          "10d1f6335f35fd63ca9e7286b81ba69373fce6411a93d1a173df35ba2135b497",
+          "83fd35158414ba03971d088d0a45dc309c4704ceafee51b0e3cb0057b305bac5",
+          "53a550b519011da9244b73b55a99700c1ce8cdc5af6d3dd3c82a05e50937377b",
+          "7d0f62dca98388684c1231de693a76b12e6f93f0dde5bd9bd7ae49b752a27bb7",
+          "6baf97061607e93f9af2afc2af437c34ec74105cc738a891f6969fcee792b08e",
+          "51fd1e5fb8cbb5f3e35166a81ba10366d1f3d65e9295a1f51180659dbcb540f3",
+          "db5606df58904a391bc0c927ad17549b2d411931712c2666409fe32ed07c824e",
+          "4c42ce0a2eb2a7b3c8deab8a9fc1d2bc5d8b09dc0ad686752101c6ce7b315318",
+          "7a8cf140e3dac8a7dfe5f8b2dde28101c0be2e2f3a3b6b864d0de8aa084f1a2e",
+          "63e00211a1437a112807fcc2b2fff1a5f9c42feb1292989a37577f2a7bd0bd8b",
+          "0cb94cc254946a23f2c7143f1b490e0d80e396ed8c835482d78a2878d14c7c3c",
+          "565adfd5efd5f6f8dc76f873fc5a52a23a554aa27726984f71cc7b3314e3da35",
+          "898e0a921d8c3a065a7c6dd3894a1dda90621f9e971566443476a6b4fce64c85",
+          "3c5375ea3b0a2e4b78864e14a57f881738abaaf21e4aaff77d2ce3071e9ffc9b",
+          "eeb8cd0a8a16b0854a3b9f37aee7581e26101c1490a013d971ee25583d2de03d",
+          "d1c36ae7267b29cc58c1396c60d0231ee439d036eca38623a750284b2f5bbd9d",
+          "fcc9c6a0501b4e5dd049e5ff686467a3a0404c4b25b23eaec9ec2ee8cfa823c1",
+          "5851d6db49be90146dc04c2135a26104036468a9a61b7f806308dc99dd1df1f4",
+          "93f9b5a688c16c62fb4f7861f5b03a2c7cf09409e0f125fd5e809e6c1793dea0",
+          "31635e96708d152964aa25dcb6a48f6bc397dd9fdedfbadfe679f0d06408cac0",
+          "9cc83558f4ab7e6f01bd51750a87afb1b658497c20b92e4aeffd1c048076920f",
+          "49b4c195f57a566c862a0f41aaf3ec981be5c5517a820b7ecd43b18b6f712343",
+          "823dcf6afcb232b1fb5a8f764989e807dd17884bd00a7747ede9d099fed423ad",
+          "06f11cf5cef3466d4176294b33c1bafd501f0b6bcefb1dbf75d8586a79a1432c",
+          "b9561db43206936dd159381135c769174a62ddae044943900243890cc0f8dee1",
+          "caec52b78ffdd586293681bf9dcfd05ae16a93d6776f61942c3f1cfbaec8e827",
+          "fea8472fc23e30617eed2ccb139ad03b7ccf052dde370ed29c4ba7e2da81ecbb",
+          "790acd2d308225aa066be45d4db8eac9eb5bf7263c080cc59865dcdcfcc7bfc4",
+          "4996a2ac174cf5b946510b633cca2beb680cda1c8f3de3aa71fe15c2a725ccc2",
+          "6ee468bd5f4b917a57c7f9e71b8d0c3303df66195c924c2d28ddb67f843c2ab2",
+          "8d00a9e84b9d6bb1a2d63b9b0e95bd30eec73229e880c469a3bc87f5d2a3c762",
+          "a947239ecc453575a6d4329153efd5e88b304e4a48af68b1d04ba011931ac095",
+          "7d1063868c7d03cc59705495c515c91aa681aa429879a7d9d3304eb67352c61d",
+          "c0cca83502691aa5b3f89db64dff800cb60fd16665cf814798a9c8d084fb4e96",
+          "9ea42e70ead67f25ef9161ea337f8d5db238859efe009f1490589d9a8006293d",
+          "9a0bb03db856593154e0a65c7801f88b1047b0ac77907addb5aea754bca57bf1",
+          "a812e307cd68c3ae1d88a9cc190db6a75ca1c84f5b76c4a3ced5064a0daad06f",
+          "e7d485ebca833303cb391d20c460a10420c51ebd1fb1d3ae14cddf82e1ec637b",
+          "788a4dbe8ca2b28868182cbdfd9239c92f6d7ea79378b04c3da3c56da1031d6d",
+          "5272c9923d0b71b2b0aa8129bd8664c7dd30345f873af1591e2f6d33f87d0f25",
+          "778e2c9d4f1a9465c0ce52d6b2f37d7fa3a50ec6c779e7fe5509298c33b48f46"
+        ],
+        "actions_hash": "d4a3a1b5fbe4ce6c6d270de2b380f92a49af3b1666f2574660e654605ecc6bbd",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "2b11ba8cfce1f98affd564d4505d4363f930cf2d5d6df7e02e3aa973de875fea",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "a15342105237019baf62d7b1c82a70cc19f4f4f8",
+            "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+            "file_sha256": "a509edf733e54a3cb433c0b5d910d2df8fddd0dcbda0dc87424b7ae4257eefe4",
+            "services": [
+              "hicache-cuda-host-probe-gpu23"
+            ],
+            "tag": "gpu23-glm53-hicache-prefetch-probe-r8"
+          },
+          {
+            "commit": "77a6ca71d94e49aa64dcdc97ac1757abec857f85",
+            "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+            "file_sha256": "dab6a4a4bd927136b20851908dce43ea2f5e245906beb850324200c621219b42",
+            "services": [
+              "hicache-host-exporter",
+              "dcgm-glm53-gpu23-bench",
+              "otelcol-contrib"
+            ],
+            "tag": "gpu23-glm53-hicache-r3"
+          },
+          {
+            "commit": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522",
+            "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+            "file_sha256": "a95548b1b15f1d143dcda5c9a841eec226b1509a5513d920fe8ccf20509ff499",
+            "services": [
+              "otelcol-contrib"
+            ],
+            "tag": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522"
+          },
+          {
+            "commit": "f7f20827b688265e02ff2cc5f8a72943dbc3252f",
+            "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+            "file_sha256": "17110b7a52ea6816b72613febc8cb37a61f2fd025b89a8cf6f7760ab1973ea0e",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-prefill1",
+              "model-vllm-glm53-a-decode0",
+              "model-vllm-glm53-a-decode1",
+              "pd-router-glm53-a",
+              "model-proxy-registrar"
+            ],
+            "tag": "f7f20827b688265e02ff2cc5f8a72943dbc3252f"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu23",
+        "mrconfigid": "01fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "8d21721fd1dc8ba276ae849489b26e340377673d27193d9d27bdde868b8982000532d202815cdc367df6fdb78399dbf8",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "z-ai/glm-5.3-flash",
+      "nonce": "63c863082fe76710cb525f880ad132a8e5e5d501282e0d923475b86d026bac6c",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020da8c5a2429c23ca13bc29fbbcf6f665bfc43fb7190b4141aeac79ebcae746d1400080001000100010003",
+      "quote_sha256": "48d92544c803c81eaced82fcc90c17beaf0d40f4ef21a41800a065ba9049929f",
+      "raw_index": 3,
+      "raw_ref": "data/blobs/e3/e308a2265e9317c6d638340f6bc785b55547718606b2f26de944495101cb4491.json.gz",
+      "served_model": "z-ai/glm-5.3-flash",
+      "signing_address": "0x3b753b4406613c5e70ae640508632b600424fa0c",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "42d42e51842e50841e08b096b62cdaf52786c7ce0b04577bb476cef327d42d8db9cc9dd35c9738bf7769e2b33d51c0a2d9aa01e85da0507ddb4e875a2b5bdfd1",
+      "source": "gateway",
+      "tls_cert_fingerprint": "50f39268dc89816aa722cb9758da8a6b905013ed788cd46787632996ae2f7ed6"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "7584c75976fc1e0a267860ee9294b72e567e6bb6fff7dceaa57380fb7c941387",
+          "666e374d32bd60fc0a53ef403daa198a5127a66b61928e206e1b96b71f499cda",
+          "456c23304149a511fe0546377ea88ef646454965aa793a5849073ed7f8eae51f",
+          "de919ac63cc696ba5448ca26afea39d6a0a81d9a80a54731b1a47a024c950e6e",
+          "3d8b6bb04d656e0c79d179d16a5b3145356149b2b628070e481d120ea10ce28a",
+          "a8f070aca751ac39e87555b60876c2bab2269822a82c2eafdc673b235dcbd240",
+          "1999c0df6b922770bf708ae2fc13ca5f7b57c80a4a3f8be1ed8afcdd7b837c8c",
+          "f8c0a09d6a875acd17a654e75fafb4dd8ad4526f4de77409f90b697411c30d61",
+          "c1b80682cdcd3dd55fd0a5a597c2cde09693c501597970c4523e346b881cfef9",
+          "5ffcac5ec7d2bbe662094e533fbd8ac6d74ca58bf1f7ebf985e632f2a954305f",
+          "b41db7387cf6a71b991bae58a2359c0c87746ac21856029bdc67b74e54bfc36e",
+          "7c3d8faeaee32f13a48433f1f7a346a4b661cf56dd3fb9a507e57b5a25bd9ac8",
+          "aa14bd8bb30ec248ef2f8a3d1ab77d234afa09fe6adf6321c5052368855ef336",
+          "3a31f7657356c478e70fead018c2a1533717e094c29e07ed6e92fe4c9121273a",
+          "31d79efe4a40d6fde9c4d6b6b6c0649d7a1f871c10ae2bbe0bca4be6fb5581de",
+          "10d1f6335f35fd63ca9e7286b81ba69373fce6411a93d1a173df35ba2135b497",
+          "83fd35158414ba03971d088d0a45dc309c4704ceafee51b0e3cb0057b305bac5",
+          "53a550b519011da9244b73b55a99700c1ce8cdc5af6d3dd3c82a05e50937377b",
+          "7d0f62dca98388684c1231de693a76b12e6f93f0dde5bd9bd7ae49b752a27bb7",
+          "6baf97061607e93f9af2afc2af437c34ec74105cc738a891f6969fcee792b08e",
+          "51fd1e5fb8cbb5f3e35166a81ba10366d1f3d65e9295a1f51180659dbcb540f3",
+          "db5606df58904a391bc0c927ad17549b2d411931712c2666409fe32ed07c824e",
+          "4c42ce0a2eb2a7b3c8deab8a9fc1d2bc5d8b09dc0ad686752101c6ce7b315318",
+          "7a8cf140e3dac8a7dfe5f8b2dde28101c0be2e2f3a3b6b864d0de8aa084f1a2e",
+          "63e00211a1437a112807fcc2b2fff1a5f9c42feb1292989a37577f2a7bd0bd8b",
+          "0cb94cc254946a23f2c7143f1b490e0d80e396ed8c835482d78a2878d14c7c3c",
+          "565adfd5efd5f6f8dc76f873fc5a52a23a554aa27726984f71cc7b3314e3da35",
+          "898e0a921d8c3a065a7c6dd3894a1dda90621f9e971566443476a6b4fce64c85",
+          "3c5375ea3b0a2e4b78864e14a57f881738abaaf21e4aaff77d2ce3071e9ffc9b",
+          "eeb8cd0a8a16b0854a3b9f37aee7581e26101c1490a013d971ee25583d2de03d",
+          "d1c36ae7267b29cc58c1396c60d0231ee439d036eca38623a750284b2f5bbd9d",
+          "fcc9c6a0501b4e5dd049e5ff686467a3a0404c4b25b23eaec9ec2ee8cfa823c1",
+          "5851d6db49be90146dc04c2135a26104036468a9a61b7f806308dc99dd1df1f4",
+          "93f9b5a688c16c62fb4f7861f5b03a2c7cf09409e0f125fd5e809e6c1793dea0",
+          "31635e96708d152964aa25dcb6a48f6bc397dd9fdedfbadfe679f0d06408cac0",
+          "9cc83558f4ab7e6f01bd51750a87afb1b658497c20b92e4aeffd1c048076920f",
+          "49b4c195f57a566c862a0f41aaf3ec981be5c5517a820b7ecd43b18b6f712343",
+          "823dcf6afcb232b1fb5a8f764989e807dd17884bd00a7747ede9d099fed423ad",
+          "06f11cf5cef3466d4176294b33c1bafd501f0b6bcefb1dbf75d8586a79a1432c",
+          "b9561db43206936dd159381135c769174a62ddae044943900243890cc0f8dee1",
+          "caec52b78ffdd586293681bf9dcfd05ae16a93d6776f61942c3f1cfbaec8e827",
+          "fea8472fc23e30617eed2ccb139ad03b7ccf052dde370ed29c4ba7e2da81ecbb",
+          "790acd2d308225aa066be45d4db8eac9eb5bf7263c080cc59865dcdcfcc7bfc4",
+          "4996a2ac174cf5b946510b633cca2beb680cda1c8f3de3aa71fe15c2a725ccc2",
+          "6ee468bd5f4b917a57c7f9e71b8d0c3303df66195c924c2d28ddb67f843c2ab2",
+          "8d00a9e84b9d6bb1a2d63b9b0e95bd30eec73229e880c469a3bc87f5d2a3c762",
+          "a947239ecc453575a6d4329153efd5e88b304e4a48af68b1d04ba011931ac095",
+          "7d1063868c7d03cc59705495c515c91aa681aa429879a7d9d3304eb67352c61d",
+          "c0cca83502691aa5b3f89db64dff800cb60fd16665cf814798a9c8d084fb4e96",
+          "9ea42e70ead67f25ef9161ea337f8d5db238859efe009f1490589d9a8006293d",
+          "9a0bb03db856593154e0a65c7801f88b1047b0ac77907addb5aea754bca57bf1",
+          "a812e307cd68c3ae1d88a9cc190db6a75ca1c84f5b76c4a3ced5064a0daad06f",
+          "e7d485ebca833303cb391d20c460a10420c51ebd1fb1d3ae14cddf82e1ec637b",
+          "788a4dbe8ca2b28868182cbdfd9239c92f6d7ea79378b04c3da3c56da1031d6d",
+          "5272c9923d0b71b2b0aa8129bd8664c7dd30345f873af1591e2f6d33f87d0f25",
+          "778e2c9d4f1a9465c0ce52d6b2f37d7fa3a50ec6c779e7fe5509298c33b48f46"
+        ],
+        "actions_hash": "d4a3a1b5fbe4ce6c6d270de2b380f92a49af3b1666f2574660e654605ecc6bbd",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "bd89b2ba6c1d805d06bfbaeb88b822697191de163d99efa6a9535659c21fefbd",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "a15342105237019baf62d7b1c82a70cc19f4f4f8",
+            "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+            "file_sha256": "a509edf733e54a3cb433c0b5d910d2df8fddd0dcbda0dc87424b7ae4257eefe4",
+            "services": [
+              "hicache-cuda-host-probe-gpu23"
+            ],
+            "tag": "gpu23-glm53-hicache-prefetch-probe-r8"
+          },
+          {
+            "commit": "77a6ca71d94e49aa64dcdc97ac1757abec857f85",
+            "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+            "file_sha256": "dab6a4a4bd927136b20851908dce43ea2f5e245906beb850324200c621219b42",
+            "services": [
+              "hicache-host-exporter",
+              "dcgm-glm53-gpu23-bench",
+              "otelcol-contrib"
+            ],
+            "tag": "gpu23-glm53-hicache-r3"
+          },
+          {
+            "commit": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522",
+            "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+            "file_sha256": "a95548b1b15f1d143dcda5c9a841eec226b1509a5513d920fe8ccf20509ff499",
+            "services": [
+              "otelcol-contrib"
+            ],
+            "tag": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522"
+          },
+          {
+            "commit": "f7f20827b688265e02ff2cc5f8a72943dbc3252f",
+            "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+            "file_sha256": "17110b7a52ea6816b72613febc8cb37a61f2fd025b89a8cf6f7760ab1973ea0e",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-prefill1",
+              "model-vllm-glm53-a-decode0",
+              "model-vllm-glm53-a-decode1",
+              "pd-router-glm53-a",
+              "model-proxy-registrar"
+            ],
+            "tag": "f7f20827b688265e02ff2cc5f8a72943dbc3252f"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu23",
+        "mrconfigid": "01fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "8d21721fd1dc8ba276ae849489b26e340377673d27193d9d27bdde868b8982000532d202815cdc367df6fdb78399dbf8",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "z-ai/glm-5.3-flash",
+      "nonce": "491cb7354a912d46e8f78ee81d1db579e215e176c87f12416276ae29e9331445",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020da8c5a2429c23ca13bc29fbbcf6f665bfc43fb7190b4141aeac79ebcae746d1400080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "e360ee21d40f9114d3536f3f94a1abfcbc343250d62537ece99496ad7eb63406",
+      "raw_ref": "data/blobs/1a/1a0878069731e644888acec55473d3385d9c00b9c81205baa71e5c8b3dc6e51c.json.gz",
+      "served_model": "z-ai/glm-5.3-flash",
+      "signing_address": "0x3b753b4406613c5e70ae640508632b600424fa0c",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "42d42e51842e50841e08b096b62cdaf52786c7ce0b04577bb476cef327d42d8db9cc9dd35c9738bf7769e2b33d51c0a2d9aa01e85da0507ddb4e875a2b5bdfd1",
+      "source": "direct:glm-5-3-flash-long-i0.completions.near.ai",
+      "tls_cert_fingerprint": "50f39268dc89816aa722cb9758da8a6b905013ed788cd46787632996ae2f7ed6"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "7584c75976fc1e0a267860ee9294b72e567e6bb6fff7dceaa57380fb7c941387",
+          "666e374d32bd60fc0a53ef403daa198a5127a66b61928e206e1b96b71f499cda",
+          "456c23304149a511fe0546377ea88ef646454965aa793a5849073ed7f8eae51f",
+          "de919ac63cc696ba5448ca26afea39d6a0a81d9a80a54731b1a47a024c950e6e",
+          "3d8b6bb04d656e0c79d179d16a5b3145356149b2b628070e481d120ea10ce28a",
+          "a8f070aca751ac39e87555b60876c2bab2269822a82c2eafdc673b235dcbd240",
+          "1999c0df6b922770bf708ae2fc13ca5f7b57c80a4a3f8be1ed8afcdd7b837c8c",
+          "f8c0a09d6a875acd17a654e75fafb4dd8ad4526f4de77409f90b697411c30d61",
+          "c1b80682cdcd3dd55fd0a5a597c2cde09693c501597970c4523e346b881cfef9",
+          "5ffcac5ec7d2bbe662094e533fbd8ac6d74ca58bf1f7ebf985e632f2a954305f",
+          "b41db7387cf6a71b991bae58a2359c0c87746ac21856029bdc67b74e54bfc36e",
+          "7c3d8faeaee32f13a48433f1f7a346a4b661cf56dd3fb9a507e57b5a25bd9ac8",
+          "aa14bd8bb30ec248ef2f8a3d1ab77d234afa09fe6adf6321c5052368855ef336",
+          "3a31f7657356c478e70fead018c2a1533717e094c29e07ed6e92fe4c9121273a",
+          "31d79efe4a40d6fde9c4d6b6b6c0649d7a1f871c10ae2bbe0bca4be6fb5581de",
+          "10d1f6335f35fd63ca9e7286b81ba69373fce6411a93d1a173df35ba2135b497",
+          "83fd35158414ba03971d088d0a45dc309c4704ceafee51b0e3cb0057b305bac5",
+          "53a550b519011da9244b73b55a99700c1ce8cdc5af6d3dd3c82a05e50937377b",
+          "7d0f62dca98388684c1231de693a76b12e6f93f0dde5bd9bd7ae49b752a27bb7",
+          "6baf97061607e93f9af2afc2af437c34ec74105cc738a891f6969fcee792b08e",
+          "51fd1e5fb8cbb5f3e35166a81ba10366d1f3d65e9295a1f51180659dbcb540f3",
+          "db5606df58904a391bc0c927ad17549b2d411931712c2666409fe32ed07c824e",
+          "4c42ce0a2eb2a7b3c8deab8a9fc1d2bc5d8b09dc0ad686752101c6ce7b315318",
+          "7a8cf140e3dac8a7dfe5f8b2dde28101c0be2e2f3a3b6b864d0de8aa084f1a2e",
+          "63e00211a1437a112807fcc2b2fff1a5f9c42feb1292989a37577f2a7bd0bd8b",
+          "0cb94cc254946a23f2c7143f1b490e0d80e396ed8c835482d78a2878d14c7c3c",
+          "565adfd5efd5f6f8dc76f873fc5a52a23a554aa27726984f71cc7b3314e3da35",
+          "898e0a921d8c3a065a7c6dd3894a1dda90621f9e971566443476a6b4fce64c85",
+          "3c5375ea3b0a2e4b78864e14a57f881738abaaf21e4aaff77d2ce3071e9ffc9b",
+          "eeb8cd0a8a16b0854a3b9f37aee7581e26101c1490a013d971ee25583d2de03d",
+          "d1c36ae7267b29cc58c1396c60d0231ee439d036eca38623a750284b2f5bbd9d",
+          "fcc9c6a0501b4e5dd049e5ff686467a3a0404c4b25b23eaec9ec2ee8cfa823c1",
+          "5851d6db49be90146dc04c2135a26104036468a9a61b7f806308dc99dd1df1f4",
+          "93f9b5a688c16c62fb4f7861f5b03a2c7cf09409e0f125fd5e809e6c1793dea0",
+          "31635e96708d152964aa25dcb6a48f6bc397dd9fdedfbadfe679f0d06408cac0",
+          "9cc83558f4ab7e6f01bd51750a87afb1b658497c20b92e4aeffd1c048076920f",
+          "49b4c195f57a566c862a0f41aaf3ec981be5c5517a820b7ecd43b18b6f712343",
+          "823dcf6afcb232b1fb5a8f764989e807dd17884bd00a7747ede9d099fed423ad",
+          "06f11cf5cef3466d4176294b33c1bafd501f0b6bcefb1dbf75d8586a79a1432c",
+          "b9561db43206936dd159381135c769174a62ddae044943900243890cc0f8dee1",
+          "caec52b78ffdd586293681bf9dcfd05ae16a93d6776f61942c3f1cfbaec8e827",
+          "fea8472fc23e30617eed2ccb139ad03b7ccf052dde370ed29c4ba7e2da81ecbb",
+          "790acd2d308225aa066be45d4db8eac9eb5bf7263c080cc59865dcdcfcc7bfc4",
+          "4996a2ac174cf5b946510b633cca2beb680cda1c8f3de3aa71fe15c2a725ccc2",
+          "6ee468bd5f4b917a57c7f9e71b8d0c3303df66195c924c2d28ddb67f843c2ab2",
+          "8d00a9e84b9d6bb1a2d63b9b0e95bd30eec73229e880c469a3bc87f5d2a3c762",
+          "a947239ecc453575a6d4329153efd5e88b304e4a48af68b1d04ba011931ac095",
+          "7d1063868c7d03cc59705495c515c91aa681aa429879a7d9d3304eb67352c61d",
+          "c0cca83502691aa5b3f89db64dff800cb60fd16665cf814798a9c8d084fb4e96",
+          "9ea42e70ead67f25ef9161ea337f8d5db238859efe009f1490589d9a8006293d",
+          "9a0bb03db856593154e0a65c7801f88b1047b0ac77907addb5aea754bca57bf1",
+          "a812e307cd68c3ae1d88a9cc190db6a75ca1c84f5b76c4a3ced5064a0daad06f",
+          "e7d485ebca833303cb391d20c460a10420c51ebd1fb1d3ae14cddf82e1ec637b",
+          "788a4dbe8ca2b28868182cbdfd9239c92f6d7ea79378b04c3da3c56da1031d6d",
+          "5272c9923d0b71b2b0aa8129bd8664c7dd30345f873af1591e2f6d33f87d0f25",
+          "778e2c9d4f1a9465c0ce52d6b2f37d7fa3a50ec6c779e7fe5509298c33b48f46"
+        ],
+        "actions_hash": "d4a3a1b5fbe4ce6c6d270de2b380f92a49af3b1666f2574660e654605ecc6bbd",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "de69070900e98f514958c6e85b7c49a8a166027c367fcde32a3efe2526075960",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "a15342105237019baf62d7b1c82a70cc19f4f4f8",
+            "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+            "file_sha256": "a509edf733e54a3cb433c0b5d910d2df8fddd0dcbda0dc87424b7ae4257eefe4",
+            "services": [
+              "hicache-cuda-host-probe-gpu23"
+            ],
+            "tag": "gpu23-glm53-hicache-prefetch-probe-r8"
+          },
+          {
+            "commit": "77a6ca71d94e49aa64dcdc97ac1757abec857f85",
+            "file": "experiments/GLM-5.3-gpu23-local-engine-bench.yaml",
+            "file_sha256": "dab6a4a4bd927136b20851908dce43ea2f5e245906beb850324200c621219b42",
+            "services": [
+              "hicache-host-exporter",
+              "dcgm-glm53-gpu23-bench",
+              "otelcol-contrib"
+            ],
+            "tag": "gpu23-glm53-hicache-r3"
+          },
+          {
+            "commit": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522",
+            "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+            "file_sha256": "a95548b1b15f1d143dcda5c9a841eec226b1509a5513d920fe8ccf20509ff499",
+            "services": [
+              "otelcol-contrib"
+            ],
+            "tag": "84c0cc6ca9ccda6b9b509853d0345995bdd2e522"
+          },
+          {
+            "commit": "f7f20827b688265e02ff2cc5f8a72943dbc3252f",
+            "file": "prod/pack-glm-53-flash-pd2-long.yaml",
+            "file_sha256": "17110b7a52ea6816b72613febc8cb37a61f2fd025b89a8cf6f7760ab1973ea0e",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-prefill1",
+              "model-vllm-glm53-a-decode0",
+              "model-vllm-glm53-a-decode1",
+              "pd-router-glm53-a",
+              "model-proxy-registrar"
+            ],
+            "tag": "f7f20827b688265e02ff2cc5f8a72943dbc3252f"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu23",
+        "mrconfigid": "01fb81c6f2c1eae762ece8912e1f50e80697964cc93a112da03834369fa1ab5b0b000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "8d21721fd1dc8ba276ae849489b26e340377673d27193d9d27bdde868b8982000532d202815cdc367df6fdb78399dbf8",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "z-ai/glm-5.3-flash",
+      "nonce": "7aec2e30c69301d531d69b827a6fd3ce42d35d36de0d453a4b8b9af80e10de36",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020da8c5a2429c23ca13bc29fbbcf6f665bfc43fb7190b4141aeac79ebcae746d1400080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "9e873f8f6cb79a0cf5c9cccc69cd101d59afce15ac22b25dbf4b7b32f64394ea",
+      "raw_ref": "data/blobs/13/130a6799567830f39951e40d8441b145231960b09e196f0541fabacee0d80d25.json.gz",
+      "served_model": "z-ai/glm-5.3-flash",
+      "signing_address": "0x3b753b4406613c5e70ae640508632b600424fa0c",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "42d42e51842e50841e08b096b62cdaf52786c7ce0b04577bb476cef327d42d8db9cc9dd35c9738bf7769e2b33d51c0a2d9aa01e85da0507ddb4e875a2b5bdfd1",
+      "source": "direct:glm-5-3-flash-i0.completions.near.ai",
+      "tls_cert_fingerprint": "50f39268dc89816aa722cb9758da8a6b905013ed788cd46787632996ae2f7ed6"
+    }
+  ],
+  "instance_id": "cc796618bcd5a6b22907d8de7ac414a968d6a1aa",
+  "kind": "live",
+  "label": "gpu23",
+  "machine_facts": {
+    "sha256": "4597438eecf8059275b45f1782882458d4eda890603e235877c1f42cf9f8fb8d"
+  },
+  "run_id": "20261129T214147.702283Z-c1b16cc9b0d4"
+}
