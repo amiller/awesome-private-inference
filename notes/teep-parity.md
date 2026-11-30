@@ -38,3 +38,5 @@ V = Venice, N = NEAR cloud, C = Chutes, T = Tinfoil router, A = ACI gateway. ✓
 ## Pending
 
 The daily beat appends a dated line here whenever teep changes a factor or a gap doc. Each line names the factor and our matching check, if we have one. Pending lines are folded into the table at the next rebuild.
+
+- 2026-11-30: teep `5d5b98ef` (#246, mikeperry-tor) adds reproduced `dstack-nvidia-0.5.15` (NEAR model hosts) and `dstack-0.5.12` (NearCloud/ACI gateways) MRTD/RTMR values to the compiled allowlists, moves `FactorTEEMeasurement` into the NEAR default `allow_fail` set (`d77fc468` — unlisted NEAR model measurements are now reported but no longer block requests by default), parses NVIDIA EAT per-GPU nonces and NearCloud model auxiliary fields, and updates NEAR signer policy for OpenTelemetry's keyless Fulcio signing; edits `docs/attestation_gaps/dstack_integrity.md` and `docs/attestation_gaps/aci_gateway.md`. Our matching check: daily observed os-image/compose values in `docs/reference-values.json` and the machine archives; none of our lanes evaluates teep's new default `allow_fail` policy.
