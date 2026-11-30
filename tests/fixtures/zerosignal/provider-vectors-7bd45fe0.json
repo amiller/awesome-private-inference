@@ -1,0 +1,2234 @@
+{
+ "source": {
+  "repository": "https://github.com/TxnLab/zerosignal",
+  "commit": "7bd45fe0946fdd895c97d8164e38a69252271c60",
+  "license": "Apache-2.0",
+  "files": {
+   "testdata/attest_vectors.json": {
+    "sha256": "bca12cd9a69f0d89349d70ed8853e86d75f5ee2aa07849c71feb582ca961fd77",
+    "sections": [
+     "h_app",
+     "h_app_json",
+     "h_posture",
+     "aux_binding",
+     "report_data",
+     "aux_verify"
+    ]
+   },
+   "testdata/ephemeral_verdict_vectors.json": {
+    "sha256": "757b7a08aa85659b8c1bcb6b8b528cc63302f45af54cc073cbeb92c122109802",
+    "sections": [
+     "comment",
+     "cases"
+    ]
+   }
+  },
+  "note": "Excerpt of the provider-published golden vectors that pin ZeroSignal's Go and TypeScript implementations against each other, replayed here against an independent Python implementation. Provider vectors test agreement with the provider's own code, not the soundness of the design."
+ },
+ "attest": {
+  "h_app": [
+   {
+    "name": "empty catalog is the pending value",
+    "why": "Must equal HAppPending. Neither may be 32 zero bytes, or a booting node is indistinguishable from a pre-9.9 one and the check is skipped exactly when it is least earned.",
+    "entries": [],
+    "error": "",
+    "expected_hex": "86097ce8ac700d38448258745c15beca14c43ecff86f94ec1dce3f1767be0e8b"
+   },
+   {
+    "name": "one measured model",
+    "why": "The ordinary case.",
+    "entries": [
+     {
+      "model_id": "a-model",
+      "source": "hf/a-model",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "",
+    "expected_hex": "a9ca507659346f5eb2d0ba7c4af78f2b91af78c1ee521a50ff8b9d6e28679e7f"
+   },
+   {
+    "name": "one declared model",
+    "why": "THE PAIR for 'one measured model': byte-identical to it except the state, so the digests differ ONLY because the state byte does. A mirror collapsing the two states produces one digest for two different claims, and this is the case that catches it — which it cannot do if any other field also moves.",
+    "entries": [
+     {
+      "model_id": "a-model",
+      "source": "hf/a-model",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 2
+     }
+    ],
+    "error": "",
+    "expected_hex": "b77138036861d141cc5e1e02c59565d03269bad6d5adad17d47c82fa8be76747"
+   },
+   {
+    "name": "one unverifiable model carries no digest",
+    "why": "Hosted passthrough. The empty digest is the point: absence is a VALUE here, so this must not collide with a model omitted from the catalog entirely.",
+    "entries": [
+     {
+      "model_id": "gpt-ish",
+      "source": "",
+      "weights_digest": "",
+      "weights_state": 3
+     }
+    ],
+    "error": "",
+    "expected_hex": "9e36c7ccd775815ea8a3d4039394b8255c2f4951ae803790d613321aa049e7d5"
+   },
+   {
+    "name": "three models, given sorted",
+    "why": "Paired with the next case: both must produce the SAME digest, which is what pins that sorting happens inside HApp rather than being the caller's duty.",
+    "entries": [
+     {
+      "model_id": "aaa",
+      "source": "hf/aaa",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "bbb",
+      "source": "hf/bbb",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "ccc",
+      "source": "hf/ccc",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "",
+    "expected_hex": "b7c7f38df15afd9d88c483298bd5465abb6d01e7c9542248fab85f238492c9f6"
+   },
+   {
+    "name": "three models, given unsorted",
+    "why": "THE PAIR. A node builds its catalog from maps and discovery order; if input order changed the digest, a node and a verifier holding identical sets would disagree with nothing to diagnose it.",
+    "entries": [
+     {
+      "model_id": "ccc",
+      "source": "hf/ccc",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "aaa",
+      "source": "hf/aaa",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "bbb",
+      "source": "hf/bbb",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "",
+    "expected_hex": "b7c7f38df15afd9d88c483298bd5465abb6d01e7c9542248fab85f238492c9f6"
+   },
+   {
+    "name": "model ids sort by BYTES, not by case",
+    "why": "'Z' (0x5a) sorts BELOW 'a' (0x61). A mirror using localeCompare or a case-insensitive sort orders these the other way and digests a different preimage.",
+    "entries": [
+     {
+      "model_id": "a-model",
+      "source": "hf/a-model",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "Z-model",
+      "source": "hf/Z-model",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "",
+    "expected_hex": "94778f57cdf03c5e7f6168ad8108177cf716fe6c7692d9e32e9f7008711f796f"
+   },
+   {
+    "name": "non-ASCII model id is length-prefixed in BYTES",
+    "why": "lenStr counts UTF-8 bytes; JavaScript's String.length counts UTF-16 units, and they differ here. A mirror using .length writes a short length and every following field slides.",
+    "entries": [
+     {
+      "model_id": "modèl-π",
+      "source": "hf/modèl-π",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "",
+    "expected_hex": "85995edba7c3750f3508ea8e062acdee6488884ce5a53d07e7febc9b9d439db0"
+   },
+   {
+    "name": "sort order is UTF-8 BYTES, not UTF-16 code units",
+    "why": "THE ONLY CASE THAT CAN CATCH A PLAIN `a < b` IN THE MIRROR. Go compares strings bytewise, JavaScript's < compares UTF-16 code units, and these two ids order OPPOSITELY under the two rules: U+FFFD is EF BF BD in UTF-8 and 0xFFFD in UTF-16, while U+1F600 is F0 9F 98 80 in UTF-8 and the surrogate pair 0xD83D 0xDE00 in UTF-16 — so UTF-8 puts U+FFFD first and UTF-16 puts the emoji first. Every other multi-entry case here is ASCII, where the two rules agree, so deleting the TS compareUtf8 helper passes the whole suite without this one. Unreachable over the wire today; it is here because the divergence it pins is silent and the vector is free.",
+    "entries": [
+     {
+      "model_id": "�",
+      "source": "hf/�",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "😀",
+      "source": "hf/😀",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "",
+    "expected_hex": "418e0fe57cf710aa90801f7e9bfa21c3e2a893ed8997720e477e08cdc76fa147"
+   },
+   {
+    "name": "empty source is allowed",
+    "why": "A model whose provenance the node resolved to nothing is legitimate, and its empty lenStr must still occupy four bytes.",
+    "entries": [
+     {
+      "model_id": "m",
+      "source": "",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "",
+    "expected_hex": "9360f31e11793dfc89d13fd93ae168fa5e84a40f91bff84f3eb6ad6ddfeaa573"
+   },
+   {
+    "name": "duplicate model ids are REFUSED even when nothing else matches",
+    "why": "They cannot both answer 'what is this node serving as m', and a minter and a verifier breaking the tie differently compute different digests from identical input. The two entries agree on the ID AND NOTHING ELSE on purpose: a check that also compared source or state would still refuse two exact clones, so only a pair like this one — the shape an operator would actually build to slip a substituted model past an id-matching verifier — pins that the ID ALONE is the key.",
+    "entries": [
+     {
+      "model_id": "m",
+      "source": "hf/m",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "m",
+      "source": "hosted/elsewhere",
+      "weights_digest": "",
+      "weights_state": 3
+     }
+    ],
+    "error": "duplicate_model_id",
+    "expected_hex": ""
+   },
+   {
+    "name": "duplicate detected across an unsorted input",
+    "why": "The dedup runs after the sort, so an adjacent-pair check must still catch a pair the caller separated. These two ARE exact clones, which is what keeps that easier case covered once the vector above stopped being one.",
+    "entries": [
+     {
+      "model_id": "m",
+      "source": "hf/m",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "z",
+      "source": "hf/z",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "m",
+      "source": "hf/m",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "duplicate_model_id",
+    "expected_hex": ""
+   },
+   {
+    "name": "model ids that are PREFIXES of one another",
+    "why": "Sorting falls through to the length tiebreak only when one id is a prefix of the other, and every other multi-entry case here differs at some byte or has equal lengths — so this is the only case that pins the tail of the comparison. Unlike the surrogate-pair case above, this shape is not exotic: 'llama-3' and 'llama-3-instruct' is what a real catalog looks like, so a mirror reversing the tiebreak diverges on ordinary input.",
+    "entries": [
+     {
+      "model_id": "llama-3-instruct",
+      "source": "hf/llama-3-instruct",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     },
+     {
+      "model_id": "llama-3",
+      "source": "hf/llama-3",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "",
+    "expected_hex": "b24628a8559c24241ec2e0c008e400c482ac2d4b79b23426904566c960a190a8"
+   },
+   {
+    "name": "empty model id is REFUSED",
+    "why": "Nothing can match it against a request, so it can only pad the count.",
+    "entries": [
+     {
+      "model_id": "",
+      "source": "s",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 1
+     }
+    ],
+    "error": "empty_model_id",
+    "expected_hex": ""
+   },
+   {
+    "name": "measured with no digest is REFUSED",
+    "why": "The state claims the node hashed something and the entry shows nothing.",
+    "entries": [
+     {
+      "model_id": "m",
+      "source": "s",
+      "weights_digest": "",
+      "weights_state": 1
+     }
+    ],
+    "error": "state_digest_disagree",
+    "expected_hex": ""
+   },
+   {
+    "name": "DECLARED with no digest is REFUSED",
+    "why": "THE THIRD CORNER of the state/digest matrix, and the one a mirror is likeliest to drop: measured and declared share a branch here, so splitting them and letting declared through refuses nothing the other two cases test. Declared is a weaker claim than measured but it is still a claim, and an entry asserting it while showing no digest would otherwise fold into an attested catalog with nothing behind it.",
+    "entries": [
+     {
+      "model_id": "m",
+      "source": "s",
+      "weights_digest": "",
+      "weights_state": 2
+     }
+    ],
+    "error": "state_digest_disagree",
+    "expected_hex": ""
+   },
+   {
+    "name": "unverifiable WITH a digest is REFUSED",
+    "why": "The other direction, and the one a lenient mirror is likelier to allow: it looks like extra information rather than a contradiction.",
+    "entries": [
+     {
+      "model_id": "m",
+      "source": "s",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 3
+     }
+    ],
+    "error": "state_digest_disagree",
+    "expected_hex": ""
+   },
+   {
+    "name": "an unknown state byte is REFUSED",
+    "why": "Fail closed. A newer node's state would otherwise be hashed as one this verifier thinks it understands.",
+    "entries": [
+     {
+      "model_id": "m",
+      "source": "s",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 4
+     }
+    ],
+    "error": "unknown_weights_state",
+    "expected_hex": ""
+   },
+   {
+    "name": "state zero is REFUSED",
+    "why": "0 is the Go zero value and what a lenient JSON decoder yields for a missing weights_state. It must not mean measured, the strongest claim.",
+    "entries": [
+     {
+      "model_id": "m",
+      "source": "s",
+      "weights_digest": "sha256:ab12",
+      "weights_state": 0
+     }
+    ],
+    "error": "unknown_weights_state",
+    "expected_hex": ""
+   },
+   {
+    "name": "an entry breaking TWO rules reports the FIRST one",
+    "why": "Pins the check order, so Go and TypeScript report the same code for one input. The empty id is checked before the state.",
+    "entries": [
+     {
+      "model_id": "",
+      "source": "s",
+      "weights_digest": "",
+      "weights_state": 4
+     }
+    ],
+    "error": "empty_model_id",
+    "expected_hex": ""
+   }
+  ],
+  "h_app_json": [
+   {
+    "name": "well-formed entry",
+    "why": "The control for the cases below.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "error": "",
+    "expected_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5"
+   },
+   {
+    "name": "measured entry with weights_digest missing",
+    "why": "A lenient decoder reads the missing digest as \"\" and refuses measured-without-digest; JavaScript reads undefined, which is not \"\", and used to hash it as a measured claim with no digest. Both must refuse it as malformed.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_state\":1}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "measured entry with a null weights_digest",
+    "why": "JavaScript's TextEncoder encodes null as the four bytes \"null\".",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":null,\"weights_state\":1}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "null source",
+    "why": "Go decodes null into a string as \"\"; JavaScript keeps null.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":null,\"weights_digest\":\"\",\"weights_state\":3}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "model_id missing",
+    "why": "Go decodes it as \"\" and reports an empty id; JavaScript used to hash undefined as an empty string without the empty-id check firing.",
+    "entries_json": "[{\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "weights_state missing",
+    "why": "A lenient Go decoder reads 0.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\"}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "weights_state zero",
+    "why": "A present 0 is well-formed JSON and an unknown state.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":0}]",
+    "error": "unknown_weights_state",
+    "expected_hex": ""
+   },
+   {
+    "name": "weights_state above 255",
+    "why": "Go cannot store 300 in a uint8. It must be an unknown state in both implementations, not a decode failure in one.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":300}]",
+    "error": "unknown_weights_state",
+    "expected_hex": ""
+   },
+   {
+    "name": "weights_state 257",
+    "why": "257 truncates to 1 in a uint8, so a decoder missing the upper bound reads it as measured. 300 truncates to 44, still unknown, and cannot tell.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":257}]",
+    "error": "unknown_weights_state",
+    "expected_hex": ""
+   },
+   {
+    "name": "weights_state -255",
+    "why": "-255 wraps to 1 in a uint8, so a decoder missing the lower bound reads it as measured.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":-255}]",
+    "error": "unknown_weights_state",
+    "expected_hex": ""
+   },
+   {
+    "name": "weights_state null",
+    "why": "Malformed, not unknown: null into a Go float64 is a silent 0.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":null}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "weights_state 1.0",
+    "why": "JSON.parse yields 1, so Go accepts it too. Same digest as the well-formed entry.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1.0}]",
+    "error": "",
+    "expected_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5"
+   },
+   {
+    "name": "weights_state 1.5",
+    "why": "Not an integer.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1.5}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "weights_state as a string",
+    "why": "Wrong type.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":\"1\"}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "model_id as a number",
+    "why": "Wrong type.",
+    "entries_json": "[{\"model_id\":7,\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "key in the wrong case",
+    "why": "Go's default struct decoding matches keys case-insensitively; JavaScript does not. The strict decoder matches exactly.",
+    "entries_json": "[{\"Model_ID\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "an extra key is ignored",
+    "why": "Both implementations ignore unknown keys. Same digest as the well-formed entry.",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1,\"note\":\"x\"}]",
+    "error": "",
+    "expected_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5"
+   },
+   {
+    "name": "a null entry",
+    "why": "Not an object.",
+    "entries_json": "[null]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "a number entry",
+    "why": "Not an object.",
+    "entries_json": "[7]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "lone surrogates decode to one id",
+    "why": "Go's decoder turns an unpaired surrogate escape into U+FFFD, so these are duplicates in Go. JavaScript keeps the lone surrogates as distinct strings; its verifier must compare UTF-8 bytes, where TextEncoder also writes U+FFFD.",
+    "entries_json": "[{\"model_id\":\"\\ud800\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"\\udc00\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3}]",
+    "error": "duplicate_model_id",
+    "expected_hex": ""
+   },
+   {
+    "name": "malformed is checked before the per-entry rules",
+    "why": "The empty-id entry sorts first, but the malformed-entry pass runs over the whole list before sorting, so the code is malformed_model_entry.",
+    "entries_json": "[{\"model_id\":\"\",\"source\":\"s\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1},{\"model_id\":\"b\"}]",
+    "error": "malformed_model_entry",
+    "expected_hex": ""
+   },
+   {
+    "name": "duplicate ids keep their input order",
+    "why": "The sort is stable, so the valid \"dup\" stays first and the second is reported as a duplicate. An unstable sort (Go's pdqsort above 12 elements) can put the bad-state copy first and report unknown_weights_state instead.",
+    "entries_json": "[{\"model_id\":\"m19\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m18\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m17\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m16\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m15\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m14\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m13\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m12\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m11\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m10\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m09\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m08\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m07\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m06\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m05\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m04\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m03\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m02\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m01\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m00\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"dup\",\"source\":\"\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1},{\"model_id\":\"dup\",\"source\":\"\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":9}]",
+    "error": "duplicate_model_id",
+    "expected_hex": ""
+   }
+  ],
+  "h_posture": [
+   {
+    "name": "absent",
+    "why": "No posture field. Committed as absent, so a relay cannot add one.",
+    "posture_json": "",
+    "expected_hex": "f60e38bb5e542d1c5f6af42de0784e8ddb9ba689b881e80c3b60731954affd32"
+   },
+   {
+    "name": "null",
+    "why": "Go decodes null into a nil pointer: the same claim as absent, and the same digest.",
+    "posture_json": "null",
+    "expected_hex": "f60e38bb5e542d1c5f6af42de0784e8ddb9ba689b881e80c3b60731954affd32"
+   },
+   {
+    "name": "in_enclave",
+    "why": "The sealed_local posture: no upstream, no zero-retention flag.",
+    "posture_json": "{\"plaintext_terminates\":\"in_enclave\"}",
+    "expected_hex": "487cc2a3da667c623a1e965f57b96eb6fdf30d1bbf731bfbcd3d6240ace78041"
+   },
+   {
+    "name": "named upstream, xAI",
+    "why": "The attested_passthrough case this binding exists for.",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://api.x.ai/v1\",\"zero_retention\":true}",
+    "expected_hex": "dc63cd7878a74bb255c412a3546d96fa4eb4e78db6e974cf57afd0ab234281cf"
+   },
+   {
+    "name": "named upstream, zero_retention false",
+    "why": "Paired with the previous case: the flag alone must move the digest.",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://api.x.ai/v1\",\"zero_retention\":false}",
+    "expected_hex": "c45545e9bdf70790acd03683ec205ab54f2ecc4a63d42ec38643d992562f71de"
+   },
+   {
+    "name": "named upstream, lookalike host",
+    "why": "One changed host: a different digest, so a relay cannot swap the URL a verifier judges.",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://api.x.ai.attacker.example/v1\",\"zero_retention\":true}",
+    "expected_hex": "61b4a12e38b02d00c06a0ce192acc99604022ceb0624f62b13a001eae9c962dd"
+   },
+   {
+    "name": "explicit nulls inside",
+    "why": "Go leaves a string or bool field at its zero value on null; TypeScript must read null as '' and false, or the two hash different postures.",
+    "posture_json": "{\"plaintext_terminates\":\"in_enclave\",\"upstream_base_url\":null,\"zero_retention\":null}",
+    "expected_hex": "487cc2a3da667c623a1e965f57b96eb6fdf30d1bbf731bfbcd3d6240ace78041"
+   },
+   {
+    "name": "empty object",
+    "why": "Present but empty is NOT absent: the presence byte differs.",
+    "posture_json": "{}",
+    "expected_hex": "e7280e6827a43818078fad75cb6a303f48e27c75bffaa1ef742502df732c9535"
+   },
+   {
+    "name": "unknown key",
+    "why": "An unrecognised key is ignored by both decoders and does not enter the preimage.",
+    "posture_json": "{\"plaintext_terminates\":\"in_enclave\",\"future_field\":\"x\"}",
+    "expected_hex": "487cc2a3da667c623a1e965f57b96eb6fdf30d1bbf731bfbcd3d6240ace78041"
+   },
+   {
+    "name": "non-ASCII URL",
+    "why": "Lengths are UTF-8 byte counts, not UTF-16 code units.",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://exämple.test/v1\"}",
+    "expected_hex": "b8eb944fd099fb0ed5ee327f5e1d375245944a19aed9197626feab8e7e2276f9"
+   },
+   {
+    "name": "field boundary",
+    "why": "lenStr framing: moving bytes between two adjacent strings must change the digest.",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstreamh\",\"upstream_base_url\":\"ttps://x\"}",
+    "expected_hex": "8d975d784d8651c610ec9c3dee46b660bb0fcf765b965d1c58d559f3fbfe3f8d"
+   },
+   {
+    "name": "named upstream, attested gateway",
+    "why": "The ACI gateway posture: the bound upstream_attested bit, which a relay cannot set.",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://gateway.example/v1\",\"upstream_attested\":true}",
+    "expected_hex": "2b38a4eed61958279fbf96a6c6d5e4ca2a362293bc0f87538432c1ce5a2323e9"
+   },
+   {
+    "name": "bool order",
+    "why": "zero_retention and upstream_attested swapped: the two flag bytes are positional.",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://api.x.ai/v1\",\"upstream_attested\":true}",
+    "expected_hex": "1597570bb421160a38f8c896fbd45b5c9b6b611904cfb8da5d80114cd9247b68"
+   }
+  ],
+  "aux_binding": [
+   {
+    "name": "node id zero, pending catalog",
+    "why": "A little-endian implementation agrees with a big-endian one on id 0 and on nothing else, so this case alone cannot tell them apart — it is here to pair with the ones below.",
+    "node_id": "0",
+    "h_app_hex": "86097ce8ac700d38448258745c15beca14c43ecff86f94ec1dce3f1767be0e8b",
+    "h_posture_hex": "f60e38bb5e542d1c5f6af42de0784e8ddb9ba689b881e80c3b60731954affd32",
+    "nonce_hex": "",
+    "expected_hex": "f03878f77ab5dfd9ebf16f1fd9497283514342fb378a1d06cf0bba50ab6726e8"
+   },
+   {
+    "name": "small node id",
+    "why": "The ordinary case.",
+    "node_id": "42",
+    "h_app_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5",
+    "h_posture_hex": "f60e38bb5e542d1c5f6af42de0784e8ddb9ba689b881e80c3b60731954affd32",
+    "nonce_hex": "",
+    "expected_hex": "58b7559f921471ee2b2f298e7bbccd3514c6816eec8d5b9cd42e89d57a6c6e8f"
+   },
+   {
+    "name": "node id above 32 bits",
+    "why": "Catches a 32-bit truncation that every small id hides.",
+    "node_id": "8589934592",
+    "h_app_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5",
+    "h_posture_hex": "f60e38bb5e542d1c5f6af42de0784e8ddb9ba689b881e80c3b60731954affd32",
+    "nonce_hex": "",
+    "expected_hex": "4b9aa258374f8c904de828a8f9117f6e943ba5b4c5fa4b785845fbe653d7dfa4"
+   },
+   {
+    "name": "max uint64 node id",
+    "why": "The boundary that forces node_id to ride as a decimal string rather than a JSON number.",
+    "node_id": "18446744073709551615",
+    "h_app_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5",
+    "h_posture_hex": "f60e38bb5e542d1c5f6af42de0784e8ddb9ba689b881e80c3b60731954affd32",
+    "nonce_hex": "",
+    "expected_hex": "884251ffca08b2c21177311770c7d3b7a2c59a3bb69882d42cd169ce0d8a9238"
+   },
+   {
+    "name": "absent nonce",
+    "why": "Paired with the next case.",
+    "node_id": "7",
+    "h_app_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5",
+    "h_posture_hex": "f60e38bb5e542d1c5f6af42de0784e8ddb9ba689b881e80c3b60731954affd32",
+    "nonce_hex": "",
+    "expected_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe"
+   },
+   {
+    "name": "explicit all-zero nonce",
+    "why": "THE PAIR: it must produce the IDENTICAL digest to an absent nonce, because absent IS 32 zero bytes. That is why 'I supplied a nonce and got zeros back' cannot be detected here and must be a verifier-side failure — this function cannot see what was asked for.",
+    "node_id": "7",
+    "h_app_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5",
+    "h_posture_hex": "f60e38bb5e542d1c5f6af42de0784e8ddb9ba689b881e80c3b60731954affd32",
+    "nonce_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "expected_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe"
+   },
+   {
+    "name": "a real nonce",
+    "why": "The on-demand ?nonce= path. Different digest for the same catalog and node, which is the whole point of liveness.",
+    "node_id": "7",
+    "h_app_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5",
+    "h_posture_hex": "f60e38bb5e542d1c5f6af42de0784e8ddb9ba689b881e80c3b60731954affd32",
+    "nonce_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "expected_hex": "45be50db1df05e80620adceded9bd9f8b9fd1be1c6b88b343a176d4b6db30c43"
+   },
+   {
+    "name": "a named-upstream posture",
+    "why": "H_posture sits between H_app and the nonce; swapping the two 32-byte fields must change the digest, which only a case with both non-trivial can show.",
+    "node_id": "7",
+    "h_app_hex": "24ef47a813ffc809daf76687bc76cd9b244398c15bf7f8dfb1412de8c9409aa5",
+    "h_posture_hex": "dc63cd7878a74bb255c412a3546d96fa4eb4e78db6e974cf57afd0ab234281cf",
+    "nonce_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "expected_hex": "c8d91efa99e0fe331fe20948ce808ae46fe9bc762a8e14dfb55e45cb5066dce1"
+   }
+  ],
+  "report_data": [
+   {
+    "name": "operator id zero",
+    "node_pubkey": "age1ysu8p4akgwu3rj8h5hcqntxmmhum9rxuy5mz9xsxgkju5q42sd4sswf5t2",
+    "operator_id": "0",
+    "expected_hex": "442d02c7eda67203676f225bc4d9d76a60577285a2f358961ba6bc8d12403680",
+    "expected_b64": "RC0Cx+2mcgNnbyJbxNnXamBXcoWi81iWG6a8jRJANoA="
+   },
+   {
+    "name": "small id",
+    "node_pubkey": "age1ysu8p4akgwu3rj8h5hcqntxmmhum9rxuy5mz9xsxgkju5q42sd4sswf5t2",
+    "operator_id": "42",
+    "expected_hex": "dd235152ba071fb26e2a8b0b605f754635efb9006763f739bd625457eb3cd3e8",
+    "expected_b64": "3SNRUroHH7JuKosLYF91RjXvuQBnY/c5vWJUV+s80+g="
+   },
+   {
+    "name": "above 32 bits",
+    "node_pubkey": "age1ysu8p4akgwu3rj8h5hcqntxmmhum9rxuy5mz9xsxgkju5q42sd4sswf5t2",
+    "operator_id": "8589934592",
+    "expected_hex": "f8823b6607c4188ac2c40a49e6db0f3e9b53952a8aef5d2bbb3ac0aad95c441b",
+    "expected_b64": "+II7ZgfEGIrCxApJ5tsPPptTlSqK710ruzrAqtlcRBs="
+   },
+   {
+    "name": "max uint64",
+    "node_pubkey": "age1ysu8p4akgwu3rj8h5hcqntxmmhum9rxuy5mz9xsxgkju5q42sd4sswf5t2",
+    "operator_id": "18446744073709551615",
+    "expected_hex": "a78c91c5da67e5510b60333a7b9341448603e8cf2a63faed5c30f1a29fde5b64",
+    "expected_b64": "p4yRxdpn5VELYDM6e5NBRIYD6M8qY/rtXDDxop/eW2Q="
+   },
+   {
+    "name": "empty pubkey",
+    "node_pubkey": "",
+    "operator_id": "42",
+    "expected_hex": "a6bb133cb1e3638ad7b8a3ff0539668e9e56f9b850ef1b2a810f5422eaa6c323",
+    "expected_b64": "prsTPLHjY4rXuKP/BTlmjp5W+bhQ7xsqgQ9UIuqmwyM="
+   },
+   {
+    "name": "pubkey with surrounding whitespace",
+    "node_pubkey": "  age1ysu8p4akgwu3rj8h5hcqntxmmhum9rxuy5mz9xsxgkju5q42sd4sswf5t2\n",
+    "operator_id": "42",
+    "expected_hex": "0b48d2f152faad75defa013648243905350b2baaf2868eae4b10165ecd3cdb2a",
+    "expected_b64": "C0jS8VL6rXXe+gE2SCQ5BTULK6ryho6uSxAWXs082yo="
+   },
+   {
+    "name": "pubkey with an interior space",
+    "node_pubkey": "age1ysu8 p4akgwu3rj8h5hcqntxmmhum9rxuy5mz9xsxgkju5q42sd4sswf5t2",
+    "operator_id": "42",
+    "expected_hex": "d89b562427690efdc8e0dc8e9eef89940c82d04459a64fff582ad84ae035ef8d",
+    "expected_b64": "2JtWJCdpDv3I4NyOnu+JlAyC0ERZpk//WCrYSuA1740="
+   },
+   {
+    "name": "pubkey case is significant",
+    "node_pubkey": "AGE1YSU8P4AKGWU3RJ8H5HCQNTXMMHUM9RXUY5MZ9XSXGKJU5Q42SD4SSWF5T2",
+    "operator_id": "42",
+    "expected_hex": "901813abc8ce8cb7a9cfe52728cbe2634e2336c9cb33fb49a38b980d9445f061",
+    "expected_b64": "kBgTq8jOjLepz+UnKMviY04jNsnLM/tJo4uYDZRF8GE="
+   },
+   {
+    "name": "pubkey with a NUL byte",
+    "node_pubkey": "abc\u0000def",
+    "operator_id": "42",
+    "expected_hex": "7b61ed155add2a38ce4c5d7febedf3f74abc325a49ab0fe897913d7eb07abab5",
+    "expected_b64": "e2HtFVrdKjjOTF1/6+3z90q8MlpJqw/ol5E9frB6urU="
+   },
+   {
+    "name": "non-ASCII pubkey is hashed as UTF-8",
+    "node_pubkey": "kéy-π",
+    "operator_id": "42",
+    "expected_hex": "e3071cc484e3ff1f2b89743d4edcf102df8ab6c27bf620716b77e979bfae73cb",
+    "expected_b64": "4wccxITj/x8riXQ9TtzxAt+KtsJ79iBxa3fpeb+uc8s="
+   }
+  ],
+  "aux_verify": [
+   {
+    "name": "unchallenged cached bundle",
+    "why": "The ordinary case.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "challenged, echo matches",
+    "why": "The ?nonce= path.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "challenge_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "aux_hex": "45be50db1df05e80620adceded9bd9f8b9fd1be1c6b88b343a176d4b6db30c43",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "challenged, echo in upper case",
+    "why": "Both implementations decode hex case-insensitively and compare bytes.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "0102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F20",
+    "challenge_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "aux_hex": "45be50db1df05e80620adceded9bd9f8b9fd1be1c6b88b343a176d4b6db30c43",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "challenged, echo absent",
+    "why": "A replayed cached bundle. Hashing 32 zero bytes would verify it; the verifier must refuse because it asked for a nonce.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "nonce_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "challenged, echo is another caller's nonce",
+    "why": "A replayed bundle minted for someone else's challenge. Its binding is valid for the nonce it carries, so hashing the echo would verify it.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1",
+    "challenge_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "aux_hex": "9cd9c7e4e58d5b281bfe00e275cac7836c798302e25623740b55eb2b64c3038e",
+    "error": "nonce_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "challenged, echo malformed",
+    "why": "Refused as a nonce mismatch, not a malformed nonce: the verifier asked for a specific value.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "zz",
+    "challenge_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "aux_hex": "45be50db1df05e80620adceded9bd9f8b9fd1be1c6b88b343a176d4b6db30c43",
+    "error": "nonce_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "unchallenged, bundle carries a nonce",
+    "why": "A bundle minted for another caller's challenge still verifies for a verifier that sent none.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1",
+    "challenge_hex": "",
+    "aux_hex": "9cd9c7e4e58d5b281bfe00e275cac7836c798302e25623740b55eb2b64c3038e",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "unchallenged, nonce not hex",
+    "why": "Refused rather than read as absent.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "malformed_nonce",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "unchallenged, nonce too short",
+    "why": "Exactly 64 hex characters or refused.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "malformed_nonce",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "sibling node's bundle",
+    "why": "Minted by node 8, checked against node 7's chain-resolved id.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "b0288f11972c78a998de8b8882c09ddf65d6d46b3409308021a3bcb8d43b4a51",
+    "error": "aux_binding_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "empty catalog, honest",
+    "why": "A node serving nothing, or still booting. Verifies.",
+    "node_id": "7",
+    "entries_json": "",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "6e9d5eba30b9f5f99c7faf4ac58e4f828d26de731da8264657ace8a1b8efceaf",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "catalog withheld",
+    "why": "The quote commits to a catalog the bundle does not publish.",
+    "node_id": "7",
+    "entries_json": "",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "happ_preimage_missing",
+    "tag": "happ_preimage_missing"
+   },
+   {
+    "name": "sibling node's empty-catalog bundle",
+    "why": "Also happ_preimage_missing: with no entries, a node-id mismatch and a withheld catalog cannot be told apart.",
+    "node_id": "7",
+    "entries_json": "",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "29677c14f06364f07a42b79d6e6191dfa28266f9c4e763621ed1e473226c03a8",
+    "error": "happ_preimage_missing",
+    "tag": "happ_preimage_missing"
+   },
+   {
+    "name": "catalog edited in transit",
+    "why": "A relay changed a digest.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ff99\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "aux_binding_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "malformed catalog",
+    "why": "Refused before the comparison.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "malformed_model_entry",
+    "tag": "happ_preimage_invalid"
+   },
+   {
+    "name": "nonce is checked before the catalog",
+    "why": "Pins the order: a nonce mismatch is reported even when the catalog is also malformed.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "nonce_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "challenge is all zero",
+    "why": "Zeros hash the same as no nonce, so a cached bundle with a 64-zero nonce field would pass as fresh. The verifier's own challenge is refused.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "0000000000000000000000000000000000000000000000000000000000000000",
+    "challenge_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "zero_challenge",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "challenge starts with a zero byte",
+    "why": "Only an all-zero challenge is refused. A check on the first byte would refuse one honest random challenge in 256.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "0002030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "challenge_hex": "0002030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "aux_hex": "6e1975a51448165cbd104843a332742bac016fb68f2587a269c2e31cbc55513a",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "app_models is null",
+    "why": "Go decodes null as an absent list; TypeScript must treat it the same, not as a malformed list.",
+    "node_id": "7",
+    "entries_json": "null",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "6e9d5eba30b9f5f99c7faf4ac58e4f828d26de731da8264657ace8a1b8efceaf",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "app_models is null, catalog withheld",
+    "why": "null must reach the missing-catalog check, not fail on reading the list.",
+    "node_id": "7",
+    "entries_json": "null",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "happ_preimage_missing",
+    "tag": "happ_preimage_missing"
+   },
+   {
+    "name": "app_models is [], catalog withheld",
+    "why": "An explicit empty list is the same claim as an absent one.",
+    "node_id": "7",
+    "entries_json": "[]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "happ_preimage_missing",
+    "tag": "happ_preimage_missing"
+   },
+   {
+    "name": "unchallenged, nonce too long",
+    "why": "The echo is node-controlled; 66 hex characters must be refused, not decoded into 32 bytes past the end.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2000",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "malformed_nonce",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "catalog with a duplicate id",
+    "why": "Each HApp refusal is happ_preimage_invalid, not a disagreement.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3},{\"model_id\":\"m\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "duplicate_model_id",
+    "tag": "happ_preimage_invalid"
+   },
+   {
+    "name": "catalog with an empty id",
+    "why": "As above.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":3}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "empty_model_id",
+    "tag": "happ_preimage_invalid"
+   },
+   {
+    "name": "catalog whose state contradicts its digest",
+    "why": "As above.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"\",\"weights_digest\":\"\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "state_digest_disagree",
+    "tag": "happ_preimage_invalid"
+   },
+   {
+    "name": "catalog with an unknown state",
+    "why": "As above.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":9}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "unknown_weights_state",
+    "tag": "happ_preimage_invalid"
+   },
+   {
+    "name": "posture honest",
+    "why": "The attested_passthrough case: the published posture is the one the quote commits to.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://api.x.ai/v1\",\"zero_retention\":true}",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "e2230ab9f594b5e9ed33f4ecd3cfe9c106f42aa478d4e27895a9306c1e468438",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "posture URL rewritten in transit",
+    "why": "The lookalike attack against an honest node: the binary signed api.x.ai, a relay publishes an attacker host. Refused.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://api.x.ai.attacker.example/v1\",\"zero_retention\":true}",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "e2230ab9f594b5e9ed33f4ecd3cfe9c106f42aa478d4e27895a9306c1e468438",
+    "error": "aux_binding_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "posture signed with the lookalike",
+    "why": "The binding verifies — it proves only what the binary derived. Judging the URL is the verifier's next step, not this one.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://api.x.ai.attacker.example/v1\",\"zero_retention\":true}",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "d9cf77cd776984119749e07c7ffcde99d3725ed50217882f46c3d0a759836df1",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "zero_retention flipped on",
+    "why": "A relay upgrading the flag.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://api.x.ai/v1\",\"zero_retention\":true}",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "0c7ac92bdaaef0b3e5c7fd3f7226b6ae5386e3ed31c3adbbb3d720e0cf3100ec",
+    "error": "aux_binding_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "posture stripped",
+    "why": "The quote commits to a posture the bundle no longer carries.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "e2230ab9f594b5e9ed33f4ecd3cfe9c106f42aa478d4e27895a9306c1e468438",
+    "error": "aux_binding_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "posture added",
+    "why": "The quote commits to no posture; the bundle carries one.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://api.x.ai/v1\",\"zero_retention\":true}",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "aux_binding_mismatch",
+    "tag": "aux_binding_mismatch"
+   },
+   {
+    "name": "posture null",
+    "why": "null is absent: the same digest, so it verifies against an absent-posture quote.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "null",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "12855f91459111ba6fde167ec23e9c7877e44f86d4c15a086c0909e55baa4efe",
+    "error": "",
+    "tag": ""
+   },
+   {
+    "name": "posture stripped, empty catalog",
+    "why": "With no entries every mismatch reads happ_preimage_missing — the digest cannot say which input moved.",
+    "node_id": "7",
+    "entries_json": "",
+    "posture_json": "",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "c7a127cae022d2738d139282ebfa2d5fa72971dcbfa6de88d0c94c4bab6a11f9",
+    "error": "happ_preimage_missing",
+    "tag": "happ_preimage_missing"
+   },
+   {
+    "name": "upstream_attested set in transit",
+    "why": "A relay claiming the node appraises its upstream, to pair with an injected upstream_attestation block. Refused.",
+    "node_id": "7",
+    "entries_json": "[{\"model_id\":\"m\",\"source\":\"hf/m\",\"weights_digest\":\"sha256:ab12\",\"weights_state\":1}]",
+    "posture_json": "{\"plaintext_terminates\":\"named_upstream\",\"upstream_base_url\":\"https://gateway.example/v1\",\"upstream_attested\":true}",
+    "echoed_nonce": "",
+    "challenge_hex": "",
+    "aux_hex": "f331c259a400f9b61c1a934407ea09f1e19f5dd6c38a68153b2f51c325995a1d",
+    "error": "aux_binding_mismatch",
+    "tag": "aux_binding_mismatch"
+   }
+  ]
+ },
+ "ephemeral": {
+  "comment": "Generated by proto/go/zs TestEphemeralVerdictVectors. Each case is one probe's advertisement as the wire carries it, checked against the node's chain-resolved (operator_id, node_id) and Ed25519 signing_key (hex) at now (unix seconds), by a payer whose own deployment id is deployment (absent: unknown) against a node advertising proto_version. Only ephemeral_sig_v2, bound to the payer's deployment, is checked; ephemeral_sig is the legacy signature, refused alone at every version. want.outcome is absent | verified | expired | rejected | unparseable; want.stale is the relay-staleness signal, set only on a verified block.",
+  "cases": [
+   {
+    "name": "no advertisement",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "absent",
+     "stale": false
+    }
+   },
+   {
+    "name": "a fresh, genuine block",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "at the freshness target is still fresh",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800000240,
+     "ephemeral_issued_at": 1799998740,
+     "ephemeral_sig": "5iJuKsFytUsO7D4NwmWFtdO5LytNeGJjTesBVC+0V232z9A6QnrKCMf/iCc6+BvK39U2Bl8K72f6wNjeD/rtAA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "jyUsT+FzVfZaCLHvzVuvP4N1agyQ7r5HUOqoCF9cQFjoXSNgwX8JGNJ+draH76mknAY9kT7w1UTkUntYqv9rBw=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "past the freshness target is stale but usable",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800000239,
+     "ephemeral_issued_at": 1799998739,
+     "ephemeral_sig": "zuj+VtNFdxh+fbF1o8a4kTNXiDNJ3lM4r5G8bToMAbc5LpjzxwVUOKVFEWQIMBeU6PNIzG+9o8RwJuITuf4PCQ==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "yhCpniNrg0bYcva0kXnAYzg/YP+YS032N8u1+JiFRtGZKK3YgXUVeQ3u4NOyVwJnPyxUHPjCwfl1aqXJt/hFAA=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": true
+    }
+   },
+   {
+    "name": "at expiry plus skew is still live",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1799999940,
+     "ephemeral_issued_at": 1799998440,
+     "ephemeral_sig": "/0w+adYq7DgChWNy6Ml4aWH4YbeCW4dI/O2PI+RX2pyElpVidWaKyGrDZpuEhHpBzJYSOzeaq/qQuiyEqnqRBA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "2UT0y3YSKBMuO76S9hYfwLGB48MyFLk6MtgszNILutEbFMODCLV5uxzbmUU/oLdlpjvWjuC3VeUiOD/enc2ZCw=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": true
+    }
+   },
+   {
+    "name": "past expiry plus skew is expired",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1799999939,
+     "ephemeral_issued_at": 1799998439,
+     "ephemeral_sig": "bnSXSj/0DT3DaitQjyc7EY5FD/uBnlyJd3Jw6Jz3GlaMBdTxcqsWmc/QMELE7OKTiTkJ1XYFqndHkO/lOxLSDA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "i68C29DXiVGqKwV6pmJpocqu/Inirx8c68WrbUf1DqRZY8nW3RmrFIawXDULxLySBdbN6JS/APfQmFp05xoGAw=="
+    },
+    "want": {
+     "outcome": "expired",
+     "stale": false
+    }
+   },
+   {
+    "name": "a lifetime at the cap",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800002340,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "NWF5otlMfJpXeczF5i+sJ6gdD5+OCZyoarr7khpDiyYjWf3MiiqDijRvCnB16Ox5bQRd+aVKYeQr9TrbK44FCg==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "lTIug//T0CoB+bAHOJIO09ZkBC/6pEh67GF+OPRh22pXHYV95TXOvRbSj+by2H/F8uYGaxQz/wasvW+6cxobCQ=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "a lifetime over the cap",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800002341,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "qx+rY5dc+Au1I1+6+K3Z6fyaz4hTrk0ADXG3fAt0WX2Hw9Fr3o4BoxzUIGkjdLYGUD9s1NjYDwmppSJoIpI7CA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "dEW3XD7OAsGXqjvH4JkuGAEttc0DlBlmm7kssXcQALZAqS9XIqA5Zubg+3Sptp0G10QiIkuQnkyAte3V0eMDBg=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "expiry before issue",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1799999939,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "4Dt5KUEofrI3LrYzwObsGOTdFi7c0nqPuYOB4BoxPeI1Hl8NWPSisldhzGtXUSKJzP51Vtmz24d5T8gwUTjzAQ==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "GfVqYIn85aiXsTZun9Vhl4UmSZYH0LrNMz2/lbyodQ1pTNS9x2SYkej9Z/82br2YXZqQMqW0eKGchgk8az8vBw=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "issued at the skew limit",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001560,
+     "ephemeral_issued_at": 1800000060,
+     "ephemeral_sig": "o6bJAjzcqckhbPWtLGHu1HL/k9zifIfbPgkTDZSrsLFzvyLCpMPwiXfGAozdybqsrxGYpKDs9rxZ5/PWM/vvAw==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "TipzFeA3YvHw8tbODsHnAo3uBYGicP14FVoHK+CqNxmwT24v+D6YP/FtCOvuQPTVY9t0MKctqk7N0g2N5PDwCA=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "issued past the skew limit",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001561,
+     "ephemeral_issued_at": 1800000061,
+     "ephemeral_sig": "z1o1OYGFKiH+HASo7DPjf06ibjwysZtpUdmrY5dHmzWoYIavZHYxcHUHmvpGloInFrPxopVXVQNdVJKQNGT7CQ==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "VPnYjHreHUevD6xlrQn1BTwD6NifAjwCOLIG8hN5va71W5pqfwWi7CCvqEgkrD9S0Drp9TAY/mvnnRJS4kkwAg=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "no issued_at (a pre-v2 node)",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 0,
+     "ephemeral_sig": "V80R1jB2wJ7BVOU27dCKIEwbvUMWjDdHO0WMG4pez8IWJ6b6+4vT1yQFXpN8YMSlEB4v1Pz9qdIDArvDEprZAg==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "y3yWtLwoB1LMmg/8IqojY0vIwetS6832spCNn5YvsWdUewJtjwQ+Z4IUY6DlS3lc6UEzK1/wU/Pw5ckYJRhIAw=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "signed for another operator",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "1oZw88tB0B9WrBoClJBpKGJ0vGLGKIimgcY2g4waFLynM+4EScMjHQwXZ+J9U840vgZm2zfsgPMb0rUz6PajDw==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "CbWtd64Eb6SNgREPjKgXKAVfoCjpu1MtdYhkP74D1FYbFkz0Yrjof9SBVcNuWnebjXQnVlGgjTV7d4qZ1e4rBA=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "signed for a sibling node",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "w4CI3YcA/Wj+tAq5wDNTVL8zmMTVqh9leP+W43gXU6P7XF0ewAibvdu8P9xSADoLR/Y5sqrtWfXgS1NuuYJHDA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "jaXizN7lmrdbx70mri5C8XRL16PE8Mjwa7TgrBC/XQNA7gO/ge1zhFoUAlHzlm4ydV51ULeVq9U6Uw4LuBS7AA=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "expiry altered after signing",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001441,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "recipient swapped after signing",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq5cu47z",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "a flipped signature byte",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "ekROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "no signature",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signature that is not base64",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "!0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signature with a line break",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1Bu\r\nXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signature with a space",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1Bu XM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signature with a tab",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1Bu\tXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signature with set padding bits",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAf=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "a short signature",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkfl"
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "a bound block without the legacy signature",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signing key of the wrong length",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d2",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed recipient with a bad checksum",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8q",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "WsxoyB5hK+YubI9BHmKIGxxKnu+hx3Bg0MqcZwId4UnD6JaD3NrK1PO2OpbWpti3pcX7F+Y4QKe/1DDWfn6YBQ==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "dqwyxTp8OtCmi/hW3CA5F+babySGCbza3bkR0nVx9rNiOUWdtmDDCJy0geRKjfD/Cv/1FULJnHkRPpM74uMxAg=="
+    },
+    "want": {
+     "outcome": "unparseable",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed recipient in mixed case",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1Rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "/DzwXCl0txPX/ijsukjP6lhkxmdeuP7ksljcPYdofbscBP/mC9AST9DUrcbLAc9Zdgu4t+peSD4lxSdt5YSAAw==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "ggyGtysxdNb7HzE393giWahT95ry3W9Yi0D5aSe/vlbxy3eaXCUHSiGkg+61n81uCaib4w9qLDffK2ZNcYt/DA=="
+    },
+    "want": {
+     "outcome": "unparseable",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed recipient in upper case",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "AGE1RC8WP62CFVMLDWHM49MDP5LG3GU6QKRS2WHHACTP0W9NQJK6WP7SL74D8S",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "fFqneGC7DEYHBRDcgKrbHJ/yHU5jxxCQz10MNKLTZRSt9lr/johXiUAZx7WYxATrRu8C8H73vnyawA93e87UAw==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "fVMcZGdzaY0CvR2AV2QuM+KnPw8n+kzSYV9vQwL2Emr79aV/zPmN05+Nhlm+VxcPNHJZKhtdgJwfZcMa0RDAAQ=="
+    },
+    "want": {
+     "outcome": "unparseable",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed recipient of another type",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "agf1tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfdqeqdw90",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "EXsyYwkFzTVRYLW0gamxBK5fzBukWgGaOjm/QVH3uGGYs2SeqDoKhaaiwdRxrImNWOm3riTLvrnV2dcp1q6oDw==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "5osW7kQ7Pbe6k4jVKQz4l1veC0cfcslo8VjUvVqHn4OAUsPHSjs3bNAbyVFanUAg57rjpYuKkTQLRFNFKYr7DA=="
+    },
+    "want": {
+     "outcome": "unparseable",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed 31-byte recipient",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfd95kj6tg7nlkhq",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "TZpKtXyRpqy6lIv/HMzd7ZWzzwgY4GAyHXFfpadc3a1hw4JSmDAw3aoBn7AhPgiZy/OAlrX2HQzO64YHcdFLCw==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "W9WbK1FlpoAPWUTT5CJrAfiLnOCVBlwga3y3h9cFgZ1ipXe6F9q8eSMTASElUdg8lijwB6Dpsau1eMvFTVELAw=="
+    },
+    "want": {
+     "outcome": "unparseable",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed 33-byte recipient",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfd9546d3eh",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "uoST6VgOTGkVvIX9rYpo/+S8P62uyAddqtSZBaUx+hqAtx6JAN2RtEHYS1E724YTDMNPU+mMlzuHASvAcUdeDQ==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "7pNppZG7fQbbGm0kuIQBhtLhoJVfSZASAn4UyD6h8eyNC1WIcquH1pzLwuGLUVPb7xk5ak+o60rbwZy7dscuBg=="
+    },
+    "want": {
+     "outcome": "unparseable",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed recipient with non-zero padding",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfd95kj6tfdpvtq5kk",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "fI2zR5fMwH1BPYF9/3N4FnKiosi3au/fUrx95Jgf2/OnsQ0Mw7KE/Z+mlKFnOcI/NWYJt+L6DebRbuAjzIXmBw==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "gJFu3cE6SC+fNkZKVv/d8bOrLntHaH0cfIS4/VAfz1pW4WQ9CVvU8aNFQshPCLEeau0Oj+2b7nl+sIwjLUZeDw=="
+    },
+    "want": {
+     "outcome": "unparseable",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed recipient that is not bech32",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1notarecipient",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "2fCSo2FyUdMu+AOv4+hyEGNnUJkZYSrx3KLoHfz+jtUjWx1B5e6ksb/FupFJ1YNwZha98rJujkDOwqOZ5OJ8Bg==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "3djgc3mj2NWDZKGL5DRFeomhoE3iKfoUgD24mfk/KUf9fn3Sv7Jahg1kKtJVOWJ26R0ijG7K5Sg7035PnkjbAQ=="
+    },
+    "want": {
+     "outcome": "unparseable",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed recipient with a Kelvin sign",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qKrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "RptbJbrP6WLdwd/YKizNfbk8Lw43R5gHtEl9WfQ2SWORcs9C6iaCowPZpy1VN4oUc2oJVDlznNxoPrTmu9DbDQ==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "f9K58+AHRjLrHGyTDufAWdoqC1JcZonDqADOuf3fUL7zYy9+I3AYL88hNIyvjgyApiQb0GK7BTJ1ja464I7BAA=="
+    },
+    "want": {
+     "outcome": "unparseable",
+     "stale": false
+    }
+   },
+   {
+    "name": "an expired block with an unparseable recipient",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1notarecipient",
+     "ephemeral_expiry": 1799999939,
+     "ephemeral_issued_at": 1799998439,
+     "ephemeral_sig": "eR1GBujTDGRVRrSr6b/iI/JO5739RZC5eiR+I+ieJceb78Nt3R0aBSn8/mSMBFbaYzMyDFFD2eWzwa0ejAODBQ==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "1a/0AdSkkPVIcC/OSU2Euvl6tpfavyY9txcp3/hg6Bn69R/pZ51jOXJZF1J7V7Javcn7OtBT/ANwQGNaHdK6Aw=="
+    },
+    "want": {
+     "outcome": "expired",
+     "stale": false
+    }
+   },
+   {
+    "name": "a signed all-zero recipient parses",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq5cu47z",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "ZPvAfkwLpRk2KquHhk454Gov1p7IwXSG1meOimhgi3UFUY7IM9vQagWRtmx9llqOe9zmE8aimRv9rKsiZOVvDw==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "tA8RNPqUMC7N0+nruEO6daNr/QWsF/Y4nu9wYCPj5aaHxpWsYilRMo1YFd/RZr+cSQhnfb/kMdysfiPFfHluBg=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a 9.14 node signed for this deployment",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.14",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a 9.13 node signed for this deployment",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.13",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "verified",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a 9.13 node signed for another deployment",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.13",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "vcwwxME4QvoN8c2mVrWwh5M0MnWKTFRNRA8bgsbhm20=",
+     "ephemeral_sig_v2": "qt7dlrSrRPPhsjK24UmLJycoHMNYZfH5aJCVg8ge+wLn2ATXIRTI8Ic8rq5lluOxIz4sNr4xzK2tCDgyHLfGAw=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a 9.13 node with only the legacy signature is refused",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.13",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a 9.12 node with only the legacy signature is refused",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.12",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a node with no version and only the legacy signature is refused",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a block with its deployment and bound signature stripped is refused",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.14",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a block with its deployment stripped is refused",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.14",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a payer with no deployment refuses a bound block",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "proto_version": "9.13",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "vcwwxME4QvoN8c2mVrWwh5M0MnWKTFRNRA8bgsbhm20=",
+     "ephemeral_sig_v2": "qt7dlrSrRPPhsjK24UmLJycoHMNYZfH5aJCVg8ge+wLn2ATXIRTI8Ic8rq5lluOxIz4sNr4xzK2tCDgyHLfGAw=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a payer with no deployment refuses a legacy block",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "proto_version": "9.12",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a v2 signature that does not verify",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.13",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a deployment that is not 32 bytes",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.13",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "AAAA",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a malformed deployment from an older node",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.12",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "AAAA",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: a malformed deployment to a payer that knows none",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "proto_version": "9.13",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "AAAA",
+     "ephemeral_sig_v2": "e0ROXmAACdK4DAuFaHz5+dkqERwz5ZcKTR+eg1BuXM/O/J6NAU8f3b5rIpvGa6Wn0ox1Kosr/EcTOP8PCkflAQ=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: an older node whose bound signature names another deployment",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.12",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1800001440,
+     "ephemeral_issued_at": 1799999940,
+     "ephemeral_sig": "pL9l3pn++652mAyEDxv14+e7115GKcsdJ0St1Yg1H0sH6kjyRGGW5OUOXFzadST/525fqNGcU7j9aGWKvH89BA==",
+     "ephemeral_deployment": "vcwwxME4QvoN8c2mVrWwh5M0MnWKTFRNRA8bgsbhm20=",
+     "ephemeral_sig_v2": "qt7dlrSrRPPhsjK24UmLJycoHMNYZfH5aJCVg8ge+wLn2ATXIRTI8Ic8rq5lluOxIz4sNr4xzK2tCDgyHLfGAw=="
+    },
+    "want": {
+     "outcome": "rejected",
+     "stale": false
+    }
+   },
+   {
+    "name": "bound: expiry is still checked",
+    "operator_id": 42,
+    "node_id": 7,
+    "signing_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "now": 1800000000,
+    "deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+    "proto_version": "9.13",
+    "advertisement": {
+     "ephemeral_age_pubkey": "age1rc8wp62cfvmldwhm49mdp5lg3gu6qkrs2whhactp0w9nqjk6wp7sl74d8s",
+     "ephemeral_expiry": 1799999939,
+     "ephemeral_issued_at": 1799998439,
+     "ephemeral_sig": "bnSXSj/0DT3DaitQjyc7EY5FD/uBnlyJd3Jw6Jz3GlaMBdTxcqsWmc/QMELE7OKTiTkJ1XYFqndHkO/lOxLSDA==",
+     "ephemeral_deployment": "lOQftVw6QJcjv1Yw8y9JBooLRgV+Z8TX1PoWY0cIN0w=",
+     "ephemeral_sig_v2": "i68C29DXiVGqKwV6pmJpocqu/Inirx8c68WrbUf1DqRZY8nW3RmrFIawXDULxLySBdbN6JS/APfQmFp05xoGAw=="
+    },
+    "want": {
+     "outcome": "expired",
+     "stale": false
+    }
+   }
+  ]
+ }
+}

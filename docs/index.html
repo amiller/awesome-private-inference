@@ -60,7 +60,7 @@
   <p class="mt-2 text-xs text-slate-500">Expand a provider for its paths. <a href="#private-inference" class="text-indigo-700 underline">What private inference requires</a> · <a href="#audit-lessons" class="text-indigo-700 underline">Companion audit findings</a> · <a href="./stages.html" class="text-indigo-700 underline">Stage criteria (proposed)</a>. Dated assessments; no stages awarded.</p>
 </section>
 <div class="mb-3 flex flex-wrap items-center gap-4 text-xs text-slate-600">
-  <label>Provider <select id="provider-filter" class="border rounded bg-white px-2 py-1"><option value="">All</option><option value="aci-gateway">ACI gateway</option><option value="near-ai">NEAR AI</option><option value="tinfoil">Tinfoil</option><option value="venice">Venice</option><option value="chutes">Chutes</option><option value="private-inference">Private Inference</option><option value="maple">Maple</option><option value="privatemode">Privatemode</option><option value="confidential-ai">Confidential AI</option></select></label>
+  <label>Provider <select id="provider-filter" class="border rounded bg-white px-2 py-1"><option value="">All</option><option value="aci-gateway">ACI gateway</option><option value="near-ai">NEAR AI</option><option value="tinfoil">Tinfoil</option><option value="venice">Venice</option><option value="chutes">Chutes</option><option value="private-inference">Private Inference</option><option value="maple">Maple</option><option value="privatemode">Privatemode</option><option value="confidential-ai">Confidential AI</option><option value="zerosignal">ZeroSignal</option></select></label>
   <button id="expand-all" class="underline text-indigo-700" type="button">Expand all routes</button>
   <span>Cells name the finding or our remaining work · select one for evidence and success criteria</span>
 </div>
@@ -262,9 +262,34 @@
     </tr>
   </tbody>
 
+  <tbody data-provider="zerosignal">
+    <tr class="provider-row">
+      <td><button type="button" class="provider-toggle" aria-expanded="false" aria-controls="routes-zerosignal"><span class="chevron" aria-hidden="true">›</span>ZeroSignal</button> <span class="provider-meta">3 paths</span></td>
+      <td colspan="7" class="unassessed"><a href="./assessments.html#provider-zerosignal">Not assessed — dated source review only (2026-11-30)</a> · 4 findings</td>
+      <td class="collection" title="0 distinct model/endpoint observations. Collection status is separate from proof or audit status.">Not sampled</td>
+      <td><a class="history-link" href="./history.html?provider=zerosignal">No history</a></td>
+      <td><a class="detail-link" href="./assessments.html#provider-zerosignal">11-30</a></td>
+    </tr>
+  </tbody>
+  <tbody id="routes-zerosignal" data-provider="zerosignal" class="route-body" hidden>
+    <tr class="route-row">
+      <td><a href="./assessments.html#route-zerosignal-attested" class="detail-link" title="Intel TDX (dstack) → named API">Attested node → xAI</a></td>
+      <td colspan="7" class="unassessed"><a href="./assessments.html#route-zerosignal-attested">Not assessed — dated source review only (2026-11-30)</a> · 2 findings</td>
+      <td class="collection">Not sampled</td><td colspan="2"><a class="detail-link" href="./evidence.html#route-zerosignal-attested">Source &amp; probe details</a></td>
+    </tr><tr class="route-row">
+      <td><a href="./assessments.html#route-zerosignal-attested-tinfoil" class="detail-link" title="Intel TDX (dstack) → Tinfoil router → Tinfoil model enclave">Attested node → Tinfoil</a></td>
+      <td colspan="7" class="unassessed"><a href="./assessments.html#route-zerosignal-attested-tinfoil">Not assessed — dated source review only (2026-12-01)</a> · 2 findings</td>
+      <td class="collection">Not sampled</td><td colspan="2"><a class="detail-link" href="./evidence.html#route-zerosignal-attested-tinfoil">Source &amp; probe details</a></td>
+    </tr><tr class="route-row">
+      <td><a href="./assessments.html#route-zerosignal-default" class="detail-link" title="Operator-run nodes">Default routing</a></td>
+      <td colspan="7" class="unassessed"><a href="./assessments.html#route-zerosignal-default">Not assessed — dated source review only (2026-11-30)</a></td>
+      <td class="collection">Not sampled</td><td colspan="2"><a class="detail-link" href="./evidence.html#route-zerosignal-default">Source &amp; probe details</a></td>
+    </tr>
+  </tbody>
+
 </table>
 </div>
-<p class="mt-3 text-xs text-slate-500">“Not assessed” paths have no automated adapter here; their dated source review, including any findings, is on the assessments page. 9 providers · 19 paths · Dates refer to source review. Cells name documented system findings or work still missing in our method. Select one for evidence, limits and a linked task. Collection counts do not measure privacy.</p>
+<p class="mt-3 text-xs text-slate-500">“Not assessed” paths have no automated adapter here; their dated source review, including any findings, is on the assessments page. 10 providers · 22 paths · Dates refer to source review. Cells name documented system findings or work still missing in our method. Select one for evidence, limits and a linked task. Collection counts do not measure privacy.</p>
 <p class="mt-2 text-xs text-slate-500">Reference dates are provider-wide first sightings of new sets. Later reference differences flag review work; they never authorize a new value. <a href="./history.html" class="text-indigo-700 underline">Explore reference history →</a></p>
 <p class="mt-3 text-sm"><a href="./measurements.html" class="text-indigo-700 underline">All 20 model / endpoint measurements →</a></p>
 <section id="private-inference" class="mt-8 border-t border-slate-200 pt-6">

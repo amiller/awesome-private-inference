@@ -73,6 +73,15 @@ REQUIRED_LAYERS_BY_SHAPE: Dict[str, Set[str]] = {
         "hpke_pubkey_attested",
         "runtime_config_fully_attested",
     },
+    # ZeroSignal node (dstack TDX CVM, registry-anchored). Submitted by TxnLab, which
+    # makes ZeroSignal; see BAR_NOTES for what is excluded.
+    "zerosignal-dstack": {
+        "tdx_verified", "tcb_current", "tee_debug_disabled", "event_log_replayed",
+        "compose_hash_committed", "report_data_binds_key", "nonce_bound",
+        "tee_boot_config", "tee_hardware_config", "prod_os_image",
+        "serving_code_attested", "code_measurement_reproducible",
+        "runtime_config_fully_attested", "backend_attested",
+    },
 }
 
 
@@ -124,6 +133,28 @@ BAR_NOTES: Dict[str, Dict[str, object]] = {
         "separate from AMD report-signature verification and independent reproduction. "
         "This adapter does not verify the AMD VCEK chain or an encrypted request. "
         "Freshness may use authenticated session evidence rather than a per-request nonce."},
+    "zerosignal-dstack": {"disputed": False, "note":
+        "Drafted by the submitter (TxnLab makes ZeroSignal); needs independent review. "
+        "report_data_binds_key means the lower half binds the age recipient that the node's "
+        "on-chain signing key signed for this node and escrow deployment, with the registry "
+        "record matched to the fetched URL. nonce_bound means the upper half binds our nonce, "
+        "the node id, the attested model list and the posture. compose_hash_committed is "
+        "checked through the replayed RTMR3 compose-hash event, not MRCONFIGID. "
+        "backend_attested is required. It is False on a named_upstream posture without "
+        "upstream_attested: the node forwards plaintext over TLS to the named API, which "
+        "presents no attestation. With upstream_attested, the node says in report_data that "
+        "it appraised the upstream's front enclave (Tinfoil's router on the observed node) "
+        "and pins its connection to it. The adapter then runs this repository's own adapter "
+        "for that upstream (tinfoil-router) and the layer carries its verdict: False when it "
+        "rejects, True only when it verifies the hardware chain. That appraisal is fetched "
+        "separately and does not show the node's connection reaches the same router. "
+        "code_measurement_reproducible is False while the zs-node source is unpublished, and "
+        "runtime_config_fully_attested is False while allowed_envs carries host-supplied "
+        "values or the measured pre-launch script appends /dstack/user_config SSH keys. "
+        "Excluded: gpu_attested, because no observed posture runs a model in the CVM "
+        "(an in_enclave GPU node would need it);key_derives_to_address, because the recipient "
+        "is an age key, not an Ethereum address; hpke/TLS layers, because TLS is not the "
+        "confidentiality boundary here."},
 }
 
 
@@ -147,6 +178,16 @@ LAYER_GAPS: Dict[str, Dict[str, Dict[str, object]]] = {
     "tinfoil-sev-snp-v2": {
         "hardware_signature_verified": {"kind": "prov", "reason":
             "this attestation bundle carries no VCEK certificate, so the AMD chain cannot be checked"},
+    },
+    "zerosignal-dstack": {
+        "tee_hardware_config": {"kind": "impl", "reason":
+            "this repository has no dstack-mr derivation of RTMR0 for the node's OS image"},
+        "prod_os_image": {"kind": "impl", "reason":
+            "this adapter does not check the OS image archive's build type for dstack 0.6 images"},
+        "serving_code_attested": {"kind": "prov", "reason":
+            "the zs-node image is measured by digest, but its source is not published, so what it does with the prompt cannot be reviewed"},
+        "backend_attested": {"kind": "prov", "reason":
+            "an in_enclave posture, or an attested upstream this repository has no adapter for or could not reach, has no downstream evidence this adapter appraises"},
     },
     "venice": {
         "prod_os_image": {"kind": "prov", "issue": 11, "reason":
