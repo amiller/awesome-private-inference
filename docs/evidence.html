@@ -281,7 +281,7 @@
 </section>
 
 <section id="routes" class="mb-9">
-  <div class="flex flex-wrap justify-between items-end gap-2"><h2 class="text-xl font-semibold">Client routes and plaintext holders</h2><span class="text-xs text-slate-500">19 routes · inventory reviewed 2026-10-13</span></div>
+  <div class="flex flex-wrap justify-between items-end gap-2"><h2 class="text-xl font-semibold">Client routes and plaintext holders</h2><span class="text-xs text-slate-500">22 routes · inventory reviewed 2026-10-13</span></div>
   <p class="mt-1 mb-3 text-sm text-slate-600">A model or brand can have multiple routes. Each card names who can receive plaintext and what its client accepts.</p>
   <div class="grid gap-3 md:grid-cols-2">
 
@@ -603,6 +603,54 @@
       <p class="mt-3 text-xs text-slate-700"><strong>Open:</strong> No cryptographic live proof; Operator key and unencrypted control-plane disk concerns; No request-bound worker/model proof</p>
       <p class="mt-2 text-xs text-slate-700"><strong>Next:</strong> Match live attestation to signed release and allowlist; test pinned TEErminator against same TLS session.</p>
       <div class="mt-3 text-xs">Sources: <a class="underline text-indigo-700 mr-2" href="https://github.com/amiller/awesome-private-inference/blob/main/research/review-2026-10-13/landscape.md">landscape.md ↗</a><a class="underline text-indigo-700 mr-2" href="https://github.com/confidential-dot-ai/confidential-inference/blob/main/docs/threat-model.md">threat-model.md ↗</a></div>
+    </article>
+
+    <article id="route-trustedrouter-standard" class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="flex justify-between gap-2"><div><h3 class="font-semibold">TrustedRouter standard / no-store routing</h3><p class="text-xs text-slate-500">standard / no-store · HTTPS to attested gateway, then commercial upstream HTTPS</p></div><span class="h-fit rounded bg-slate-100 px-2 py-1 text-xs text-slate-700">candidate unverified</span></div>
+      <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Plaintext holders</p>
+      <p class="text-sm text-slate-800">TrustedRouter gateway enclave; selected commercial downstream model provider</p>
+      <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Client acceptance</p>
+      <p class="text-sm text-slate-800">Gateway attestation covers the gateway workload and TLS channel only. Standard and no-store routes forward plaintext prompts to non-TEE commercial downstream providers; a valid gateway quote does not establish confidential downstream inference.</p>
+      <details class="mt-2 text-xs text-slate-700"><summary class="cursor-pointer font-medium">1 reference input</summary><ul class="mt-1 space-y-1"><li class="border-l-2 border-slate-200 pl-2"><strong>gateway:</strong> GCP Confidential Space RS256 OIDC JWT (Intel TDX), AWS Nitro COSE_Sign1, or Azure MAA JWT · published at trust.trustedrouter.com/{gcp,aws,azure}-release.json and /attestation · accepted by caller verifier or SDK policy; offline GCP replay adapter in verifiers/trustedrouter.py <span class="text-slate-500">(publication monitored)</span></li></ul></details>
+      <div class="mt-3 rounded-md bg-slate-50 p-2 text-xs text-slate-700">
+        <strong>No matched request observation.</strong> This route has an inventory or source review only.
+
+      </div>
+      <p class="mt-3 text-xs text-slate-700"><strong>Open:</strong> Downstream model hosts are non-TEE commercial APIs; No independent source-to-image rebuild of gateway artifacts; gcp-release.json.bundle returned HTTP 404 on 2026-11-30</p>
+      <p class="mt-2 text-xs text-slate-700"><strong>Next:</strong> Keep standard/no-store routes separate from confidential downstream routes; do not score gateway-only attestation as end-to-end confidential inference.</p>
+      <div class="mt-3 text-xs">Sources: <a class="underline text-indigo-700 mr-2" href="https://github.com/amiller/awesome-private-inference/blob/main/providers/trustedrouter.md">trustedrouter.md ↗</a><a class="underline text-indigo-700 mr-2" href="https://trust.trustedrouter.com/"> ↗</a><a class="underline text-indigo-700 mr-2" href="https://trust.trustedrouter.com/gcp-release.json">gcp-release.json ↗</a></div>
+    </article>
+
+    <article id="route-trustedrouter-zdr" class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="flex justify-between gap-2"><div><h3 class="font-semibold">TrustedRouter zero-data-retention routing</h3><p class="text-xs text-slate-500">zdr (min_privacy: zdr) · HTTPS to attested gateway, then ZDR upstream HTTPS</p></div><span class="h-fit rounded bg-slate-100 px-2 py-1 text-xs text-slate-700">candidate unverified</span></div>
+      <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Plaintext holders</p>
+      <p class="text-sm text-slate-800">TrustedRouter gateway enclave; selected ZDR downstream model provider</p>
+      <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Client acceptance</p>
+      <p class="text-sm text-slate-800">ZDR is a contractual retention tier at the downstream model provider, not hardware-attested downstream execution. Gateway attestation does not constrain downstream model-host memory or prove upstream ZDR compliance.</p>
+      <details class="mt-2 text-xs text-slate-700"><summary class="cursor-pointer font-medium">1 reference input</summary><ul class="mt-1 space-y-1"><li class="border-l-2 border-slate-200 pl-2"><strong>gateway:</strong> GCP Confidential Space RS256 OIDC JWT (Intel TDX), AWS Nitro COSE_Sign1, or Azure MAA JWT · published at trust.trustedrouter.com/{gcp,aws,azure}-release.json and /attestation · accepted by caller verifier or SDK policy; offline GCP replay adapter in verifiers/trustedrouter.py <span class="text-slate-500">(publication monitored)</span></li></ul></details>
+      <div class="mt-3 rounded-md bg-slate-50 p-2 text-xs text-slate-700">
+        <strong>No matched request observation.</strong> This route has an inventory or source review only.
+
+      </div>
+      <p class="mt-3 text-xs text-slate-700"><strong>Open:</strong> Downstream retention enforcement is contractual rather than hardware-attested; No independent rebuild or live request trace verifying route-filter enforcement</p>
+      <p class="mt-2 text-xs text-slate-700"><strong>Next:</strong> Keep ZDR retention claims separate from confidential-compute verdicts; independently audit gateway route filtering at a pinned image digest.</p>
+      <div class="mt-3 text-xs">Sources: <a class="underline text-indigo-700 mr-2" href="https://github.com/amiller/awesome-private-inference/blob/main/providers/trustedrouter.md">trustedrouter.md ↗</a><a class="underline text-indigo-700 mr-2" href="https://trust.trustedrouter.com/"> ↗</a><a class="underline text-indigo-700 mr-2" href="https://trustedrouter.com/legal/subprocessors">subprocessors ↗</a></div>
+    </article>
+
+    <article id="route-trustedrouter-e2e" class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="flex justify-between gap-2"><div><h3 class="font-semibold">TrustedRouter confidential / E2E upstream routing</h3><p class="text-xs text-slate-500">e2e / confidential / trusted · HTTPS to attested gateway, then enclave-initiated attested/E2EE upstream session</p></div><span class="h-fit rounded bg-slate-100 px-2 py-1 text-xs text-slate-700">candidate unverified</span></div>
+      <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Plaintext holders</p>
+      <p class="text-sm text-slate-800">TrustedRouter gateway enclave; selected confidential upstream provider (Tinfoil, Privatemode, NEAR AI direct, Chutes, or Maple)</p>
+      <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Client acceptance</p>
+      <p class="text-sm text-slate-800">The gateway enclave terminates client TLS and holds plaintext before initiating attested/E2EE sessions to eligible confidential upstreams (excluding Confidential AI, Phala, and 0G from e2e per subprocessors.json). End clients verify the gateway quote and optional EdDSA inference receipts rather than raw downstream worker quotes directly; downstream provider gaps (such as Chutes unmeasured serve.py or Tinfoil router-only attestation) still apply.</p>
+      <details class="mt-2 text-xs text-slate-700"><summary class="cursor-pointer font-medium">2 reference inputs</summary><ul class="mt-1 space-y-1"><li class="border-l-2 border-slate-200 pl-2"><strong>gateway:</strong> GCP Confidential Space RS256 OIDC JWT (Intel TDX), AWS Nitro COSE_Sign1, or Azure MAA JWT · published at trust.trustedrouter.com/{gcp,aws,azure}-release.json and /attestation · accepted by caller verifier or SDK policy; offline GCP replay adapter in verifiers/trustedrouter.py <span class="text-slate-500">(publication monitored)</span></li><li class="border-l-2 border-slate-200 pl-2"><strong>upstream:</strong> upstream TEE attestation verified inside gateway enclave (Tinfoil, Privatemode, NEAR AI direct, Chutes, Maple) · published at subprocessors.json and gateway source (Lore-Hex/quill-cloud-proxy) · accepted by gateway enclave runtime policy; not directly verified by end client <span class="text-slate-500">(provider claim)</span></li></ul></details>
+      <div class="mt-3 rounded-md bg-slate-50 p-2 text-xs text-slate-700">
+        <strong>No matched request observation.</strong> This route has an inventory or source review only.
+
+      </div>
+      <p class="mt-3 text-xs text-slate-700"><strong>Open:</strong> No independent source-to-image rebuild of gateway container/EIF/CCE policy; No independent audit of gateway-to-upstream verification and fail-closed routing; No request-bound end-to-end trace through each confidential upstream; gcp-release.json.bundle returned HTTP 404 on 2026-11-30</p>
+      <p class="mt-2 text-xs text-slate-700"><strong>Next:</strong> Independently review gateway upstream-verification code at a pinned image digest, reproduce gateway artifacts, verify signed inference receipts on a harmless request, and test fail-closed rejection on mutated gateway and upstream evidence.</p>
+      <div class="mt-3 text-xs">Sources: <a class="underline text-indigo-700 mr-2" href="https://github.com/amiller/awesome-private-inference/blob/main/providers/trustedrouter.md">trustedrouter.md ↗</a><a class="underline text-indigo-700 mr-2" href="https://trust.trustedrouter.com/"> ↗</a><a class="underline text-indigo-700 mr-2" href="https://trustedrouter.com/legal/subprocessors">subprocessors ↗</a></div>
     </article>
 
   </div>

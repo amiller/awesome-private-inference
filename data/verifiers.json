@@ -296,6 +296,56 @@
         "providers/confidential-ai.md",
         "research/review-2026-10-13/landscape.md"
       ]
+    },
+    {
+      "provider": "trustedrouter",
+      "name": "TrustedRouter",
+      "route_ids": [
+        "trustedrouter-standard",
+        "trustedrouter-zdr",
+        "trustedrouter-e2e"
+      ],
+      "reviewed_at": "2026-11-30",
+      "implementations": [
+        {
+          "source": "verifiers/trustedrouter.py",
+          "entrypoint": "verify_gcp_token(jwt_token, jwks, ...); verify(api_key, base_url, model)",
+          "status": "repository offline-replay and gateway-only verifier; not wired into daily probe catalog"
+        },
+        {
+          "source": "https://github.com/Lore-Hex/quill-cloud-proxy/blob/96002b317480cb7108b748ea1c9b05affb938fab/tools/verify-attestation.py",
+          "entrypoint": null,
+          "status": "first-party multi-cloud CLI verifier (GCP/AWS/Azure + receipts); source lead, not independently audited"
+        },
+        {
+          "source": "https://github.com/Lore-Hex/trusted-router-py/tree/0f4b6607127fe9755e2911286eb0cbb2aab1ab99",
+          "entrypoint": null,
+          "status": "first-party Python SDK verifier; source lead, not independently audited"
+        },
+        {
+          "source": "https://github.com/Lore-Hex/trusted-router-js/tree/84aab96e2fbda87953bac3b5b0a64524a3877cc4",
+          "entrypoint": null,
+          "status": "first-party JavaScript SDK verifier; source lead, not independently audited"
+        },
+        {
+          "source": "https://github.com/mozilla-ai/any-llm/pull/1691",
+          "entrypoint": null,
+          "status": "open unmerged third-party provider PR (commit 54c4c845f16b6fe4d486f2cdf2036b65ccd89344); not merged or independently reviewed"
+        }
+      ],
+      "checks": [
+        "verifiers/trustedrouter.py verifies GCP Confidential Space RS256 JWT signatures against Google JWKS, RFC 7515 crit rejection, iss/aud/nbf/exp, hwmodel/swname/secboot/dbgstat, Intel TDX gcp_attester_tcb_status, caller nonce and live TLS leaf certificate SHA-256 (and optional TLS exporter) in eat_nonce, and explicit pinned container image_digest membership. probes/references.py captures trust.trustedrouter.com/{gcp,aws,azure}-release.json."
+      ],
+      "delegates": [
+        "Google Confidential Space OIDC attester (https://confidentialcomputing.googleapis.com) for GCP TDX appraisal; AWS Nitro Root-G1 and Azure MAA on the other serving planes; gateway enclave code for downstream confidential-provider attestation on trustedrouter-e2e routes."
+      ],
+      "unchecked": [
+        "Downstream model-host attestation (standard and ZDR routes use non-TEE commercial APIs; trustedrouter-e2e verifies upstreams inside the gateway enclave rather than directly in the end client), independent source-to-image reproduction, AWS Nitro and Azure MAA live adapters, Sigstore cosign verification of release manifests (gcp-release.json.bundle returned HTTP 404 on 2026-11-30), and independent audit of gateway operator/ACME-cache/receipt paths."
+      ],
+      "evidence": [
+        "providers/trustedrouter.md",
+        "verifiers/trustedrouter.py"
+      ]
     }
   ]
 }

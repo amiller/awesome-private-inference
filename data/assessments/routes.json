@@ -3458,6 +3458,274 @@
       },
       "reviewer": "codex-source-review (not independent audit approval)",
       "assessed": false
+    },
+    {
+      "id": "trustedrouter-standard",
+      "label": "Standard / no-store",
+      "architecture": "TEE gateway → commercial API",
+      "reviewed_at": "2026-11-30",
+      "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
+      "sources": [
+        "providers/trustedrouter.md",
+        "data/routes.json"
+      ],
+      "axes": {
+        "hardware": {
+          "state": "unknown",
+          "reason": "GCP Confidential Space (Intel TDX), AWS Nitro Enclaves, and Azure Confidential Containers (SEV-SNP) attest the gateway only; standard and no-store downstream providers are non-TEE commercial APIs.",
+          "label": "Gateway only; non-TEE model",
+          "evidence": "Live 2026-11-30 capture of https://api.trustedrouter.com/attestation verified a Google-signed RS256 OIDC JWT for GCP_INTEL_TDX, while standard/no-store routes forward to commercial non-TEE model hosts.",
+          "missing": "Keep standard/no-store routing outside end-to-end confidential-inference claims; evaluate confidential downstream paths separately.",
+          "limitation": "architecture",
+          "issue_urls": []
+        },
+        "recipient": {
+          "state": "gap",
+          "reason": "The gateway enclave terminates client TLS and forwards plaintext prompts over HTTPS to non-TEE commercial model providers.",
+          "label": "Non-TEE upstream sees prompts",
+          "evidence": "Standard and no-store catalog tiers route to ordinary commercial APIs outside a client-verified model TEE.",
+          "missing": "End-to-end prompt confidentiality requires an attested confidential downstream path rather than standard commercial routing.",
+          "limitation": "reviewed_system",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "reply": {
+          "state": "gap",
+          "reason": "Downstream commercial model providers generate and read plaintext replies outside a client-verified TEE.",
+          "label": "Non-TEE upstream sees replies",
+          "evidence": "Standard and no-store routes do not bind a reply key to an attested downstream model workload.",
+          "missing": "Reply confidentiality from downstream operators requires a separately verified confidential model route.",
+          "limitation": "reviewed_system",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "code": {
+          "state": "unknown",
+          "reason": "Gateway source (Lore-Hex/quill-cloud-proxy, BSL 1.1) and release policies are public, but no independent source-to-image reproduction or audit has been performed, and downstream commercial serving code is proprietary.",
+          "label": "Gateway rebuild to do",
+          "evidence": "trust.trustedrouter.com/gcp-release.json (commit 96002b31) publishes accepted container digests; aws-release.json and azure-release.json mark source_commit_provenance as operator-asserted.",
+          "missing": "Independently reproduce gateway artifacts from pinned source and verify published release signatures.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "operator": {
+          "state": "gap",
+          "reason": "Standard/no-store routes expose plaintext to selected commercial downstream operators; gateway secret-fetching, ACME cache (GCS quill-acme-cache), and settlement outbox paths also lack an independent audit.",
+          "label": "Downstream sees plaintext",
+          "evidence": "Gateway Dockerfile (96002b31) sets log_redirect=never and restricts allow_env_override, but standard routes still disclose prompts to non-TEE commercial upstreams.",
+          "missing": "Keep commercial-upstream plaintext exposure explicit and independently audit gateway operator/storage/secret paths.",
+          "limitation": "reviewed_system",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "downstream": {
+          "state": "gap",
+          "reason": "Standard and no-store routes forward prompts to non-TEE commercial upstreams rather than attested confidential workers.",
+          "label": "Non-TEE commercial upstreams",
+          "evidence": "Catalog standard/no-store tiers route to non-TEE commercial inference providers.",
+          "missing": "Do not conflate gateway TEE attestation with downstream model-host attestation.",
+          "limitation": "architecture",
+          "issue_urls": []
+        },
+        "updates": {
+          "state": "unknown",
+          "reason": "Static release manifests publish rolling accepted measurements, but gcp-release.json.bundle returned HTTP 404 on 2026-11-30 and client pin-refusal has not been independently tested.",
+          "label": "Our pin-refusal test to do",
+          "evidence": "trust.trustedrouter.com/gcp-release.json returned HTTP 200 (2,818 bytes), while gcp-release.json.bundle returned HTTP 404 on 2026-11-30; aws-release.json.bundle and azure-release.json.bundle returned HTTP 200.",
+          "missing": "Verify signed release provenance across all serving planes and test client refusal of unapproved digests and rollbacks.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        }
+      },
+      "reviewer": "contributor-source-review (Joseph Perla, TrustedRouter; not independent audit approval)",
+      "assessed": false
+    },
+    {
+      "id": "trustedrouter-zdr",
+      "label": "Zero data retention",
+      "architecture": "TEE gateway → ZDR API",
+      "reviewed_at": "2026-11-30",
+      "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
+      "sources": [
+        "providers/trustedrouter.md",
+        "data/routes.json"
+      ],
+      "axes": {
+        "hardware": {
+          "state": "unknown",
+          "reason": "The gateway runs inside a TEE (GCP Confidential Space TDX, AWS Nitro, or Azure SEV-SNP), but ZDR downstream providers are typically non-TEE commercial APIs.",
+          "label": "Gateway only; non-TEE model",
+          "evidence": "min_privacy: zdr / trustedrouter/zdr filters by downstream retention policy rather than requiring downstream hardware attestation.",
+          "missing": "Keep ZDR retention routing separate from hardware-attested downstream confidential compute.",
+          "limitation": "architecture",
+          "issue_urls": []
+        },
+        "recipient": {
+          "state": "gap",
+          "reason": "Zero data retention is a contractual retention policy at the downstream provider, not client-to-attested-model encryption; both the gateway enclave and the selected ZDR downstream receive plaintext.",
+          "label": "ZDR upstream sees prompts",
+          "evidence": "trustedrouter.com/legal/subprocessors documents that ZDR upstreams process plaintext prompts in transit under contractual/policy ZDR terms.",
+          "missing": "Preventing downstream plaintext exposure requires a separately verified end-to-end confidential route.",
+          "limitation": "reviewed_system",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "reply": {
+          "state": "gap",
+          "reason": "ZDR downstream providers generate plaintext replies outside a client-verified TEE.",
+          "label": "ZDR upstream sees replies",
+          "evidence": "ZDR routes do not bind a reply key to a client-verified downstream model enclave.",
+          "missing": "Reply confidentiality from downstream operators requires a separately verified confidential model route.",
+          "limitation": "reviewed_system",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "code": {
+          "state": "unknown",
+          "reason": "Gateway source and release digests are public, but no independent source-to-image reproduction or route-filter audit has been performed.",
+          "label": "Gateway rebuild to do",
+          "evidence": "trust.trustedrouter.com/gcp-release.json publishes accepted image digests for Lore-Hex/quill-cloud-proxy (96002b31).",
+          "missing": "Reproduce gateway artifacts from pinned source and independently audit min_privacy: zdr route filtering.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "operator": {
+          "state": "gap",
+          "reason": "Downstream ZDR compliance is contractual rather than cryptographically verified, and gateway operator/ACME-cache/secret paths have not been independently audited.",
+          "label": "Contractual ZDR only",
+          "evidence": "Subprocessor ZDR commitments are policy/contractual; gateway attestation does not enforce downstream memory isolation.",
+          "missing": "Keep retention claims outside hardware-confidentiality verdicts and independently audit gateway operator boundaries.",
+          "limitation": "reviewed_system",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "downstream": {
+          "state": "gap",
+          "reason": "ZDR routing constrains declared retention policy rather than downstream TEE execution.",
+          "label": "ZDR policy, not model TEE",
+          "evidence": "trustedrouter/zdr selects ZDR-eligible commercial upstreams without requiring downstream hardware attestation.",
+          "missing": "Verify route-filter enforcement on a pinned gateway build and evaluate attested downstream models under trustedrouter-e2e.",
+          "limitation": "architecture",
+          "issue_urls": []
+        },
+        "updates": {
+          "state": "unknown",
+          "reason": "Static release manifests publish rolling accepted measurements, but gcp-release.json.bundle returned HTTP 404 on 2026-11-30 and client pin-refusal has not been independently tested.",
+          "label": "Our pin-refusal test to do",
+          "evidence": "trust.trustedrouter.com/gcp-release.json returned HTTP 200 while gcp-release.json.bundle returned HTTP 404 on 2026-11-30.",
+          "missing": "Verify signed release provenance across all serving planes and test client refusal of unapproved digests and rollbacks.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        }
+      },
+      "reviewer": "contributor-source-review (Joseph Perla, TrustedRouter; not independent audit approval)",
+      "assessed": false
+    },
+    {
+      "id": "trustedrouter-e2e",
+      "label": "Confidential / E2E upstreams",
+      "architecture": "TEE gateway → TEE upstream",
+      "reviewed_at": "2026-11-30",
+      "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
+      "sources": [
+        "providers/trustedrouter.md",
+        "data/routes.json"
+      ],
+      "axes": {
+        "hardware": {
+          "state": "unknown",
+          "reason": "Offline replay in verifiers/trustedrouter.py authenticates a 2026-11-30 GCP Confidential Space RS256 JWT (GCP_INTEL_TDX, secboot=true, dbgstat=disabled-since-boot, UpToDate) against Google's JWKS, but Google's OIDC attester mediates TDX appraisal and no independent live run or downstream hardware verification is retained here.",
+          "label": "Our live & upstream test to do",
+          "evidence": "tests/fixtures/trustedrouter_gcp_attestation.json and verifiers/trustedrouter.py replay the GCP gateway JWT offline; AWS Nitro and Azure MAA planes are not yet covered by repository adapters.",
+          "missing": "Retain independent live runs across GCP/AWS/Azure gateway planes and verify downstream confidential-provider hardware evidence for each eligible upstream.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "recipient": {
+          "state": "unknown",
+          "reason": "The gateway binds live TLS leaf certificate SHA-256 and TLS exporter into eat_nonce, but the gateway enclave terminates client TLS and holds plaintext before initiating upstream TEE sessions; no independent same-session prompt test has been run.",
+          "label": "Gateway holds plaintext; untested",
+          "evidence": "Live 2026-11-30 capture bound api.trustedrouter.com leaf cert SHA-256 and caller nonce in eat_nonce; the gateway decrypts client requests before forwarding to confidential upstreams.",
+          "missing": "Test a pinned client over the same TLS session with negative controls for substituted cert/exporter/nonce, and independently audit gateway-to-upstream key binding.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "reply": {
+          "state": "unknown",
+          "reason": "Gateway attestation binds a caller nonce and TLS exporter, and the gateway publishes optional EdDSA inference-receipt/1 signatures, but end-to-end reply confidentiality and receipt verification have not been independently tested.",
+          "label": "Our reply & receipt test to do",
+          "evidence": "gcp-release.json documents inference-receipt/1 (EdDSA) delivered via x-inference-receipt header or final SSE chunk, with key commitment in attestation; not exercised in this repository.",
+          "missing": "Verify a harmless completion and receipt against an attested key commitment, and confirm downstream upstream reply-key protections.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "code": {
+          "state": "unknown",
+          "reason": "Gateway source (Lore-Hex/quill-cloud-proxy, BSL 1.1) and release policies are public, with tools/verify-pcr0.sh for AWS EIF, but aws-release.json and azure-release.json mark source_commit_provenance as operator-asserted, gcp-release.json.bundle returned HTTP 404 on 2026-11-30, and no independent rebuild has been performed.",
+          "label": "Our code & rebuild proof to do",
+          "evidence": "gcp-release.json pins Lore-Hex/quill-cloud-proxy commit 96002b31 to sha256:4d3779ab... (rolling with e6c260de / sha256:2b0ce7ee...).",
+          "missing": "Independently reproduce gateway artifacts from pinned source and audit how pinned upstream policies are built into the measured image.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "operator": {
+          "state": "unknown",
+          "reason": "Dockerfile.enclave.gcp.multi (96002b31) sets tee.launch_policy.log_redirect=never and restricts allow_env_override to four variables, while keeping the control plane off the prompt path by design; however, secret loading, GCS ACME certificate caching (quill-acme-cache), and settlement outbox paths have not been independently audited.",
+          "label": "Our operator-path audit to do",
+          "evidence": "Inspected Dockerfile.enclave.gcp.multi and live JWT submods.container.env at 96002b31; no independent audit of runtime secret/storage/billing boundaries yet.",
+          "missing": "Independently audit GCS ACME cert cache custody, Secret Manager inputs, env overrides, and settlement outbox handling at a pinned digest.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "downstream": {
+          "state": "unknown",
+          "reason": "Subprocessor docs state the gateway verifies Tinfoil, Privatemode, NEAR AI direct, Chutes, and Maple inside the enclave and excludes Confidential AI, Phala, and 0G from e2e, but end clients do not directly verify raw downstream worker quotes and each upstream provider's own gaps still apply.",
+          "label": "Enclave-mediated; upstream gaps apply",
+          "evidence": "trustedrouter.com/legal/subprocessors.json and Lore-Hex/quill-cloud-proxy source describe in-enclave upstream verification; no independent request trace or fail-closed test has been performed here.",
+          "missing": "Audit the gateway's upstream verification code for each confidential provider, trace a request end to end, and verify fail-closed rejection on mutated upstream quotes.",
+          "limitation": "mixed",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "updates": {
+          "state": "unknown",
+          "reason": "Static release manifests list rolling accepted measurements and trusted-router-py includes a Sigstore policy helper, but gcp-release.json.bundle returned HTTP 404 on 2026-11-30 and client pin-refusal has not been independently tested.",
+          "label": "Our pin-refusal test to do",
+          "evidence": "trust.trustedrouter.com/gcp-release.json returned HTTP 200 while gcp-release.json.bundle returned HTTP 404 on 2026-11-30; aws/azure bundles returned HTTP 200.",
+          "missing": "Confirm signed provenance for all serving planes and test client refusal of unapproved gateway digests and rollback.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        }
+      },
+      "reviewer": "contributor-source-review (Joseph Perla, TrustedRouter; not independent audit approval)",
+      "assessed": false
     }
   ]
 }
