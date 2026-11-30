@@ -1,0 +1,481 @@
+"""ZeroSignal adapter: provider vectors, retained live evidence and negative controls.
+
+Retained evidence (tests/fixtures/zerosignal/): from mainnet node 1/3 on
+2026-11-30, the only attested node in the registry that day, which forwards to
+xAI; and from node 1/4 on 2026-12-01, which forwards to Tinfoil's router. For
+each, the details document, a bundle minted for our own nonce and the node's
+registry box, plus the mainnet algod parameters. Only transport and the Intel
+PCS appraisal are mocked; every signature, register, digest and registry byte
+is the capture.
+
+provider-vectors-7bd45fe0.json is an excerpt of ZeroSignal's own golden
+vectors. Passing them shows agreement with the provider's implementations, not
+that the design is sound; the negative controls below are this repository's.
+"""
+import base64
+import copy
+import json
+import pathlib
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import pytest
+
+from verifiers import dstack_boot_registers, zerosignal as zs
+
+FIX = pathlib.Path(__file__).parent / "fixtures" / "zerosignal"
+BASE_URL = "https://e7bc5fd7c3956c26bb35c4a4045ae7729e0ee0fb-9090.dstack-pha1-prod5.phala.network"
+CAPTURED_AT = 1796080331  # 2026-11-30T23:12:11Z, the bundle's generated_at
+TD_ATTRIBUTES_OFFSET = 48 + 120
+VECTORS = json.loads((FIX / "provider-vectors-7bd45fe0.json").read_text())
+
+# ZeroSignal's own pin for dstack-0.6.5, measured by booting the image, from
+# TxnLab/zerosignal go/attest/bootchain.go at 7bd45fe0. Used ONLY as a positive
+# control for the boot-register check; it is not this repository's policy.
+ZEROSIGNAL_065_ROW = {
+    "os_image_hash": "4771a29e03e93f0e2d5e37174cd8bb1112942c9689deb36b16c5df9e183d8623",
+    "mrtd_two_pass": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
+    "mrtd_single_pass": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
+    "rtmr1": "2f72a4db2f7de90adeabe55607b0c1cf209fc243bc773f5862d1b00d3bb198e835e99d502e90a24005f0d1368dd24f29",
+    "rtmr2": "3d9910a33a26a769c5146dea31bea0d2924a7746ad09e121dabe709eddd5c647716f4d89279e0e24d8dbb93f9cdb605b",
+    "vm_shapes": [{"mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
+                   "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96"}],
+}
+
+
+# Node 1/4, live 2026-12-01: same operator and OS image, forwarding to Tinfoil's
+# router with upstream_attested in its posture.
+TINFOIL = {
+    "node_id": 4, "model": "glm-5-3",
+    "base_url": "https://7b5169ab90bd1c1cb690530098877469ee72278e-9090.dstack-pha1-prod5.phala.network",
+    "captured_at": 1796162193,  # 2026-12-01T21:56:33Z, the bundle's generated_at
+    "files": ("attestation-1-4-20261201T215633Z.json", "details-1-4-20261201T215536Z.json",
+              "registry-box-1-4-20261201.json"),
+}
+XAI_FILES = ("attestation-1-3-20261130T231211Z.json", "details-1-3-20261130T231208Z.json",
+             "registry-box-1-3-20261130.json")
+
+
+def _capture(files=XAI_FILES):
+    bundle = json.loads((FIX / files[0]).read_text())
+    details = json.loads((FIX / files[1]).read_text())
+    box = base64.b64decode(json.loads((FIX / files[2]).read_text())["value"])
+    return bundle, details, box
+
+
+def _appraise_tinfoil(monkeypatch, bundle=None, upstream=None):
+    return _appraise(monkeypatch, bundle, files=TINFOIL["files"], node_id=TINFOIL["node_id"],
+                     now=TINFOIL["captured_at"], base_url=TINFOIL["base_url"], model=TINFOIL["model"],
+                     upstream=upstream)
+
+
+def _tinfoil_report(status, hardware_signature_verified):
+    return SimpleNamespace(
+        details={"verification_status": status, "verification_reason": f"{status} (test)"},
+        scorecard=SimpleNamespace(hardware_signature_verified=hardware_signature_verified),
+        error=None)
+
+
+def _appraise(monkeypatch, bundle=None, details=None, box=None, *, tcb="UpToDate",
+              deployment=None, operator_id=1, node_id=3, challenge=None, now=CAPTURED_AT,
+              base_url=BASE_URL, files=XAI_FILES, model="grok-4.7", upstream=None):
+    cap_bundle, cap_details, cap_box = _capture(files)
+    bundle = cap_bundle if bundle is None else bundle
+    if isinstance(tcb, Exception):
+        def appraisal(_quote):
+            raise tcb
+    else:
+        def appraisal(_quote):
+            return SimpleNamespace(status=tcb, advisory_ids=[] if tcb == "UpToDate" else ["INTEL-SA-01192"])
+    monkeypatch.setattr(zs.dstack_tdx, "dcap_verify", appraisal)
+    return zs.verify_bundle(
+        bundle, cap_details if details is None else details, box=cap_box if box is None else box,
+        deployment=zs.network_deployment("mainnet") if deployment is None else deployment,
+        base_url=base_url, operator_id=operator_id, node_id=node_id,
+        challenge=bytes.fromhex(cap_bundle["nonce"]) if challenge is None else challenge,
+        now=now, model=model, upstream=upstream)
+
+
+def _pin_zerosignal_065(monkeypatch):
+    real = dstack_boot_registers._policy()
+    entries = dict(real["entries"], **{ZEROSIGNAL_065_ROW["os_image_hash"]: ZEROSIGNAL_065_ROW})
+    monkeypatch.setattr(dstack_boot_registers, "_policy",
+                        lambda: {"revision": "test-only", "entries": entries})
+
+
+def _with_quote_byte(bundle, offset, value):
+    quote = bytearray(base64.b64decode(bundle["cpu_report"]))
+    quote[offset] = value
+    out = copy.deepcopy(bundle)
+    out["cpu_report"] = base64.b64encode(bytes(quote)).decode()
+    return out
+
+
+# --- provider vectors -------------------------------------------------------
+
+@pytest.mark.parametrize("case", VECTORS["attest"]["h_app"], ids=lambda c: c["name"])
+def test_h_app_matches_provider_vectors(case):
+    if case["error"]:
+        with pytest.raises(zs.BindingError) as err:
+            zs.h_app(case["entries"])
+        assert err.value.code == case["error"]
+    else:
+        assert zs.h_app(case["entries"]).hex() == case["expected_hex"]
+
+
+@pytest.mark.parametrize("case", VECTORS["attest"]["h_app_json"], ids=lambda c: c["name"])
+def test_h_app_decodes_entries_like_the_provider(case):
+    entries = json.loads(case["entries_json"])
+    if case["error"]:
+        with pytest.raises(zs.BindingError) as err:
+            zs.h_app(entries)
+        assert err.value.code == case["error"]
+    else:
+        assert zs.h_app(entries).hex() == case["expected_hex"]
+
+
+@pytest.mark.parametrize("case", VECTORS["attest"]["h_posture"], ids=lambda c: c["name"])
+def test_h_posture_matches_provider_vectors(case):
+    posture = json.loads(case["posture_json"]) if case["posture_json"] else None
+    assert zs.h_posture(posture).hex() == case["expected_hex"]
+
+
+@pytest.mark.parametrize("case", VECTORS["attest"]["aux_binding"], ids=lambda c: c["name"])
+def test_aux_binding_matches_provider_vectors(case):
+    nonce = bytes.fromhex(case["nonce_hex"]) if case["nonce_hex"] else None
+    got = zs.aux_binding(int(case["node_id"]), bytes.fromhex(case["h_app_hex"]),
+                         bytes.fromhex(case["h_posture_hex"]), nonce)
+    assert got.hex() == case["expected_hex"]
+
+
+@pytest.mark.parametrize("case", VECTORS["attest"]["report_data"], ids=lambda c: c["name"])
+def test_report_data_lower_half_matches_provider_vectors(case):
+    got = zs.report_data_lower(case["node_pubkey"], int(case["operator_id"]))
+    assert got.hex() == case["expected_hex"]
+
+
+@pytest.mark.parametrize("case", VECTORS["attest"]["aux_verify"], ids=lambda c: c["name"])
+def test_verify_aux_matches_provider_verdicts(case):
+    entries = json.loads(case["entries_json"]) if case["entries_json"] else None
+    posture = json.loads(case["posture_json"]) if case["posture_json"] else None
+    challenge = bytes.fromhex(case["challenge_hex"]) if case["challenge_hex"] else None
+    got = zs.verify_aux(bytes.fromhex(case["aux_hex"]), int(case["node_id"]), entries, posture,
+                        case["echoed_nonce"], challenge)
+    assert got == (case["error"], case["tag"])
+
+
+@pytest.mark.parametrize("case", VECTORS["ephemeral"]["cases"], ids=lambda c: c["name"])
+def test_ephemeral_verdict_matches_provider_vectors(case):
+    deployment = base64.b64decode(case["deployment"]) if case.get("deployment") else None
+    outcome, _ = zs.check_ephemeral(case["advertisement"], bytes.fromhex(case["signing_key"]),
+                                    case["now"], case["operator_id"], case["node_id"], deployment)
+    assert outcome == case["want"]["outcome"]
+
+
+# --- retained live evidence --------------------------------------------------
+
+def test_capture_deployment_and_registry_are_the_mainnet_ones():
+    _, details, box = _capture()
+    params = json.loads((FIX / "algod-params-mainnet-20261130.json").read_text())
+    assert params["genesis-hash"] == zs.NETWORKS["mainnet"]["genesis_hash_b64"]
+    assert base64.b64encode(zs.network_deployment("mainnet")).decode() == details["ephemeral_deployment"]
+    assert zs.registry_match(box, zs.algorand_pubkey(details["signing_addr"]), BASE_URL) == {
+        "signing_key_in_record": True, "base_url_in_record": True}
+
+
+def test_retained_capture_binds_but_boot_policy_has_no_065_derivation(monkeypatch):
+    report = _appraise(monkeypatch)
+    card, details = report.scorecard, report.details
+    for layer in ("tdx_verified", "tcb_current", "tee_debug_disabled", "event_log_replayed",
+                  "compose_hash_committed", "report_data_binds_key", "nonce_bound"):
+        assert getattr(card, layer) is True, layer
+    assert details["ephemeral"]["outcome"] == "verified"
+    assert details["os_image_hash"].startswith("4771a29e")
+    # This repository derives no dstack-0.6.5 registers, so the row is refused
+    # on policy, the way an unpinned ACI image is.
+    assert card.tee_boot_config is False and card.tee_hardware_config is None
+    assert details["verification_status"] == "rejected"
+    assert "no pinned derivation" in details["verification_reason"]
+    # What the route can never prove from this evidence stays false or unknown.
+    assert card.backend_attested is False  # named_upstream: plaintext goes to api.x.ai
+    assert card.code_measurement_reproducible is False
+    assert card.runtime_config_fully_attested is False
+    assert details["compose"]["user_config_ssh_key_path"] is True
+    assert details["compose"]["public_logs"] is True
+    assert details["posture"]["upstream_base_url"] == "https://api.x.ai/v1"
+    assert details["model_in_attested_catalog"] is True
+    assert report.valid is False
+
+
+def test_tinfoil_capture_binds_an_attested_upstream_but_does_not_appraise_it(monkeypatch):
+    bundle, details, box = _capture(TINFOIL["files"])
+    assert zs.registry_match(box, zs.algorand_pubkey(details["signing_addr"]), TINFOIL["base_url"]) == {
+        "signing_key_in_record": True, "base_url_in_record": True}
+    report = _appraise_tinfoil(monkeypatch)
+    card, out = report.scorecard, report.details
+    for layer in ("tdx_verified", "tcb_current", "tee_debug_disabled", "event_log_replayed",
+                  "compose_hash_committed", "report_data_binds_key", "nonce_bound"):
+        assert getattr(card, layer) is True, layer
+    assert out["posture"] == {"plaintext_terminates": "named_upstream",
+                              "upstream_base_url": "https://inference.tinfoil.sh/v1",
+                              "upstream_attested": True}
+    # The node's claim is bound. Offline, without our own appraisal of the
+    # router, the backend layer is unknown.
+    assert card.backend_attested is None and out["upstream_appraisal"] is None
+    assert out["upstream_appraisal_unbound"]["protocol"] == "tinfoil/v3"
+    assert out["os_image_hash"].startswith("4771a29e")
+    assert out["compose"]["key_provider_id"].endswith(
+        "04e8e325a477b0bf22800dc927a46c68638938d283fe73d1f9028eeac7028193f3470122193875f598b7addc503e534712ab437b4120776bbac32ddf8897f844ee")
+    assert out["model_in_attested_catalog"] is True
+    assert out["verification_status"] == "rejected"
+    assert "no pinned derivation" in out["verification_reason"]
+
+
+@pytest.mark.parametrize("status,hw,expected", [
+    ("rejected", None, False),     # e.g. Tinfoil's router below the AMD minimum
+    ("not_checked", True, True),   # as far as the Tinfoil adapter goes, chain verified
+    ("not_checked", None, None),   # its chain unverified: not a pass
+])
+def test_appraise_upstream_runs_our_adapter_for_the_bound_host(monkeypatch, status, hw, expected):
+    from verifiers import tinfoil
+    calls = []
+    monkeypatch.setattr(tinfoil, "verify", lambda key, url, model: calls.append(model) or _tinfoil_report(status, hw))
+    bundle, _, _ = _capture(TINFOIL["files"])
+    upstream = zs.appraise_upstream(bundle["posture"])
+    assert calls == ["router"]
+    assert upstream["route"] == "tinfoil-router" and upstream["host"] == "inference.tinfoil.sh"
+    assert upstream["backend_attested"] is expected
+    report = _appraise_tinfoil(monkeypatch, upstream=upstream)
+    assert report.scorecard.backend_attested is expected
+    assert report.details["upstream_appraisal"]["status"] == status
+
+
+def test_appraise_upstream_runs_nothing_without_a_claim_or_an_adapter(monkeypatch):
+    from verifiers import tinfoil
+    monkeypatch.setattr(tinfoil, "verify", lambda *a: pytest.fail("must not appraise"))
+    xai_bundle, _, _ = _capture()
+    assert zs.appraise_upstream(xai_bundle["posture"]) is None
+    other = {"plaintext_terminates": "named_upstream", "upstream_base_url": "https://example.com/v1",
+             "upstream_attested": True}
+    assert zs.appraise_upstream(other) == {
+        "route": None, "host": "example.com", "status": "not_checked",
+        "reason": "this repository has no adapter for this upstream", "backend_attested": None}
+    # An upstream we can't appraise never turns xAI's plain forwarding into a pass.
+    assert _appraise(monkeypatch, upstream={"backend_attested": True}).scorecard.backend_attested is False
+
+
+def test_live_verify_appraises_tinfoils_router(monkeypatch):
+    from verifiers import tinfoil
+    bundle, details, box = _capture(TINFOIL["files"])
+    monkeypatch.setattr(zs.os, "urandom", lambda n: bytes.fromhex(bundle["nonce"])[:n])
+    monkeypatch.setattr(zs.time, "time", lambda: TINFOIL["captured_at"])
+    monkeypatch.setattr(zs.dstack_tdx, "dcap_verify",
+                        lambda _q: SimpleNamespace(status="UpToDate", advisory_ids=[]))
+    monkeypatch.setattr(tinfoil, "verify", lambda *a: _tinfoil_report("rejected", None))
+
+    def get(url, params=None, timeout=None):
+        if url.endswith("/v1/zs/details"):
+            return Mock(status_code=200, json=lambda: details)
+        if url.endswith("/v1/zs/attestation"):
+            return Mock(status_code=200, json=lambda: bundle)
+        return Mock(status_code=200, raise_for_status=lambda: None,
+                    json=lambda: {"value": base64.b64encode(box).decode()})
+    monkeypatch.setattr(zs.requests, "get", get)
+    report = zs.verify(None, TINFOIL["base_url"], TINFOIL["model"])
+    assert report.scorecard.backend_attested is False
+    assert report.details["upstream_appraisal"]["route"] == "tinfoil-router"
+
+
+def test_upstream_attested_claim_dropped_in_transit_is_refused(monkeypatch):
+    bundle, _, _ = _capture(TINFOIL["files"])
+    bundle = copy.deepcopy(bundle)
+    bundle["posture"]["upstream_attested"] = False
+    report = _appraise_tinfoil(monkeypatch, bundle)
+    assert report.scorecard.nonce_bound is False
+    assert report.details["aux"]["tag"] == "aux_binding_mismatch"
+
+
+def test_upstream_rewritten_in_transit_is_refused(monkeypatch):
+    bundle, _, _ = _capture(TINFOIL["files"])
+    bundle = copy.deepcopy(bundle)
+    bundle["posture"]["upstream_base_url"] = "https://api.x.ai/v1"
+    report = _appraise_tinfoil(monkeypatch, bundle)
+    assert report.scorecard.nonce_bound is False
+
+
+def test_boot_check_passes_only_with_a_pinned_row(monkeypatch):
+    _pin_zerosignal_065(monkeypatch)
+    report = _appraise(monkeypatch)
+    assert report.scorecard.tee_boot_config is True and report.scorecard.tee_hardware_config is True
+    # Even then the route is incomplete, never verified.
+    assert report.details["verification_status"] == "not_checked"
+    assert report.valid is False
+
+
+def test_live_verify_mocks_only_transport(monkeypatch):
+    bundle, details, box = _capture()
+    _pin_zerosignal_065(monkeypatch)
+    monkeypatch.setattr(zs.os, "urandom", lambda n: bytes.fromhex(bundle["nonce"])[:n])
+    monkeypatch.setattr(zs.time, "time", lambda: CAPTURED_AT)
+    monkeypatch.setattr(zs.dstack_tdx, "dcap_verify",
+                        lambda _q: SimpleNamespace(status="UpToDate", advisory_ids=[]))
+    calls = []
+
+    def get(url, params=None, timeout=None):
+        calls.append((url, params))
+        if url.endswith("/v1/zs/details"):
+            return Mock(status_code=200, json=lambda: details)
+        if url.endswith("/v1/zs/attestation"):
+            return Mock(status_code=200, json=lambda: bundle)
+        return Mock(status_code=200, raise_for_status=lambda: None,
+                    json=lambda: {"value": base64.b64encode(box).decode()})
+    monkeypatch.setattr(zs.requests, "get", get)
+    report = zs.verify(None, BASE_URL + "/", "grok-4.6")
+    assert report.details["verification_status"] == "not_checked"
+    assert calls[1][1] == {"nonce": bundle["nonce"]}
+    assert "box?name=b64:" in calls[2][0] and "/applications/3628061142/" in calls[2][0]
+
+
+def test_live_verify_reports_unavailable_not_rejected(monkeypatch):
+    _, details, _ = _capture()
+    monkeypatch.setattr(zs.requests, "get", lambda url, params=None, timeout=None: Mock(
+        status_code=503 if url.endswith("/attestation") else 200, json=lambda: details))
+    report = zs.verify(None, BASE_URL, "")
+    assert report.details["verification_status"] == "unavailable"
+
+
+# --- negative controls: each binding altered on its own ------------------------
+
+def test_recipient_swapped_in_details_is_refused(monkeypatch):
+    _, details, _ = _capture()
+    details = dict(details, ephemeral_age_pubkey=VECTORS["attest"]["report_data"][0]["node_pubkey"])
+    report = _appraise(monkeypatch, details=details)
+    assert report.details["ephemeral"]["outcome"] == "rejected"
+    assert report.scorecard.report_data_binds_key is False
+
+
+def test_recipient_swapped_in_bundle_is_refused(monkeypatch):
+    bundle, _, _ = _capture()
+    bundle["node_pubkey"] = VECTORS["attest"]["report_data"][0]["node_pubkey"]
+    report = _appraise(monkeypatch, bundle=bundle)
+    assert report.details["ephemeral"]["outcome"] == "verified"
+    assert report.scorecard.report_data_binds_key is False
+
+
+def test_registry_naming_another_key_is_refused(monkeypatch):
+    _, details, box = _capture()
+    pub = zs.algorand_pubkey(details["signing_addr"])
+    report = _appraise(monkeypatch, box=box.replace(pub, bytes(32)))
+    assert report.details["registry"]["signing_key_in_record"] is False
+    assert report.scorecard.report_data_binds_key is False
+    assert report.details["verification_status"] == "rejected"
+
+
+def test_registry_naming_another_url_is_refused(monkeypatch):
+    report = _appraise(monkeypatch, base_url="https://e7bc5fd7c3956c26bb35c4a4045ae7729e0ee0fb-9090.dstack-pha1-prod5.phala")
+    assert report.details["registry"]["base_url_in_record"] is False
+    assert report.scorecard.report_data_binds_key is False
+
+
+def test_other_deployment_is_refused(monkeypatch):
+    report = _appraise(monkeypatch, deployment=zs.network_deployment("testnet"))
+    assert report.details["ephemeral"]["outcome"] == "rejected"
+    assert report.scorecard.report_data_binds_key is False
+
+
+def test_other_operator_is_refused(monkeypatch):
+    report = _appraise(monkeypatch, operator_id=2)
+    assert report.scorecard.report_data_binds_key is False
+
+
+def test_sibling_node_is_refused(monkeypatch):
+    report = _appraise(monkeypatch, node_id=2)
+    assert report.details["ephemeral"]["outcome"] == "rejected"
+    assert report.scorecard.nonce_bound is False
+
+
+def test_another_callers_nonce_is_refused(monkeypatch):
+    report = _appraise(monkeypatch, challenge=bytes(range(1, 33)))
+    assert report.scorecard.nonce_bound is False
+    assert report.details["aux"]["error"] == "nonce_mismatch"
+
+
+def test_posture_rewritten_in_transit_is_refused(monkeypatch):
+    bundle, _, _ = _capture()
+    bundle["posture"] = dict(bundle["posture"], upstream_base_url="https://api.x.ai.attacker.example/v1")
+    report = _appraise(monkeypatch, bundle=bundle)
+    assert report.scorecard.nonce_bound is False
+    assert report.details["aux"]["error"] == "aux_binding_mismatch"
+
+
+def test_catalog_edited_in_transit_is_refused(monkeypatch):
+    bundle, _, _ = _capture()
+    bundle["app_models"] = bundle["app_models"][1:]
+    report = _appraise(monkeypatch, bundle=bundle)
+    assert report.scorecard.nonce_bound is False
+
+
+def test_compose_preimage_edit_is_refused(monkeypatch):
+    bundle, _, _ = _capture()
+    bundle["app_compose"] = bundle["app_compose"].replace('"public_logs":true', '"public_logs":false')
+    assert bundle["app_compose"] != _capture()[0]["app_compose"]
+    report = _appraise(monkeypatch, bundle=bundle)
+    assert report.scorecard.compose_hash_committed is False
+    assert report.scorecard.event_log_replayed is True
+
+
+def test_event_log_edit_is_refused(monkeypatch):
+    bundle, _, _ = _capture()
+    log = json.loads(bundle["event_log"])
+    event = next(e for e in log if e.get("event") == "compose-hash")
+    event["event_payload"] = "00" * 32
+    event["digest"] = ""
+    bundle["event_log"] = json.dumps(log)
+    report = _appraise(monkeypatch, bundle=bundle)
+    assert report.scorecard.event_log_replayed is False
+    assert report.scorecard.compose_hash_committed is False
+
+
+def test_debug_td_is_refused(monkeypatch):
+    bundle, _, _ = _capture()
+    report = _appraise(monkeypatch, bundle=_with_quote_byte(bundle, TD_ATTRIBUTES_OFFSET, 0x01))
+    assert report.scorecard.tee_debug_disabled is False
+    assert report.details["verification_status"] == "rejected"
+    # A bit elsewhere in the debug group is refused too.
+    report = _appraise(monkeypatch, bundle=_with_quote_byte(bundle, TD_ATTRIBUTES_OFFSET, 0x80))
+    assert report.scorecard.tee_debug_disabled is False
+
+
+def test_expired_recipient_is_refused(monkeypatch):
+    _, details, _ = _capture()
+    report = _appraise(monkeypatch, now=details["ephemeral_expiry"] + zs.EPHEMERAL_SKEW_S + 1)
+    assert report.details["ephemeral"]["outcome"] == "expired"
+    assert report.scorecard.report_data_binds_key is False
+
+
+def test_out_of_date_tcb_is_not_current(monkeypatch):
+    report = _appraise(monkeypatch, tcb="OutOfDate")
+    assert report.scorecard.tdx_verified is True and report.scorecard.tcb_current is False
+    assert report.details["advisory_ids"] == ["INTEL-SA-01192"]
+
+
+def test_failed_appraisal_is_not_verified(monkeypatch):
+    report = _appraise(monkeypatch, tcb=RuntimeError("collateral"))
+    assert report.scorecard.tdx_verified is False and report.scorecard.tcb_current is None
+    assert report.details["verification_status"] == "rejected"
+
+
+def test_unparseable_quote_is_rejected_not_raised(monkeypatch):
+    bundle, _, _ = _capture()
+    bundle["cpu_report"] = base64.b64encode(b"\x04\x00" * 8).decode()
+    report = _appraise(monkeypatch, bundle=bundle)
+    assert report.details["verification_status"] == "rejected"
+    assert report.scorecard.tdx_verified is False
+
+
+def test_address_checksum_is_enforced():
+    _, details, _ = _capture()
+    address = details["signing_addr"]
+    flipped = address[:-1] + ("A" if address[-1] != "A" else "B")
+    with pytest.raises(ValueError):
+        zs.algorand_pubkey(flipped)
