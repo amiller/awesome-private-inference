@@ -3463,13 +3463,14 @@
       "id": "zerosignal-attested",
       "label": "Attested node → xAI",
       "architecture": "Intel TDX (dstack) → named API",
-      "reviewed_at": "2026-11-30",
+      "reviewed_at": "2026-12-02",
       "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
       "sources": [
         "providers/zerosignal.md",
         "verifiers/zerosignal.py",
         "tests/test_zerosignal.py",
         "tests/fixtures/zerosignal/attestation-1-3-20261130T231211Z.json",
+        "tests/fixtures/zerosignal/attestation-1-3-20261202T054505Z.json",
         "data/routes.json"
       ],
       "axes": {
@@ -3508,21 +3509,21 @@
           ]
         },
         "code": {
-          "state": "gap",
-          "reason": "The zs-node image is measured by digest through the compose preimage and is anonymously pullable, but its source is not published, so nobody outside TxnLab can rebuild it or review what it does with the prompt.",
-          "label": "Node source unpublished",
-          "evidence": "Measured compose names ghcr.io/txnlab/zs-node@sha256:f5de8598…; sha256(app_compose) equals the replayed compose-hash. The protocol, both payer SDKs and zs-proxy are public; zs-node is not.",
-          "missing": "Publish zs-node source with a reproducible build that maps to the measured image digest.",
-          "limitation": "reviewed_system",
+          "state": "partial",
+          "reason": "On 2026-12-02 the measured compose names the zs-node v0.38.0 image, whose source is public (TxnLab/zs-node, FSL-1.1-ALv2). The submitter's rebuild of that tag reproduces the measured digest; this repository has not repeated it, and the adapter does not check it.",
+          "label": "Our rebuild proof to do",
+          "evidence": "tests/test_zerosignal.py: the 2026-12-02 capture of node 1/3 binds, and its measured compose names ghcr.io/txnlab/zs-node@sha256:6a923b79…, the index the v0.38.0 release workflow pushed from TxnLab/zs-node c71db355. The submitter's rebuild on an amd64 host gave the same index (providers/zerosignal.md, Rebuild). The 2026-11-30 capture's image, f5de8598…, was built before the source was published. The protocol, both payer SDKs, zs-proxy and zs-node are public.",
+          "missing": "Rebuild v0.38.0 independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
+          "limitation": "evidence",
           "issue_urls": [
             "https://github.com/amiller/awesome-private-inference/issues/30"
           ]
         },
         "operator": {
           "state": "gap",
-          "reason": "Host-supplied values reach the CVM unmeasured: allowed_envs carries the upstream API keys and the signing-key source, and the measured Phala pre-launch script v0.0.20 appends /dstack/user_config SSH keys to root's authorized_keys. public_logs is on, and the node's logging cannot be reviewed without its source.",
+          "reason": "Host-supplied values reach the CVM unmeasured: allowed_envs carries the upstream API keys and the signing-key source, and the measured Phala pre-launch script (v0.0.20 on 2026-11-30, v0.0.21 on 2026-12-02) appends /dstack/user_config SSH keys to root's authorized_keys. public_logs is on.",
           "label": "Unmeasured host inputs",
-          "evidence": "Retained app_compose: allowed_envs [NODE_LLM_OPENAI_API_KEY, NODE_IMAGE_LLM_OPENAI_API_KEY, ZS_MNEMONIC_URLS]; pre_launch_script sha256 5805eb9a…; public_logs true. The root-shell env names are not declared, so only the user_config path remains. It has nothing to reach on a dstack-0.6.5 production image: dstack's build fails if that image contains sshd, login, getty, a debug shell or logind (os/mkosi/parity.json prod_forbidden_paths, enforced by os/mkosi/tests/check-parity.py:75-77 at mkosi-os-v0.6.5). This submission did not scan the image itself.",
+          "evidence": "Retained app_compose: allowed_envs [NODE_LLM_OPENAI_API_KEY, NODE_IMAGE_LLM_OPENAI_API_KEY, ZS_MNEMONIC_URLS] on both dates; pre_launch_script sha256 98218161… (v0.0.20, 2026-11-30) and c452d712… (v0.0.21, 2026-12-02); public_logs true. The root-shell env names are not declared, so only the user_config path remains. It has nothing to reach on a dstack-0.6.5 production image: dstack's build fails if that image contains sshd, login, getty, a debug shell or logind (os/mkosi/parity.json prod_forbidden_paths, enforced by os/mkosi/tests/check-parity.py:75-77 at mkosi-os-v0.6.5). This submission did not scan the image itself.",
           "missing": "Scan the dstack-0.6.5 image for an SSH daemon, or remove the path from the compose; state what the node logs and where.",
           "limitation": "reviewed_system",
           "issue_urls": [
@@ -3533,7 +3534,7 @@
           "state": "gap",
           "reason": "Node 1/3 decrypts in the CVM and forwards plaintext over TLS to api.x.ai. The posture naming that upstream is bound into report_data, but the upstream presents no attestation.",
           "label": "Plaintext to named API",
-          "evidence": "Retained bundle posture {plaintext_terminates: named_upstream, upstream_base_url: https://api.x.ai/v1, zero_retention: true}, bound by H_posture; tests/test_zerosignal.py rejects a rewritten URL. Zero retention is the node's own per-response check, in unpublished code.",
+          "evidence": "Retained bundle posture {plaintext_terminates: named_upstream, upstream_base_url: https://api.x.ai/v1, zero_retention: true}, bound by H_posture; tests/test_zerosignal.py rejects a rewritten URL. Zero retention is the node's own per-response check, not anything xAI attests.",
           "missing": "An in_enclave posture with GPU evidence, or an attested upstream appraised end to end.",
           "limitation": "architecture",
           "issue_urls": [
@@ -3559,13 +3560,14 @@
       "id": "zerosignal-attested-tinfoil",
       "label": "Attested node → Tinfoil",
       "architecture": "Intel TDX (dstack) → Tinfoil router → Tinfoil model enclave",
-      "reviewed_at": "2026-12-01",
+      "reviewed_at": "2026-12-02",
       "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
       "sources": [
         "providers/zerosignal.md",
         "verifiers/zerosignal.py",
         "tests/test_zerosignal.py",
         "tests/fixtures/zerosignal/attestation-1-4-20261201T215633Z.json",
+        "tests/fixtures/zerosignal/attestation-1-4-20261202T054508Z.json",
         "data/routes.json"
       ],
       "axes": {
@@ -3604,12 +3606,12 @@
           ]
         },
         "code": {
-          "state": "gap",
-          "reason": "The zs-node image is measured by digest, but its source, including the code that appraises Tinfoil's router, is not published. Tinfoil's router and model enclave code is public.",
-          "label": "Node source unpublished",
-          "evidence": "Measured compose names ghcr.io/txnlab/zs-node@sha256:cad1953a…; sha256(app_compose) equals the replayed compose-hash. The node's Tinfoil checks are described in ZeroSignal's operator docs (docs.zerosignal.ai/concepts/confidential-compute) and SPEC.md §3e upstream_attestation, not in reviewable code.",
-          "missing": "Publish zs-node source with a reproducible build that maps to the measured image digest.",
-          "limitation": "reviewed_system",
+          "state": "partial",
+          "reason": "On 2026-12-02 the measured compose names the zs-node v0.38.0 image, whose source, including the code that appraises Tinfoil's router, is public. The submitter's rebuild of that tag reproduces the measured digest; this repository has not repeated it, and the adapter does not check it. Tinfoil's router and model enclave code is public.",
+          "label": "Our rebuild proof to do",
+          "evidence": "tests/test_zerosignal.py: the 2026-12-02 capture of node 1/4 binds, and its measured compose names ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355). The submitter's rebuild on an amd64 host gave the same index (providers/zerosignal.md, Rebuild). The node's Tinfoil checks are in internal/upstreamattest at that commit. The 2026-12-01 capture's image, cad1953a…, was built before the source was published.",
+          "missing": "Rebuild v0.38.0 independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
+          "limitation": "evidence",
           "issue_urls": [
             "https://github.com/amiller/awesome-private-inference/issues/30"
           ]
