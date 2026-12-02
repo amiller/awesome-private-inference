@@ -32,9 +32,9 @@ to a TLS key. The chain of custody this adapter checks is therefore:
              (dstack_boot_registers). ZeroSignal pins its own values, measured
              by booting each image; those are not imported here.
 
-Not checked by this adapter: the zs-node source (the image is measured by
-digest, but its source is not published, so no independent rebuild is
-possible); the release-skeleton template match ZeroSignal's SDKs apply to
+Not checked by this adapter: a rebuild of the measured zs-node image from its
+public source (TxnLab/zs-node; the image is measured by digest, and
+providers/zerosignal.md records the submitter's rebuild); the release-skeleton template match ZeroSignal's SDKs apply to
 `docker_compose_file`; GPU evidence; an encrypted request and reply; the named
 upstream's handling of the forwarded prompt; the relay hop. The verdict is
 therefore never `verified`.
@@ -556,7 +556,7 @@ def verify_bundle(bundle: Dict[str, Any], details: Dict[str, Any], *, box: bytes
         tee_hardware_config=boot["hardware_config"],
         prod_os_image=None,
         serving_code_attested=None,
-        code_measurement_reproducible=False,
+        code_measurement_reproducible=None,
         runtime_config_fully_attested=(not allowed_envs and not facts["user_config_ssh_key_path"])
         if compose_ok else None,
         backend_attested=backend,
@@ -568,7 +568,7 @@ def verify_bundle(bundle: Dict[str, Any], details: Dict[str, Any], *, box: bytes
     if binding_ok and boot_ok:
         status, reason = "not_checked", (
             "quote, replay, compose, registry, recipient and nonce bindings and pinned boot registers "
-            "verified; zs-node source, the request path and the downstream hop remain unverified")
+            "verified; a rebuild of the zs-node image, the request path and the downstream hop remain unverified")
     else:
         status, reason = "rejected", "failed: " + "; ".join(reasons)
     raw_evidence = {

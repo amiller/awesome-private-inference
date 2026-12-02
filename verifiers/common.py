@@ -148,8 +148,8 @@ BAR_NOTES: Dict[str, Dict[str, object]] = {
         "for that upstream (tinfoil-router) and the layer carries its verdict: False when it "
         "rejects, True only when it verifies the hardware chain. That appraisal is fetched "
         "separately and does not show the node's connection reaches the same router. "
-        "code_measurement_reproducible is False while the zs-node source is unpublished, and "
-        "runtime_config_fully_attested is False while allowed_envs carries host-supplied "
+        "code_measurement_reproducible is unknown: the adapter does not rebuild the measured "
+        "zs-node image. runtime_config_fully_attested is False while allowed_envs carries host-supplied "
         "values or the measured pre-launch script appends /dstack/user_config SSH keys. "
         "Excluded: gpu_attested, because no observed posture runs a model in the CVM "
         "(an in_enclave GPU node would need it);key_derives_to_address, because the recipient "
@@ -185,7 +185,9 @@ LAYER_GAPS: Dict[str, Dict[str, Dict[str, object]]] = {
         "prod_os_image": {"kind": "impl", "reason":
             "this adapter does not check the OS image archive's build type for dstack 0.6 images"},
         "serving_code_attested": {"kind": "prov", "reason":
-            "the zs-node image is measured by digest, but its source is not published, so what it does with the prompt cannot be reviewed"},
+            "the zs-node image on the plaintext path is measured by digest, but the served model is not: on the observed named_upstream postures it runs at the upstream, outside this measurement"},
+        "code_measurement_reproducible": {"kind": "impl", "reason":
+            "this adapter does not rebuild the measured zs-node image from its public source; providers/zerosignal.md records the submitter's rebuild of v0.38.0"},
         "backend_attested": {"kind": "prov", "reason":
             "an in_enclave posture, or an attested upstream this repository has no adapter for or could not reach, has no downstream evidence this adapter appraises"},
     },

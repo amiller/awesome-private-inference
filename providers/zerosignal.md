@@ -3,7 +3,8 @@
 **Status:** Candidate, submitted by TxnLab, which makes ZeroSignal. The adapter,
 route cards and assessment cells below were written by the submitter and need
 independent review. Nothing here is an observatory verdict. Evidence was
-captured on 2026-11-30 (node 1/3) and 2026-12-01 (node 1/4).
+captured on 2026-11-30 (node 1/3) and 2026-12-01 (node 1/4), and both nodes
+were captured again on 2026-12-02, after they moved to zs-node 0.38.0.
 
 ## Claim
 
@@ -46,6 +47,10 @@ unauthenticated:
   advertised `dstack-tdx` and passed the SDK's verifier, both run by operator 1
   (TxnLab) on zs-node 0.37.0: node 1/3, and the new node 1/4
   (`7b5169ab…-9090.dstack-pha1-prod5.phala.network`).
+- 2026-12-02 (the two attested nodes only, not a full census): both report
+  zs-node `0.38.0+c71db35`, and both measured composes name
+  `ghcr.io/txnlab/zs-node@sha256:6a923b79…`, the image the v0.38.0 release
+  workflow pushed. Same OS image, postures and model lists as on 2026-12-01.
 - Testnet (app 765860477), 2026-11-30: 2 registered nodes, neither reachable.
 
 Node 1/3's bound posture is `named_upstream` to `https://api.x.ai/v1` with
@@ -111,7 +116,7 @@ That shows agreement with the provider's code, not that the design is sound.
 
 ### Result on the retained captures
 
-On both nodes: quote UpToDate, debug byte `0x00`, four RTMRs replay, compose
+On both nodes, in all four captures: quote UpToDate, debug byte `0x00`, four RTMRs replay, compose
 preimage hashes to the measured value, storage-encrypted `1`, registry match,
 recipient verified, nonce bound. Node 1/4's measured key provider is Phala's
 current KMS root (`e8e325a4…`). Both rows are **rejected on boot-register
@@ -125,16 +130,20 @@ them only as a positive control. For the two images both sides cover (dstack
 
 Even with a derived row the verdict would be `not_checked`, never `verified`:
 
-- **Code.** The images (`ghcr.io/txnlab/zs-node@sha256:f5de8598…` on node 1/3
-  at capture, `@sha256:cad1953a…` on node 1/4) are measured and anonymously
-  pullable, but their source is not published, so nobody outside TxnLab can
-  rebuild them or review what they do with a prompt, including node 1/4's
-  appraisal of Tinfoil's router. The protocol, both payer SDKs and `zs-proxy`
-  are public.
+- **Code.** On 2026-12-02 both nodes run
+  `ghcr.io/txnlab/zs-node@sha256:6a923b79…`, zs-node v0.38.0, whose source is
+  public at [TxnLab/zs-node](https://github.com/TxnLab/zs-node) (tag `v0.38.0`,
+  commit `c71db355`, FSL-1.1-ALv2). That source includes node 1/4's appraisal of
+  Tinfoil's router (`internal/upstreamattest`). The submitter rebuilt the tag
+  and got the same index digest (see [Rebuild](#rebuild)). This repository has
+  not repeated that rebuild, and the adapter does not check it, so
+  `code_measurement_reproducible` is unknown, not true. The earlier captures'
+  images (`@sha256:f5de8598…` on node 1/3, `@sha256:cad1953a…` on node 1/4)
+  were built before the source was published and cannot be rebuilt from it.
 - **Downstream, node 1/3.** The node forwards plaintext over TLS to api.x.ai,
   which presents no attestation. The posture naming it is bound into
-  `report_data`. The per-response zero-retention check is the node's own, in
-  that unpublished code.
+  `report_data`. The per-response zero-retention check is the node's own code,
+  not anything xAI attests.
 - **Downstream, node 1/4.** The bound posture says the node appraised Tinfoil's
   router and pins its connection to it. Per ZeroSignal's
   [operator docs](https://docs.zerosignal.ai/concepts/confidential-compute), that
@@ -162,7 +171,8 @@ Even with a derived row the verdict would be `not_checked`, never `verified`:
   ([`prod_forbidden_paths`](https://github.com/Dstack-TEE/dstack/blob/mkosi-os-v0.6.5/os/mkosi/parity.json),
   enforced by
   [`check-parity.py`](https://github.com/Dstack-TEE/dstack/blob/mkosi-os-v0.6.5/os/mkosi/tests/check-parity.py#L75-L77)).
-  This submission did not scan the image itself. `public_logs` is on.
+  This submission did not scan the image itself. `public_logs` is on. On
+  2026-12-02 node 1/3 also runs pre-launch script v0.0.21.
 - **Not exercised:** the SDK's release-skeleton and image match, an encrypted
   request and reply, the relay hop, and GPU evidence (no node observed ran a
   local model).
@@ -174,7 +184,55 @@ chains compiled into a TxnLab/zerosignal release (SPEC.md §3e at 7bd45fe0), so
 TxnLab alone authorizes updates. On node 1/4, which Tinfoil router releases the
 node accepts follows Tinfoil's Sigstore-logged releases, with Sigstore's keys
 pinned in the zs-node release. The web client is served from zerosignal.ai or
-its IPFS copy. `zs-proxy` is built from public source.
+its IPFS copy. `zs-proxy` and zs-node are built from public source.
+
+## Rebuild
+
+The v0.38.0 release workflow
+([`release-docker.yml`](https://github.com/TxnLab/zs-node/blob/c71db3551f143da1a50a80f528289b41e6b5b414/.github/workflows/release-docker.yml))
+sets `SOURCE_DATE_EPOCH` to the tagged commit's time, exports with
+`rewrite-timestamp=true` and turns provenance off. The Dockerfile pins its Go
+base image by digest and builds `FROM scratch`. Repeating it from a fresh clone
+on 2026-12-02 gave index `sha256:6a923b79…` (amd64 manifest `1e9c65f1…`, arm64
+`b3d542d3…`), the digest both nodes measure:
+
+```bash
+git clone https://github.com/TxnLab/zs-node && cd zs-node && git checkout v0.38.0
+# BuildKit must run as linux/amd64, like the release runner (see below).
+# This line does that, under emulation on an arm64 machine.
+docker run -d --platform linux/amd64 --privileged --name bk moby/buildkit:buildx-stable-1
+docker buildx create --name amd64 --driver remote docker-container://bk
+SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct) docker buildx build --builder amd64 --no-cache \
+  --platform linux/amd64,linux/arm64 --provenance=false --sbom=false \
+  --build-arg VERSION=0.38.0 --build-arg COMMIT=c71db35 \
+  --label org.opencontainers.image.source=https://github.com/txnlab/zs-node \
+  --label 'org.opencontainers.image.description=Operator node for the ZeroSignal.ai private inference network' \
+  --label org.opencontainers.image.licenses=FSL-1.1-ALv2 \
+  --output type=oci,dest=../zs-node.oci.tar,rewrite-timestamp=true .
+```
+
+Write the output outside the checkout. The build context is the whole
+checkout, and a tarball left in it marks the next build's binary
+`vcs.modified=true`, which changes every digest.
+
+Use a fresh builder, as the release runner does. Even with `--no-cache`, a
+builder that ran before the release commit can reuse its cached
+`WORKDIR /app` layer. That layer's mtime is then older than
+`SOURCE_DATE_EPOCH`, so `rewrite-timestamp` leaves it, and the digest
+changes.
+
+The BuildKit platform matters. The builder stage runs on
+`$BUILDPLATFORM` and copies its `ca-certificates.crt` into the image.
+`rewrite-timestamp` clamps only timestamps later than `SOURCE_DATE_EPOCH`, so
+the file keeps the base image's own mtime, which differs by 71 seconds between
+the amd64 and arm64 variants of the pinned Go image. With BuildKit running as
+arm64, the zs-node binary layers match byte for byte, but that one layer and
+the digests above it do not.
+
+The match holds as of 2026-12-02. Neither these commands nor the release
+workflow pins the BuildKit version, and the Dockerfile's `apk add
+ca-certificates git` reads Alpine's live package index. Today that step leaves
+the base image's `ca-certificates` package, and so the copied file, unchanged.
 
 ## Reproduce
 

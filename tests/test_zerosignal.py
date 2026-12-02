@@ -2,9 +2,11 @@
 
 Retained evidence (tests/fixtures/zerosignal/): from mainnet node 1/3 on
 2026-11-30, the only attested node in the registry that day, which forwards to
-xAI; and from node 1/4 on 2026-12-01, which forwards to Tinfoil's router. For
-each, the details document, a bundle minted for our own nonce and the node's
-registry box, plus the mainnet algod parameters. Only transport and the Intel
+xAI; and from node 1/4 on 2026-12-01, which forwards to Tinfoil's router; and
+from both again on 2026-12-02, after they moved to zs-node v0.38.0, the first
+release built from public source. For each, the details document, a bundle
+minted for our own nonce and the node's registry box, plus the mainnet algod
+parameters. Only transport and the Intel
 PCS appraisal are mocked; every signature, register, digest and registry byte
 is the capture.
 
@@ -16,6 +18,7 @@ import base64
 import copy
 import json
 import pathlib
+import re
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -54,6 +57,21 @@ TINFOIL = {
 }
 XAI_FILES = ("attestation-1-3-20261130T231211Z.json", "details-1-3-20261130T231208Z.json",
              "registry-box-1-3-20261130.json")
+
+# Both nodes on 2026-12-02. The digest is the multi-arch index that zs-node's
+# v0.38.0 release workflow pushed from TxnLab/zs-node c71db355; the submitter's
+# rebuild that reproduces it is in providers/zerosignal.md, not in this suite.
+V0_38_0_INDEX = "sha256:6a923b79998b94d64b5c3ae7e4c3578c5c7b9590383c234cc7a6525c547019f1"
+RECAPTURES = [
+    {"node_id": 3, "model": "grok-4.7", "base_url": BASE_URL,
+     "captured_at": 1796190305,  # 2026-12-02T05:45:05Z
+     "files": ("attestation-1-3-20261202T054505Z.json", "details-1-3-20261202T054505Z.json",
+               "registry-box-1-3-20261202.json")},
+    {"node_id": 4, "model": "glm-5-3", "base_url": TINFOIL["base_url"],
+     "captured_at": 1796190308,  # 2026-12-02T05:45:08Z
+     "files": ("attestation-1-4-20261202T054508Z.json", "details-1-4-20261202T054508Z.json",
+               "registry-box-1-4-20261202.json")},
+]
 
 
 def _capture(files=XAI_FILES):
@@ -198,7 +216,10 @@ def test_retained_capture_binds_but_boot_policy_has_no_065_derivation(monkeypatc
     assert "no pinned derivation" in details["verification_reason"]
     # What the route can never prove from this evidence stays false or unknown.
     assert card.backend_attested is False  # named_upstream: plaintext goes to api.x.ai
-    assert card.code_measurement_reproducible is False
+    # The adapter does not rebuild images, so it reports this layer as not
+    # checked. This capture's image, f5de8598…, was built from source that was
+    # never published (providers/zerosignal.md), which the adapter cannot see.
+    assert card.code_measurement_reproducible is None
     assert card.runtime_config_fully_attested is False
     assert details["compose"]["user_config_ssh_key_path"] is True
     assert details["compose"]["public_logs"] is True
@@ -227,6 +248,27 @@ def test_tinfoil_capture_binds_an_attested_upstream_but_does_not_appraise_it(mon
     assert out["compose"]["key_provider_id"].endswith(
         "04e8e325a477b0bf22800dc927a46c68638938d283fe73d1f9028eeac7028193f3470122193875f598b7addc503e534712ab437b4120776bbac32ddf8897f844ee")
     assert out["model_in_attested_catalog"] is True
+    assert out["verification_status"] == "rejected"
+    assert "no pinned derivation" in out["verification_reason"]
+
+
+@pytest.mark.parametrize("cap", RECAPTURES, ids=lambda c: f"node-1-{c['node_id']}")
+def test_recaptures_bind_and_measure_the_v0_38_0_image(monkeypatch, cap):
+    bundle, details, box = _capture(cap["files"])
+    assert zs.registry_match(box, zs.algorand_pubkey(details["signing_addr"]), cap["base_url"]) == {
+        "signing_key_in_record": True, "base_url_in_record": True}
+    assert details["version"].startswith("0.38.0+c71db35")
+    report = _appraise(monkeypatch, files=cap["files"], node_id=cap["node_id"],
+                       now=cap["captured_at"], base_url=cap["base_url"], model=cap["model"])
+    card, out = report.scorecard, report.details
+    for layer in ("tdx_verified", "tcb_current", "tee_debug_disabled", "event_log_replayed",
+                  "compose_hash_committed", "report_data_binds_key", "nonce_bound"):
+        assert getattr(card, layer) is True, layer
+    # The compose hash is measured, so the image it names is the one that runs.
+    compose = json.loads(bundle["app_compose"])["docker_compose_file"]
+    assert set(re.findall(r"ghcr\.io/txnlab/zs-node@(sha256:[0-9a-f]{64})", compose)) == {V0_38_0_INDEX}
+    assert card.code_measurement_reproducible is None
+    assert out["os_image_hash"].startswith("4771a29e")
     assert out["verification_status"] == "rejected"
     assert "no pinned derivation" in out["verification_reason"]
 
