@@ -1,5 +1,5 @@
 {
-  "captures": 30,
+  "captures": 31,
   "changes": [
     {
       "at": "2026-11-20T21:04:38.000000Z",
@@ -249,6 +249,32 @@
         "prod/pack-small-models.yaml@debab944ccf1f6556267998b9ce337505c03a8e7:6007cb4df8847563ed335ed0eb1a015ddf60f88e3b5aa4de215b9e036ef54c69"
       ],
       "run_id": "20261201T035216.205924Z-987cadbf138e"
+    },
+    {
+      "at": "2026-12-02T11:49:46.573246Z",
+      "field": "machine_facts_sha256",
+      "new": [
+        "ffb61839f431e8b356dbbfb657656c0bac1f6c7eb1b373ab5a92d99a46d3d584"
+      ],
+      "old": [
+        "05f83a6adce4be5c29677895a916a666cf79a73bbb868ae52b661590cdc815cd"
+      ],
+      "run_id": "20261202T114946.573256Z-2a567d736c19"
+    },
+    {
+      "at": "2026-12-02T11:49:46.573246Z",
+      "field": "running",
+      "new": [
+        "prod/pack-small-models.yaml@351acd447ed70c09b781c31f665b0f720dd19de5:170108876777c5ada8152f143daff55da5492168d398ac5a2b48223645898ca7",
+        "prod/pack-small-models.yaml@feaea76624c99fdfa937e9ab48c2149cec957db5:a2cc8f12ed7dd9ee68d81232e331204c88c2f10b05b3a427f108b27fc287aecc"
+      ],
+      "old": [
+        "prod/pack-small-models.yaml@054aa2b921fba7b644258941efe9dcacb5038a5e:a1054f9ec5240d3c10654db5dbd984fca9a315bf61a1be07709a56ff5cde6aab",
+        "prod/pack-small-models.yaml@351acd447ed70c09b781c31f665b0f720dd19de5:170108876777c5ada8152f143daff55da5492168d398ac5a2b48223645898ca7",
+        "prod/pack-small-models.yaml@debab944ccf1f6556267998b9ce337505c03a8e7:6007cb4df8847563ed335ed0eb1a015ddf60f88e3b5aa4de215b9e036ef54c69",
+        "prod/pack-small-models.yaml@feaea76624c99fdfa937e9ab48c2149cec957db5:a2cc8f12ed7dd9ee68d81232e331204c88c2f10b05b3a427f108b27fc287aecc"
+      ],
+      "run_id": "20261202T114946.573256Z-2a567d736c19"
     }
   ],
   "deploy_actions": [
@@ -3861,10 +3887,36 @@
       "sha256": "93d76bc41baf5efccb9b8ca3b2605a23875f720af0f7b8241f73617ac53d344d",
       "tag": "feaea76624c99fdfa937e9ab48c2149cec957db5",
       "timestamp": "2026-11-30T05:16:58.623145551+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "feaea76624c99fdfa937e9ab48c2149cec957db5",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "a2cc8f12ed7dd9ee68d81232e331204c88c2f10b05b3a427f108b27fc287aecc",
+      "services": [
+        "otelcol-contrib"
+      ],
+      "sha256": "5a0bd6ce7ee70c0d7edf55f46877de3c198fc884cef96d56c0116082c138014a",
+      "tag": "feaea76624c99fdfa937e9ab48c2149cec957db5",
+      "timestamp": "2026-12-01T07:00:41.994499289+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "feaea76624c99fdfa937e9ab48c2149cec957db5",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "a2cc8f12ed7dd9ee68d81232e331204c88c2f10b05b3a427f108b27fc287aecc",
+      "services": [
+        "otelcol-contrib"
+      ],
+      "sha256": "0b8fca4ab3f488f0f67aa278f56d062dbbb114adf9a9e221add1621ad350b0df",
+      "tag": "feaea76624c99fdfa937e9ab48c2149cec957db5",
+      "timestamp": "2026-12-01T07:04:04.018156866+00:00"
     }
   ],
   "first_seen": "2026-11-16T22:52:58.000000Z",
   "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
   "label": "gpu13",
-  "last_seen": "2026-12-01T03:52:16.205901Z"
+  "last_seen": "2026-12-02T11:49:46.573246Z"
 }

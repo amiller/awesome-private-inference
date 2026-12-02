@@ -1,5 +1,5 @@
 {
-  "captures": 10,
+  "captures": 11,
   "changes": [
     {
       "at": "2026-11-29T21:41:47.702274Z",
@@ -34,6 +34,28 @@
         2
       ],
       "run_id": "20261201T035216.205924Z-987cadbf138e"
+    },
+    {
+      "at": "2026-12-02T11:49:46.573246Z",
+      "field": "machine_facts_sha256",
+      "new": [
+        "1b087ff1197e345cd040265f29593d2a214f924f64cc61c18830399820198fbd"
+      ],
+      "old": [
+        "871d2ebf235f526f12d17807626c0c27ce5ae7319eaf2813077db69eb20ad4cf"
+      ],
+      "run_id": "20261202T114946.573256Z-2a567d736c19"
+    },
+    {
+      "at": "2026-12-02T11:49:46.573246Z",
+      "field": "running",
+      "new": [
+        "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml@3e4be5fde7f29ec0670c83a49f85fd61754a83b0:b8f8382e8c60922df3c195f0c28d20c98ab829b994227c2f808729577409f0d4"
+      ],
+      "old": [
+        "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml@b0f89e4538bdb623abe2216c4d30f0f60c1950cf:83b9d335a771fcca1d9dd4e48acbc292fe2c79f7b085ff143833123d1fc44391"
+      ],
+      "run_id": "20261202T114946.573256Z-2a567d736c19"
     }
   ],
   "deploy_actions": [
@@ -1193,10 +1215,36 @@
       "sha256": "c497edc290f409bce48f90e43aaa0cd8c1242fbe9e7c9f741b05a0087c165533",
       "tag": "b0f89e4538bdb623abe2216c4d30f0f60c1950cf",
       "timestamp": "2026-11-25T06:57:09.152556201+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "3e4be5fde7f29ec0670c83a49f85fd61754a83b0",
+      "file": "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml",
+      "file_sha256": "b8f8382e8c60922df3c195f0c28d20c98ab829b994227c2f808729577409f0d4",
+      "services": [
+        "otelcol-contrib"
+      ],
+      "sha256": "6c827c3536442ff7c2be5d986ad1426236207347c0447fcf875af481eaae74cf",
+      "tag": "3e4be5fde7f29ec0670c83a49f85fd61754a83b0",
+      "timestamp": "2026-12-02T07:03:18.405219401+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "3e4be5fde7f29ec0670c83a49f85fd61754a83b0",
+      "file": "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml",
+      "file_sha256": "b8f8382e8c60922df3c195f0c28d20c98ab829b994227c2f808729577409f0d4",
+      "services": [
+        "otelcol-contrib"
+      ],
+      "sha256": "5a71e5bb6e1f711909568bf237916079412274c0cf069579dad2f428a9221e41",
+      "tag": "3e4be5fde7f29ec0670c83a49f85fd61754a83b0",
+      "timestamp": "2026-12-02T07:03:22.513994474+00:00"
     }
   ],
   "first_seen": "2026-11-22T15:41:45.000000Z",
   "instance_id": "fccd496ae28c19105777793efa98fbbd726219cc",
   "label": "gpu02",
-  "last_seen": "2026-12-01T03:52:16.205901Z"
+  "last_seen": "2026-12-02T11:49:46.573246Z"
 }
