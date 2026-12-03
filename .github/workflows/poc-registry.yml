@@ -1,0 +1,55 @@
+name: Proof of Cloud whitelist archive
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 6 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'probes/poc_registry.py'
+      - '.github/workflows/poc-registry.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: poc-registry
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python 3.11
+        run: uv python install 3.11
+
+      - name: Install deps
+        run: uv sync --frozen --python 3.11 --extra dev
+
+      - name: Test
+        run: .venv/bin/python -m pytest -q tests/test_poc_registry.py
+
+      - name: Read whitelists from ghcr.io/proofofcloud/trust-server
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: .venv/bin/python -m probes.poc_registry
+
+      - name: Commit archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/proof-of-cloud/
+          if ! git diff --staged --quiet; then
+            git commit -m "ci: Proof of Cloud whitelist archive [skip ci]"
+            git pull --rebase
+            git push
+          fi
