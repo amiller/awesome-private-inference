@@ -1,5 +1,5 @@
 {
-  "captures": 11,
+  "captures": 12,
   "changes": [
     {
       "at": "2026-11-19T21:32:19.000000Z",
@@ -268,6 +268,17 @@
         "prod/glm-5.3-flash-vllm-pd2x2.yaml@c3598d4005c80c797139e66800dd11bddae09431:654a53d14dfb5226fd5060c088dc027c61049fb5ad953b94429ce47bdd7a8b63"
       ],
       "run_id": "20261202T114946.573256Z-2a567d736c19"
+    },
+    {
+      "at": "2026-12-03T15:59:22.514095Z",
+      "field": "machine_facts_sha256",
+      "new": [
+        "73973953e71df00f1ca1341501af7446eb8fe1b8ffa0a390c1250e46f19c50ab"
+      ],
+      "old": [
+        "236eadf38ef33533e98215c72f86ae32862dfdb43ef41143d4936aa409a6b555"
+      ],
+      "run_id": "20261203T155922.514103Z-7794248aa5da"
     }
   ],
   "deploy_actions": [
@@ -4653,10 +4664,52 @@
       "sha256": "4bc6aecff8f71ce9f0a5e828bc258b4dc0be670f1bd9793db7d3f07bb5347e3b",
       "tag": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
       "timestamp": "2026-12-02T00:32:49.568640278+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "6ba806929f0b3ca732a709a80a837a9b85610a02",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "036c2073cab826c3e19d393cf059ec7845b1607ae7fbab7904ec89d9d15b7500",
+      "services": [
+        "proxy-glm53",
+        "nginx"
+      ],
+      "sha256": "481c7f6f461e66548631b85d303504dee2b471b03b33a6f216906164499ec0b3",
+      "tag": "6ba806929f0b3ca732a709a80a837a9b85610a02",
+      "timestamp": "2026-12-03T06:26:23.454267416+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "6ba806929f0b3ca732a709a80a837a9b85610a02",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "036c2073cab826c3e19d393cf059ec7845b1607ae7fbab7904ec89d9d15b7500",
+      "services": [
+        "proxy-glm53",
+        "nginx"
+      ],
+      "sha256": "a9ab95158c53350a4bdd3a774bd9dad55d0ffbefb83a4e8dbb0a61fdcc67155e",
+      "tag": "6ba806929f0b3ca732a709a80a837a9b85610a02",
+      "timestamp": "2026-12-03T06:38:17.749062823+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "5bf11e600e158ef272468c72092be419eb297481e6c860950d712b79f25b6905",
+      "services": [
+        "proxy-glm53",
+        "nginx"
+      ],
+      "sha256": "03a2fe50d08dceb842f2b13926fdc65e56d55f4eda7f0948b7a8b09ee268b5c5",
+      "tag": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
+      "timestamp": "2026-12-03T08:06:59.209936696+00:00"
     }
   ],
   "first_seen": "2026-11-17T21:45:37.000000Z",
   "instance_id": "19aea1693533dc2d529db03e3f725f20bde8d66d",
   "label": "gpu03",
-  "last_seen": "2026-12-02T11:49:46.573246Z"
+  "last_seen": "2026-12-03T15:59:22.514095Z"
 }

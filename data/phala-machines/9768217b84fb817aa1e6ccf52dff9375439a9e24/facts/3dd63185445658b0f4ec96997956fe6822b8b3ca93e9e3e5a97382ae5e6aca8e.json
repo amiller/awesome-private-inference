@@ -1,0 +1,57 @@
+{
+  "app_compose": {
+    "allowed_envs": [
+      "CLOUDFLARE_API_TOKEN",
+      "CERTBOT_EMAIL",
+      "TOKEN"
+    ],
+    "builds_in_vm": [],
+    "compose_hash": "6cbd1c6a463e005e43740aaf52059202585e15c634d1871bc42ee3122910994f",
+    "dstack_envs": [],
+    "gateway_enabled": true,
+    "images": {
+      "dstack-ingress": "ghcr.io/dstack-tee/dstack-ingress:2.8@sha256:60e682449534715a2f2e5b72326ca4229209c8e26c931c6f34d27e02200ac086",
+      "haproxy": "haproxy:3.4.9-alpine@sha256:ffa84b4c5b27c1d120340a90d2c1f4aa67c0fe4751903863d7253ef6249d4947",
+      "tei-embedding": "ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1@sha256:65757d88b73e0a897d63716e4069116e90789b3dd7524dab420133f175e3718f",
+      "vllm-proxy": "ghcr.io/dstack-tee/vllm-proxy:v0.2.22@sha256:01770dcca4e6bee5c386bfe875ded111a81e38052298977e783710978f116b39"
+    },
+    "images_from_env": [],
+    "images_without_digest": [],
+    "kms_enabled": true,
+    "local_key_provider_enabled": false,
+    "no_instance_id": false,
+    "privileged": [
+      "vllm-proxy"
+    ],
+    "public_logs": false,
+    "public_sysinfo": true,
+    "script_sha256": {
+      "pre_launch_script": "c452d7122315255914858880fa3d7931f965f57d04631ead4b7164736bcd0765"
+    },
+    "socket_access": {
+      "dstack-ingress": [
+        "/run/dstack.sock",
+        "/run/tappd.sock"
+      ],
+      "vllm-proxy": [
+        "/run/dstack.sock"
+      ]
+    }
+  },
+  "os_image_hash": "4597735f1a38ad8ec9f781356b88737fc052062deb7c9aaa4be89bf1b35643ca",
+  "vm_config": {
+    "cpu_count": 4,
+    "host_share_mode": "9p",
+    "hotplug_off": false,
+    "hugepages": false,
+    "image": "dstack-0.5.15",
+    "memory_size": 8589934592,
+    "num_gpus": 0,
+    "num_nvswitches": 0,
+    "os_image_hash": "4597735f1a38ad8ec9f781356b88737fc052062deb7c9aaa4be89bf1b35643ca",
+    "ovmf_variant": "pre202505",
+    "pci_hole64_size": 0,
+    "qemu_version": "8.2.2",
+    "spec_version": 1
+  }
+}
