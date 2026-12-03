@@ -1,0 +1,246 @@
+{
+  "captured_at": "2026-12-02T11:47:09Z",
+  "checks": {
+    "attested_serving_enforced": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "backend_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "catalog_nonempty": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "catalog_serves": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "client_nonce_supported": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "code_measurement_reproducible": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "compose_hash_committed": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "event_log_replayed": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gateway_reference_audited": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gpu_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "hardware_signature_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "hpke_pubkey_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "key_derives_to_address": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "measurement_matches_release": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "nonce_bound": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "os_image_archive_declares_production": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "prod_os_image": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "release_provenance_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "report_data_binds_key": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "runtime_config_fully_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "serving_code_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "sessions_publish_evidence_digests": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "tcb_current": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tdx_verified": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "tee_boot_config": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "tee_debug_disabled": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tee_hardware_config": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tls_pubkey_pinned": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    }
+  },
+  "evidence": {
+    "adapter_report": {
+      "attestation_type": "aci-gateway",
+      "details": {
+        "advisory_ids": [],
+        "backend_evidence_verified": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 4597735f1a38ad8e\u2026 has no pinned derivation"
+          ]
+        },
+        "catalog_serving_tested": false,
+        "compose_hash": "e5b009c0d5c3dd7bb543d890b935463f49d892deadc6bda341c80ba9e1ae2e08",
+        "event_payloads_bound": true,
+        "identity_continuity": "not available in deployed ACI draft",
+        "models": 34,
+        "os_archive_metadata_status": "checked",
+        "os_image": "dstack-0.5.15",
+        "os_image_event_bound": true,
+        "quote_report_data_bound": true,
+        "raw_evidence_completeness": "partial_sensitive_preimage_withheld",
+        "raw_evidence_ref": "observations/evidence/sha256/7641c00e31bb25aa61a054a81227a41b2e484a07e7fd84c801ed630dbbb89640.json",
+        "raw_evidence_sha256": "7641c00e31bb25aa61a054a81227a41b2e484a07e7fd84c801ed630dbbb89640",
+        "repo_commit": "65ee9f24bda3f9ea2b525f3d5081cc780e848d6f",
+        "sessions": "67/67 with evidence",
+        "tcb_status": "UpToDate",
+        "tee_only_domains": [
+          "tee.redpill.ai",
+          "inference.phala.com",
+          "api.redpill.ai"
+        ],
+        "verification_reason": "failed: boot-register policy (os image 4597735f1a38ad8e\u2026 has no pinned derivation)",
+        "verification_status": "rejected",
+        "workload_identity_endorsed": null,
+        "workload_keyset_digest": "sha256:2bf64ad1b8f674aa8e05184c574848f6c7ce6fce784efc49eb42e9e426d9b991"
+      },
+      "error": null,
+      "latency_s": 0.0,
+      "model": "inference.phala.com",
+      "provider": "aci-gateway",
+      "scorecard": {
+        "attested_serving_enforced": true,
+        "backend_attested": null,
+        "catalog_nonempty": true,
+        "catalog_serves": null,
+        "client_nonce_supported": null,
+        "code_measurement_reproducible": null,
+        "compose_hash_committed": true,
+        "event_log_replayed": null,
+        "gateway_reference_audited": null,
+        "gpu_attested": null,
+        "hardware_signature_verified": null,
+        "hpke_pubkey_attested": null,
+        "key_derives_to_address": null,
+        "measurement_matches_release": null,
+        "nonce_bound": true,
+        "os_image_archive_declares_production": true,
+        "prod_os_image": false,
+        "release_provenance_verified": null,
+        "report_data_binds_key": true,
+        "runtime_config_fully_attested": null,
+        "serving_code_attested": null,
+        "sessions_publish_evidence_digests": true,
+        "tcb_current": null,
+        "tdx_verified": true,
+        "tee_boot_config": false,
+        "tee_debug_disabled": null,
+        "tee_hardware_config": null,
+        "tls_pubkey_pinned": null
+      },
+      "signing_address": "",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "",
+      "valid": false,
+      "verified_at": "2026-12-02T11:47:09Z"
+    },
+    "adapter_report_ref": null,
+    "adapter_report_sha256": "5dfe6aeab130bce439efb64bb785b5136c479aa85172925a5fa97b0e9601a131",
+    "raw_evidence_ref": "observations/evidence/sha256/7641c00e31bb25aa61a054a81227a41b2e484a07e7fd84c801ed630dbbb89640.json",
+    "raw_evidence_sha256": "7641c00e31bb25aa61a054a81227a41b2e484a07e7fd84c801ed630dbbb89640",
+    "raw_evidence_status": "stored_separately",
+    "stored_report_sha256": "7ce5763a8de013ee0b0cd6c22f2e139680556178ca41a50a58784de802b5b19d"
+  },
+  "identities": [
+    {
+      "component_id": "aci-gateway/shared-workload",
+      "kind": "compose_hash",
+      "model_scope": "*",
+      "value": "e5b009c0d5c3dd7bb543d890b935463f49d892deadc6bda341c80ba9e1ae2e08"
+    },
+    {
+      "component_id": "aci-gateway/shared-workload",
+      "kind": "os_image",
+      "model_scope": "*",
+      "value": "dstack-0.5.15"
+    },
+    {
+      "component_id": "aci-gateway/shared-workload",
+      "kind": "repo_commit",
+      "model_scope": "*",
+      "value": "65ee9f24bda3f9ea2b525f3d5081cc780e848d6f"
+    },
+    {
+      "component_id": "aci-gateway/shared-workload",
+      "kind": "workload_keyset_digest",
+      "model_scope": "*",
+      "value": "sha256:2bf64ad1b8f674aa8e05184c574848f6c7ce6fce784efc49eb42e9e426d9b991"
+    }
+  ],
+  "identity_trust": "untrusted_report",
+  "instance_id": null,
+  "legacy": false,
+  "model": "inference.phala.com",
+  "observation_id": "20261202T114706.544427Z-85948747f170/4437789d9406a763a912f52a",
+  "observer": "daily-probe",
+  "outcome": "rejected",
+  "policy_revision": "unknown",
+  "provider": "aci-gateway",
+  "reason": "unspecified",
+  "reason_detail": "failed: boot-register policy (os image 4597735f1a38ad8e\u2026 has no pinned derivation)",
+  "route_id": "aci-gateway/inference.phala.com",
+  "run_id": "20261202T114706.544427Z-85948747f170",
+  "schema_version": "1",
+  "source_snapshot": null,
+  "verification_scope": "current_adapter_result",
+  "verifier_revision": "65c2464722042f2f5bd8ad96b3b1bc6f119fdedb13e78fbded814383870341d1"
+}
