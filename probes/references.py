@@ -41,6 +41,9 @@ def sources() -> list[dict]:
         {"id": "confidential-ai-observed-release", "provider": "confidential-ai", "url": "https://api.github.com/repos/confidential-dot-ai/confidential-inference/releases/tags/v0.13.28-rc.2", "kind": "observed_release_metadata"},
         {"id": "private-inference-catalog", "provider": "private-inference", "url": "https://privateinference.gg/v1/models", "kind": "model_catalog"},
         {"id": "private-inference-chat-html", "provider": "private-inference", "url": "https://privateinference.gg/chat", "kind": "browser_entrypoint"},
+        {"id": "trustedrouter-gcp-release", "provider": "trustedrouter", "url": "https://trust.trustedrouter.com/gcp-release.json", "kind": "release_metadata"},
+        {"id": "trustedrouter-aws-release", "provider": "trustedrouter", "url": "https://trust.trustedrouter.com/aws-release.json", "kind": "release_metadata"},
+        {"id": "trustedrouter-azure-release", "provider": "trustedrouter", "url": "https://trust.trustedrouter.com/azure-release.json", "kind": "release_metadata"},
     ])
     return rows
 

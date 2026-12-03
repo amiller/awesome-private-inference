@@ -34,6 +34,13 @@
       "next_review": "2026-10-20"
     },
     {
+      "id": "trustedrouter", "name": "TrustedRouter", "category": "attested multi-provider inference gateway", "priority": "high", "decision": "include_as_unverified_candidate",
+      "reason": "Public GCP Confidential Space (Intel TDX), AWS Nitro Enclaves, and Azure Confidential Containers (SEV-SNP) gateway attestation endpoints and static release manifests permit independent gateway-plane monitoring, while standard, ZDR, and E2EE/confidential downstream routes have distinct plaintext boundaries.",
+      "public_sources": ["https://trust.trustedrouter.com/", "https://trust.trustedrouter.com/gcp-release.json", "https://trust.trustedrouter.com/aws-release.json", "https://trust.trustedrouter.com/azure-release.json", "https://api.trustedrouter.com/attestation", "https://github.com/Lore-Hex/quill-cloud-proxy"],
+      "current_blocker": "No independent source-to-image reproduction (GCP container, AWS EIF, Azure CCE policy), gcp-release.json.bundle returned HTTP 404 on 2026-11-30 (aws/azure bundles returned 200), and no independent audit of gateway-to-upstream attestation enforcement or request-bound downstream worker execution.",
+      "next_review": "2026-12-07"
+    },
+    {
       "id": "confer", "name": "Confer", "category": "consumer service comparator", "priority": "medium", "decision": "defer_from_api_denominator",
       "reason": "Useful public release-transparency comparator, but no general inference API established in this discovery pass.",
       "public_sources": ["https://confer.to/blog/2026/01/private-inference/", "https://github.com/ConferLabs/confer-image"],

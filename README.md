@@ -48,7 +48,7 @@ Abalone and multi-provider gateways could share the verifier routines and versio
 
 An ordinary gateway, an encrypted request relayed through it, and a direct model connection have different plaintext holders. A valid gateway quote does not establish that a downstream model is private. A stable base-image measurement may exclude mutable serving code. A provider-authorized update is not necessarily an independently reviewed update.
 
-The [route inventory](data/routes.json) is the shared source for dashboard explanations: client mode, plaintext holders, reference authority, blockers and next verification step. It separates NEAR gateway/E2EE/direct paths, ACI hostnames, Tinfoil, Venice clients, Chutes modes, and candidate routes for Private Inference, Maple, Privatemode and Confidential AI. Candidate and publication-only rows are not live confidentiality verdicts.
+The [route inventory](data/routes.json) is the shared source for dashboard explanations: client mode, plaintext holders, reference authority, blockers and next verification step. It separates NEAR gateway/E2EE/direct paths, ACI hostnames, Tinfoil, Venice clients, Chutes modes, and candidate routes for Private Inference, Maple, Privatemode, Confidential AI and TrustedRouter. Candidate and publication-only rows are not live confidentiality verdicts.
 
 The [companion DevProof case studies](https://github.com/amiller/devproof-audits-guide)
 examine how operators can affect plaintext, measured software and updates. The
@@ -88,7 +88,7 @@ The adapters report individual checks, evidence and missing links. `not_checked`
 
 The October implementation repairs ACI detached quote/event bindings and NEAR cross-model anchor matching. It explicitly leaves ACI expected boot-register comparison, NEAR compose-manager/request closure, and Tinfoil AMD signature-chain verification unproven. Those adapters cannot claim complete verification on the strength of partial checks. New provider publications do not close these gaps.
 
-[NEAR route explanation](providers/near-ai.md) · [Maple](providers/maple.md) · [Private Inference](providers/privateinference.md) · [Privatemode](providers/privatemode.md) · [Confidential AI](providers/confidential-ai.md)
+[NEAR route explanation](providers/near-ai.md) · [Maple](providers/maple.md) · [Private Inference](providers/privateinference.md) · [Privatemode](providers/privatemode.md) · [Confidential AI](providers/confidential-ai.md) · [TrustedRouter](providers/trustedrouter.md)
 
 ## Known limitations
 

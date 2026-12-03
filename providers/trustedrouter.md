@@ -1,0 +1,40 @@
+# TrustedRouter: attested multi-cloud gateway with tiered downstream routes
+
+**Status:** Candidate, contributor-submitted source and live-endpoint inspection only (`2026-11-30`; not an independent audit). A live GCP Confidential Space gateway attestation capture is replayed offline with negative controls in [`tests/test_trustedrouter.py`](../tests/test_trustedrouter.py), and [`probes/references.py`](../probes/references.py) defines bounded captures for the three static release manifests. No daily live probe, independent source-to-image reproduction, or end-to-end request trace has been run by the observatory. Route cards are in [`data/routes.json`](../data/routes.json).
+
+## Plaintext boundaries by route
+
+TrustedRouter (`Lore Hex Corp`) runs an OpenAI-compatible multi-provider API gateway (`Lore-Hex/quill-cloud-proxy`, Business Source License 1.1) inside hardware TEEs across three serving planes:
+
+- **GCP Confidential Space (Intel TDX):** `https://api.trustedrouter.com/attestation` (`gcp-release.json`)
+- **AWS Nitro Enclaves:** `https://api-aws.trustedrouter.com/attestation` (`aws-release.json`, COSE_Sign1)
+- **Azure Confidential Containers (AMD SEV-SNP via MAA):** `https://api-azure.trustedrouter.com/attestation` (`azure-release.json`)
+
+Public TLS terminates inside the measured gateway workload, and the control plane (`https://trustedrouter.com`, `Lore-Hex/quill-router`) stays off the production prompt path by design. **A valid gateway attestation proves the gateway workload and channel only; it does not establish downstream model-host confidentiality.** Three route families have distinct plaintext holders:
+
+1. **Standard / no-store (`trustedrouter-standard`):** The gateway decrypts prompts and forwards them over ordinary HTTPS to commercial non-TEE model providers. Gateway attestation does not constrain downstream providers.
+2. **Zero data retention (`trustedrouter-zdr`, `min_privacy: "zdr"` / `trustedrouter/zdr`):** Same attested gateway plus downstream ZDR filtering. ZDR is a contractual/policy retention tier at downstream providers, not hardware-attested model execution.
+3. **Confidential / E2E upstreams (`trustedrouter-e2e`, `min_privacy: "e2e"` / `"confidential"` / `"trusted"`):** The gateway enclave still terminates client TLS and holds plaintext before initiating enclave-verified sessions to eligible confidential upstreams. Per [`https://trustedrouter.com/legal/subprocessors.json`](https://trustedrouter.com/legal/subprocessors.json) (observed `2026-11-30`), the `e2e` pool covers **Tinfoil**, **Privatemode**, **NEAR AI** (direct routes), **Chutes**, and **Maple**, and explicitly excludes **Confidential AI**, **Phala**, and **0G**. End clients verify the gateway attestation (and optional EdDSA `inference-receipt/1` receipts), not raw downstream worker quotes directly; each upstream provider's own gaps (for example Chutes' unmeasured serving code or Tinfoil's router-only attestation) still apply downstream.
+
+## Live endpoint and publication observations (2026-11-30)
+
+- **`GET https://api.trustedrouter.com/attestation?nonce=<hex>`:** Returned HTTP 200 with a Google-signed RS256 OIDC JWT (`iss: https://confidentialcomputing.googleapis.com`, `aud: quill-cloud`, `hwmodel: GCP_INTEL_TDX`, `swname: CONFIDENTIAL_SPACE`, `swversion: ["261100"]`, `secboot: true`, `dbgstat: disabled-since-boot`, `tdx.gcp_attester_tcb_status: UpToDate`). The `eat_nonce` claim bound the live same-socket TLS leaf certificate SHA-256, a per-connection TLS exporter value, and the caller-supplied nonce. A sanitized live capture is retained at [`tests/fixtures/trustedrouter_gcp_attestation.json`](../tests/fixtures/trustedrouter_gcp_attestation.json) and verified offline against Google's Confidential Space JWKS by [`verifiers/trustedrouter.py`](../verifiers/trustedrouter.py).
+- **Static release manifests (`https://trust.trustedrouter.com/`):**
+  - `gcp-release.json`: 2,818 bytes, SHA-256 `159b7cd1e07dabed454deda0e9bc71c85d7650591527cc036dae314d8332e653` (rolling `Lore-Hex/quill-cloud-proxy` commit `96002b317480cb7108b748ea1c9b05affb938fab`, digests `sha256:4d3779abfc121270efbc96b94a43c9273850f4b6ee61e0f8b2b5b53663796ea4` and `sha256:2b0ce7ee1b2745e4494a82693d676da20f2f905054b494e853345df2dad0c24d`).
+  - `aws-release.json`: 3,259 bytes, SHA-256 `e8c9400742798b759534cf2fd20d29e511ea16af833611af32b070b833fb1ee0` (rolling Nitro PCR0s; `aws-release.json.bundle` returned HTTP 200; marks `source_commit_provenance: "operator-asserted"`).
+  - `azure-release.json`: 4,230 bytes, SHA-256 `1d498d4179c28d04973c4fa90ce4d09bddea4e9802250676199c1c39f35020d4` (multi-region MAA SEV-SNP `hostdata`; `azure-release.json.bundle` returned HTTP 200; marks `source_commit_provenance: "operator-asserted"` and notes MAA re-attests the SNP report without exposing the raw hardware report or AMD chain).
+- **Observed publication gap:** Although [`https://trust.trustedrouter.com/`](https://trust.trustedrouter.com/) states that every published file carries a matching `.bundle`, `https://trust.trustedrouter.com/gcp-release.json.bundle` returned HTTP 404 on `2026-11-30` (while `aws-release.json.bundle` and `azure-release.json.bundle` returned HTTP 200).
+- **Gateway launch policy (`enclave-go/Dockerfile.enclave.gcp.multi` at `96002b31`):** Sets `tee.launch_policy.log_redirect=never` and limits `tee.launch_policy.allow_env_override` to `QUILL_GCP_REGION`, `QUILL_API_HOST`, `QUILL_GCP_ACME_TASK`, and `QUILL_USAGE_HEARTBEAT`.
+
+## Verifiers and client leads
+
+- **Repository offline/gateway verifier:** [`verifiers/trustedrouter.py`](../verifiers/trustedrouter.py) (`verify_gcp_token` / `verify`) verifies Google's RS256 OIDC JWT signature against JWKS, RFC 7515 `crit` rejection, `iss`/`aud`/`nbf`/`exp`, `secboot`/`dbgstat`/`tcb_current`, `eat_nonce` bindings (caller nonce, live TLS leaf cert SHA-256, optional TLS exporter with relay-laundering rejection), and explicit pinned `image_digest` membership. It marks `verification_status: "not_checked"` and leaves `backend_attested` / `gpu_attested` unset so a passing gateway quote never implies downstream model privacy.
+- **First-party verifiers (source leads, not independently audited):** [`Lore-Hex/quill-cloud-proxy/tools/verify-attestation.py`](https://github.com/Lore-Hex/quill-cloud-proxy/blob/96002b317480cb7108b748ea1c9b05affb938fab/tools/verify-attestation.py) (`96002b31`), [`Lore-Hex/trusted-router-py`](https://github.com/Lore-Hex/trusted-router-py/tree/0f4b6607127fe9755e2911286eb0cbb2aab1ab99) (`0f4b6607`), [`Lore-Hex/trusted-router-js`](https://github.com/Lore-Hex/trusted-router-js/tree/84aab96e2fbda87953bac3b5b0a64524a3877cc4) (`84aab96e`).
+- **Open third-party PR (not merged or independently reviewed):** [`mozilla-ai/any-llm#1691`](https://github.com/mozilla-ai/any-llm/pull/1691) (head commit `54c4c845f16b6fe4d486f2cdf2036b65ccd89344`, open as of `2026-11-30`) proposes opt-in GCP Confidential Space gateway verification and `min_privacy` forwarding; it is not listed in `data/clients.json` pending merge and independent review.
+
+## Unresolved obligations
+
+1. **Google attester delegation:** GCP Confidential Space issues a Google-signed OIDC JWT rather than raw Intel DCAP quote bytes directly verified by the client.
+2. **Release provenance & reproduction:** Resolve the missing `gcp-release.json.bundle` (HTTP 404 on `2026-11-30`), verify Sigstore bundles with Rekor checks across all planes, and independently reproduce gateway artifacts (GCP container digest, AWS Nitro EIF via `tools/verify-pcr0.sh`, Azure CCE policy).
+3. **Gateway operator boundaries:** Independently audit runtime Secret Manager inputs, GCS ACME certificate caching (`QUILL_ACME_CACHE_GCS_BUCKET=quill-acme-cache`), environment overrides, and settlement outbox handling at a pinned digest.
+4. **Downstream & receipt proof:** Independently audit in-enclave upstream TEE verification for Tinfoil, Privatemode, NEAR AI, Chutes, and Maple; test fail-closed rejection on mutated gateway and upstream evidence; and verify `inference-receipt/1` bindings on a harmless completion.
