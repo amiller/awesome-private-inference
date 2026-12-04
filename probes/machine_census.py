@@ -12,20 +12,29 @@ attestation with a fresh nonce, and records the hardware identities the evidence
   confidential-ai api.confidential.ai/.well-known/c8s/attest-lb, REPEAT times
   maple           enclave.trymaple.ai/attestation/{nonce} (AWS Nitro: instance and region), REPEAT times
   near-ai         raw evidence referenced by the latest probes.near_machines run
+  venice          api.venice.ai/api/v1/models, every model with supportsTeeAttestation;
+                  /tee/attestation?model=&nonce=, once each and one at a time, since parallel
+                  requests are rate-limited (needs VENICE_API_KEY). Venice
+                  answers 502 with the full evidence when its own server-side check fails;
+                  that body is recorded like a 200. Its quote is the gateway's (0 GPUs) while
+                  nvidia_payload is the model host's, so its GPUs are recorded unlinked.
+  0g              getAllServices on the 0G mainnet serving contract lists every provider;
+                  {url}/v1/quote takes no nonce, so its quote may be served from a cache
 
 Only each response's SHA-256 and the identities extracted from it are kept: one day's
 raw responses gzip to about 15 MB, too much to commit daily.
 
-A failed list fetch, a non-200 from Chutes, redpill, confidential.ai or Maple, or
-evidence that cannot be parsed fails the run after everything is recorded. A Tinfoil
-enclave that does not accept a connection is recorded as unreachable and does not fail
-the run: 52 of 70 enclaves refused connections from outside Tinfoil on 4 Dec 2026.
+A failed list fetch, an unexpected HTTP status, or evidence that cannot be parsed fails
+the run after everything is recorded. A Tinfoil enclave or 0G provider that does not
+accept a connection is recorded as unreachable and does not fail the run: 49 of 69
+Tinfoil enclaves refused connections from outside Tinfoil on 4 Dec 2026.
 
     python -m probes.machine_census
 """
 from __future__ import annotations
 
 import base64
+import os
 import collections
 import concurrent.futures as cf
 import hashlib
@@ -37,6 +46,9 @@ from pathlib import Path
 
 import requests
 
+from eth_abi import decode, encode
+from eth_utils import keccak
+
 from probes import blobstore, hwids
 from probes.observations import _replace, _write_new, new_run_id, utc_now
 
@@ -46,6 +58,9 @@ POC_INDEX = ROOT / "data" / "proof-of-cloud" / "index.json"
 NEAR_RUNS = ROOT / "data" / "near-machines" / "runs"
 REPEAT = 5
 NITRO_ID = re.compile(rb"i-[0-9a-f]{17}-enc[0-9a-f]{16}")
+ZG_RPC = "https://evmrpc.0g.ai"
+ZG_SERVING = "0x47340d900bdFec2BD393c626E12ea0656F938d84"
+ZG_SERVICE = "(address,string,string,uint256,uint256,uint256,string,string,string,address,bool)[]"
 NITRO_REGION = re.compile(rb"([a-z]{2}-[a-z]+-\d)\.aws\.nitro-enclaves")
 
 
@@ -54,12 +69,12 @@ def get(url: str, timeout=(15, 180)) -> requests.Response:
 
 
 def target(source: str, name: str, url: str, r: requests.Response | None, *, models=(),
-           error: str | None = None, body=None) -> dict:
+           error: str | None = None, body=None, ok=(200,), link=True) -> dict:
     rec = {"source": source, "target": name, "url": url, "models": sorted(set(models))}
     if r is None:
         return {**rec, "status": "unreachable", "error": error}
     rec["http_status"] = r.status_code
-    if r.status_code != 200:
+    if r.status_code not in ok:
         return {**rec, "status": "fetch_failed", "error": r.text[:300]}
     rec["body_sha256"] = hashlib.sha256(r.content).hexdigest()
     value = r.json() if body is None else body
@@ -67,6 +82,8 @@ def target(source: str, name: str, url: str, r: requests.Response | None, *, mod
         found = hwids.extract(value)
     except Exception as exc:  # recorded and fails the run
         return {**rec, "status": "parse_failed", "error": f"{type(exc).__name__}: {exc}"}
+    if not link:
+        found.links = set()
     return {**rec, "status": "ok", "machines": found.machines(), "unlinked_gpus": found.unlinked_gpus()}
 
 
@@ -153,8 +170,42 @@ def near_ai() -> list[dict]:
     return out
 
 
+def venice() -> list[dict]:
+    headers = {"Authorization": f"Bearer {os.environ['VENICE_API_KEY']}"}
+    base = "https://api.venice.ai/api/v1"
+    models = [m["id"] for m in requests.get(f"{base}/models", headers=headers, timeout=60).json()["data"]
+              if (m.get("model_spec", {}).get("capabilities") or {}).get("supportsTeeAttestation")]
+    out = []
+    for model in models:
+        url = f"{base}/tee/attestation?model={model}&nonce={secrets.token_hex(32)}"
+        r = requests.get(url, headers=headers, timeout=(15, 180))
+        rec = target("venice", model, url, r, models=[model], ok=(200, 502), link=False)
+        out.append({**rec, "venice_verified": r.json().get("verified")} if rec["status"] == "ok" else rec)
+    return out
+
+
+def zero_g() -> list[dict]:
+    sel, services, total = keccak(text="getAllServices(uint256,uint256)")[:4], [], None
+    while total is None or len(services) < total:
+        call = {"to": ZG_SERVING, "data": "0x" + (sel + encode(["uint256", "uint256"], [len(services), 50])).hex()}
+        r = requests.post(ZG_RPC, json={"jsonrpc": "2.0", "id": 1, "method": "eth_call", "params": [call, "latest"]},
+                          timeout=60).json()
+        page, total = decode([ZG_SERVICE, "uint256"], bytes.fromhex(r["result"][2:]))
+        services += page
+    def one(svc):
+        provider, url, model = svc[0], svc[2].rstrip("/") + "/v1/quote", svc[6]
+        try:
+            r = get(url, timeout=(10, 120))
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            return target("0g", provider, url, None, models=[model], error=f"{type(exc).__name__}: {exc}")
+        body = r.json() if r.status_code == 200 and r.text.lstrip()[:1] in "{[" else {"quote": r.text.strip()}
+        return target("0g", provider, url, r, models=[model], body=body)
+    with cf.ThreadPoolExecutor(6) as ex:
+        return list(ex.map(one, services))
+
+
 SOURCES = {"chutes": chutes, "tinfoil": tinfoil, "redpill": redpill, "confidential-ai": confidential_ai,
-           "maple": maple, "near-ai": near_ai}
+           "maple": maple, "near-ai": near_ai, "venice": venice, "0g": zero_g}
 
 
 def provider(rec: dict) -> str:

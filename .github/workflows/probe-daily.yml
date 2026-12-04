@@ -169,6 +169,7 @@ jobs:
       - name: Census machines across listable providers
         if: ${{ !cancelled() }}
         env:
+          VENICE_API_KEY: ${{ secrets.VENICE_API_KEY }}
           PYTHONUNBUFFERED: '1'
         run: .venv/bin/python -m probes.machine_census
 

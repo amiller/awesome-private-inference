@@ -17,7 +17,7 @@ import os
 import re
 import secrets
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -35,8 +35,8 @@ OUT = ROOT / "data" / "near-machines"
 EVIDENCE = ROOT / "data" / "observations" / "evidence" / "sha256"
 GATEWAY = "https://cloud-api.near.ai"
 DIRECT = "https://completions.near.ai"
-# Direct is the only cert->instance binding and fleet count. Remove this stage in its own commit on 2026-12-06.
-DIRECT_UNTIL = date(2026, 12, 6)
+# Direct is the only cert->instance binding and fleet count; kept while completions.near.ai serves it.
+DIRECT_STAGE = True
 EXCLUDED: dict[str, str] = {}  # attested nearai-owned models deliberately not collected: model -> reason
 RETENTION = timedelta(days=6)
 LABEL_RE = re.compile(r"INSTANCE_LABEL=(\w+)")
@@ -302,7 +302,7 @@ def collect(api_key: str | None, now: datetime) -> dict:
                                            "error": f"{type(exc).__name__}: {exc}"}
             continue
         run.record["models"][model] = run.gateway_report(report, model, nonce, True, "gateway", utc_now(), True)
-    if now.date() < DIRECT_UNTIL:
+    if DIRECT_STAGE:
         try:
             fleet = [(ep["domain"], get_json(f"{DIRECT}/backends/count", domain=ep["domain"]))
                      for ep in get_json(f"{DIRECT}/endpoints")["endpoints"]]

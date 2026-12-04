@@ -7,7 +7,7 @@ import copy
 import hashlib
 import json
 from types import SimpleNamespace
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 from probes import blobstore
@@ -26,7 +26,7 @@ def _setup(monkeypatch, tmp_path, fetch, nonce=None):
     monkeypatch.setattr(nm, "OUT", tmp_path / "near-machines")
     monkeypatch.setattr(nm, "EVIDENCE", tmp_path / "evidence")
     monkeypatch.setattr(nm, "ROOT", tmp_path)
-    monkeypatch.setattr(nm, "DIRECT_UNTIL", date(2000, 1, 1))
+    monkeypatch.setattr(nm, "DIRECT_STAGE", False)
     monkeypatch.setattr(blobstore, "BLOBS", tmp_path / "data" / "blobs")
     monkeypatch.setattr(nm.requests, "get", lambda url, timeout: SimpleNamespace(status_code=404, content=b""))
     models = ["z-ai/glm-5.3-flash", "Qwen/Qwen3.8-27B"]
