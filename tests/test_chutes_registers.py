@@ -32,15 +32,19 @@ def _chutes_files():
 
 
 def test_every_retained_quote_full_row_matches_publication():
-    files = _chutes_files()
-    for path, data in files:
-        meas = _parse_quote(data["quote_b64"])
-        matches, reason = _match_golden_rows(meas, data["golden_measurements"])
-        assert matches, f"{path.name}: {reason}"
-        assert reason is None
-        # the recorded nonce/e2e key binding still holds on the real capture
-        from verifiers.common import sha256_nonce_pubkey_binding
-        assert sha256_nonce_pubkey_binding(meas["report_data"], data["nonce"], data["e2e_pubkey"])
+    from verifiers.common import sha256_nonce_pubkey_binding
+    for path, data in _chutes_files():
+        # every instance that answered, not only the example: on 26 Nov the first listed instance
+        # answered 502 and the example field kept its empty quote (420c6193…, fixed in the verifier)
+        quoted = [e for e in data.get("fleet_census", [data]) if e.get("quote_b64")]
+        assert quoted, f"{path.name}: no instance quote retained"
+        for e in quoted:
+            meas = _parse_quote(e["quote_b64"])
+            matches, reason = _match_golden_rows(meas, data["golden_measurements"])
+            assert matches, f"{path.name} {e['instance_id']}: {reason}"
+            assert reason is None
+            # the recorded nonce/e2e key binding still holds on the real capture
+            assert sha256_nonce_pubkey_binding(meas["report_data"], data["nonce"], e["e2e_pubkey"])
 
 
 def test_each_register_mutation_destroys_the_match():

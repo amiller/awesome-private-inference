@@ -348,13 +348,15 @@ def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
     elif gpu_values and all(v is True for v in gpu_values):
         sc.gpu_attested = True
 
+    # the retained example is the instance the appraisal below came from, not one that never answered
+    shown = appraised[0] if appraised else census[0]
     details["raw_evidence"] = {
-        "source": f"{api_base}/instances/{census[0]['instance_id']}/evidence",
-        "chute_id": chute_id, "instance_id": census[0]["instance_id"],
+        "source": f"{api_base}/instances/{shown['instance_id']}/evidence",
+        "chute_id": chute_id, "instance_id": shown["instance_id"],
         "fleet_size": len(census),
-        "nonce": nonce, "e2e_pubkey": census[0]["e2e_pubkey"],
-        "quote_b64": census[0].get("quote_b64"),
-        "certificate_der_b64": census[0].get("certificate_der_b64"),
+        "nonce": nonce, "e2e_pubkey": shown["e2e_pubkey"],
+        "quote_b64": shown.get("quote_b64"),
+        "certificate_der_b64": shown.get("certificate_der_b64"),
         "golden_measurements": golden_entries,
         "golden_set_sha256": golden_digest,
         "golden_publication": golden_publication,
