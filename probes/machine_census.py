@@ -18,6 +18,10 @@ attestation with a fresh nonce, and records the hardware identities the evidence
                   answers 502 with the full evidence when its own server-side check fails;
                   that body is recorded like a 200. Its quote is the gateway's (0 GPUs) while
                   nvidia_payload is the model host's, so its GPUs are recorded unlinked.
+  t16z            proof.t16z.com, Phala's public quote checker: its homepage lists the 20 most
+                  recent uploads by anyone, and /raw/<checksum> serves each quote. The quotes
+                  answer someone else's nonce and carry no GPU evidence; the daily poll keeps
+                  what each day's 20 name.
   0g              getAllServices on the 0G mainnet serving contract lists every provider;
                   {url}/v1/quote takes no nonce, so its quote may be served from a cache
 
@@ -204,8 +208,18 @@ def zero_g() -> list[dict]:
         return list(ex.map(one, services))
 
 
+def t16z() -> list[dict]:
+    home = get("https://proof.t16z.com/").text
+    def one(checksum):
+        url = f"https://proof.t16z.com/raw/{checksum}"
+        r = get(url)
+        return target("t16z", checksum, url, r, body={"quote": r.content.hex()} if r.status_code == 200 else None)
+    with cf.ThreadPoolExecutor(6) as ex:
+        return list(ex.map(one, sorted(set(re.findall(r"/reports/([0-9a-f]{64})", home)))))
+
+
 SOURCES = {"chutes": chutes, "tinfoil": tinfoil, "redpill": redpill, "confidential-ai": confidential_ai,
-           "maple": maple, "near-ai": near_ai, "venice": venice, "0g": zero_g}
+           "maple": maple, "near-ai": near_ai, "venice": venice, "0g": zero_g, "t16z": t16z}
 
 
 def provider(rec: dict) -> str:
