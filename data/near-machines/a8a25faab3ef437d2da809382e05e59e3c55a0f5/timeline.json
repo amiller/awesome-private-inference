@@ -1,5 +1,5 @@
 {
-  "captures": 32,
+  "captures": 33,
   "changes": [
     {
       "at": "2026-11-20T21:04:38.000000Z",
@@ -300,6 +300,32 @@
         "prod/pack-small-models.yaml@feaea76624c99fdfa937e9ab48c2149cec957db5:a2cc8f12ed7dd9ee68d81232e331204c88c2f10b05b3a427f108b27fc287aecc"
       ],
       "run_id": "20261203T155922.514103Z-7794248aa5da"
+    },
+    {
+      "at": "2026-12-04T19:37:53.147350Z",
+      "field": "machine_facts_sha256",
+      "new": [
+        "4b7d42d9c2a3c4262a1d850a354f608fc4cec8fb95a59d681bd15697f8f25d8e"
+      ],
+      "old": [
+        "066ac42f140ccde6cd53e29d060717a57a2d3d4040fef3fe9fbf71bc92186139"
+      ],
+      "run_id": "20261204T193753.147357Z-8c1787286ef3"
+    },
+    {
+      "at": "2026-12-04T19:37:53.147350Z",
+      "field": "running",
+      "new": [
+        "prod/pack-small-models.yaml@351acd447ed70c09b781c31f665b0f720dd19de5:170108876777c5ada8152f143daff55da5492168d398ac5a2b48223645898ca7",
+        "prod/pack-small-models.yaml@4a1236e4fdf919345b42071597a4c0e907fc544e:2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+        "prod/pack-small-models.yaml@feaea76624c99fdfa937e9ab48c2149cec957db5:a2cc8f12ed7dd9ee68d81232e331204c88c2f10b05b3a427f108b27fc287aecc"
+      ],
+      "old": [
+        "prod/pack-small-models.yaml@351acd447ed70c09b781c31f665b0f720dd19de5:170108876777c5ada8152f143daff55da5492168d398ac5a2b48223645898ca7",
+        "prod/pack-small-models.yaml@417821fad853f27e771f9ec3506ed0f3dfaf8f5e:06b48bc675780ac18508310d866506a2d09ca955b9676b16886db0f1e23dc258",
+        "prod/pack-small-models.yaml@feaea76624c99fdfa937e9ab48c2149cec957db5:a2cc8f12ed7dd9ee68d81232e331204c88c2f10b05b3a427f108b27fc287aecc"
+      ],
+      "run_id": "20261204T193753.147357Z-8c1787286ef3"
     }
   ],
   "deploy_actions": [
@@ -4042,10 +4068,93 @@
       "sha256": "d001efdd73971b96f38dfc3311758e537f0741d3c560569d06d50d5341a94e7e",
       "tag": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
       "timestamp": "2026-12-03T08:20:15.147784692+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+      "services": [
+        "proxy-qwen36-35b-a3b",
+        "proxy-qwen38-27b",
+        "proxy-qwen38-27b-abliterated",
+        "proxy-glm53",
+        "proxy-flux2-klein-4b",
+        "proxy-qwen3vl-30b-a3b",
+        "proxy-qwen3-embedding-0.6b",
+        "proxy-qwen3-reranker-0.6b",
+        "proxy-whisper-large-v3",
+        "proxy-privacy-filter"
+      ],
+      "sha256": "8207ae7bb937a0bf7cc673db2a869413defc802221ea51a9bb4e2843b644b9e0",
+      "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "timestamp": "2026-12-04T03:20:18.598444789+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+      "services": [
+        "proxy-qwen38-27b-abliterated"
+      ],
+      "sha256": "606d5eabff30244017b2d42cb4085e8c70bc45835907c396b4e5219c644e52c7",
+      "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "timestamp": "2026-12-04T03:26:33.837683712+00:00"
+    },
+    {
+      "action": "compose_down",
+      "bound": true,
+      "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "file": "prod/pack-small-models.yaml",
+      "services": [
+        "nginx",
+        "nginx-qwen38"
+      ],
+      "sha256": "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+      "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "timestamp": "2026-12-04T06:41:15.318002880+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+      "services": [
+        "proxy-qwen36-35b-a3b",
+        "proxy-qwen38-27b",
+        "proxy-glm53",
+        "proxy-flux2-klein-4b",
+        "proxy-qwen3vl-30b-a3b",
+        "proxy-qwen3-embedding-0.6b",
+        "proxy-qwen3-reranker-0.6b",
+        "proxy-whisper-large-v3",
+        "proxy-privacy-filter"
+      ],
+      "sha256": "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+      "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "timestamp": "2026-12-04T06:41:30.423474654+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+      "services": [
+        "nginx",
+        "nginx-qwen38"
+      ],
+      "sha256": "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+      "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "timestamp": "2026-12-04T06:42:11.998277608+00:00"
     }
   ],
   "first_seen": "2026-11-16T22:52:58.000000Z",
   "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
   "label": "gpu13",
-  "last_seen": "2026-12-03T15:59:22.514095Z"
+  "last_seen": "2026-12-04T19:37:53.147350Z"
 }
