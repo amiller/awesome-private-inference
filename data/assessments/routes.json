@@ -3510,10 +3510,10 @@
         },
         "code": {
           "state": "partial",
-          "reason": "On 2026-12-04 the measured compose names the zs-node v0.39.0 image, whose source is public (TxnLab/zs-node, FSL-1.1-ALv2). The submitter's rebuilds of v0.38.0 and v0.39.0 reproduce the measured digests; this repository has not repeated them, and the adapter does not check them.",
+          "reason": "The measured compose names a zs-node release image by digest. Since 2026-12-02 those releases are built from public source (TxnLab/zs-node, FSL-1.1-ALv2) by a release workflow designed to rebuild byte for byte, and the submitter's rebuild of each captured release reproduced its digest. This repository has not repeated them, and the adapter does not check them.",
           "label": "Our rebuild proof to do",
           "evidence": "tests/test_zerosignal.py: the 2026-12-02 and 2026-12-04 captures of node 1/3 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355) and @sha256:9d388f61… (v0.39.0, 55bd67cc), the indexes the release workflow pushed. The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The 2026-11-30 capture's image, f5de8598…, was built before the source was published. The protocol, both payer SDKs, zs-proxy and zs-node are public.",
-          "missing": "Rebuild v0.39.0 independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
+          "missing": "Rebuild the measured release independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
           "limitation": "evidence",
           "issue_urls": [
             "https://github.com/amiller/awesome-private-inference/issues/30"
@@ -3607,10 +3607,10 @@
         },
         "code": {
           "state": "partial",
-          "reason": "On 2026-12-04 the measured compose names the zs-node v0.39.0 image, whose source, including the code that appraises Tinfoil's router, is public. The submitter's rebuilds of v0.38.0 and v0.39.0 reproduce the measured digests; this repository has not repeated them, and the adapter does not check them. Tinfoil's router and model enclave code is public.",
+          "reason": "The measured compose names a zs-node release image by digest. Since 2026-12-02 those releases are built from public source, including the code that appraises Tinfoil's router, by a release workflow designed to rebuild byte for byte, and the submitter's rebuild of each captured release reproduced its digest. This repository has not repeated them, and the adapter does not check them. Tinfoil's router and model enclave code is public.",
           "label": "Our rebuild proof to do",
           "evidence": "tests/test_zerosignal.py: the 2026-12-02 and 2026-12-04 captures of node 1/4 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355) and @sha256:9d388f61… (v0.39.0, 55bd67cc). The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The node's Tinfoil checks are in internal/upstreamattest at 55bd67cc. The 2026-12-01 capture's image, cad1953a…, was built before the source was published.",
-          "missing": "Rebuild v0.39.0 independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
+          "missing": "Rebuild the measured release independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
           "limitation": "evidence",
           "issue_urls": [
             "https://github.com/amiller/awesome-private-inference/issues/30"
