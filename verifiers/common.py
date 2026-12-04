@@ -187,7 +187,7 @@ LAYER_GAPS: Dict[str, Dict[str, Dict[str, object]]] = {
         "serving_code_attested": {"kind": "prov", "reason":
             "the zs-node image on the plaintext path is measured by digest, but the served model is not: on the observed named_upstream postures it runs at the upstream, outside this measurement"},
         "code_measurement_reproducible": {"kind": "impl", "reason":
-            "this adapter does not rebuild the measured zs-node image from its public source; providers/zerosignal.md records the submitter's rebuilds of v0.38.0 and v0.39.0"},
+            "this adapter does not rebuild the measured zs-node image from its public source; providers/zerosignal.md records the submitter's rebuild of each captured release"},
         "backend_attested": {"kind": "prov", "reason":
             "an in_enclave posture, or an attested upstream this repository has no adapter for or could not reach, has no downstream evidence this adapter appraises"},
     },

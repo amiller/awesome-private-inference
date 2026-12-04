@@ -143,14 +143,14 @@ them only as a positive control. For the two images both sides cover (dstack
 
 Even with a derived row the verdict would be `not_checked`, never `verified`:
 
-- **Code.** On 2026-12-04 both nodes run
-  `ghcr.io/txnlab/zs-node@sha256:9d388f61…`, zs-node v0.39.0, whose source is
-  public at [TxnLab/zs-node](https://github.com/TxnLab/zs-node) (tag `v0.39.0`,
-  commit `55bd67cc`, FSL-1.1-ALv2). That source includes node 1/4's appraisal of
-  Tinfoil's router (`internal/upstreamattest`). On 2026-12-02 they ran v0.38.0
-  (`@sha256:6a923b79…`, commit `c71db355`). The submitter rebuilt both tags
-  and got the measured index digests (see [Rebuild](#rebuild)). This repository has
-  not repeated those rebuilds, and the adapter does not check them, so
+- **Code.** Each node's measured compose names a zs-node release image by
+  digest. Since 2026-12-02 those releases are built from public source at
+  [TxnLab/zs-node](https://github.com/TxnLab/zs-node) (FSL-1.1-ALv2), including
+  node 1/4's appraisal of Tinfoil's router (`internal/upstreamattest`), by a
+  release workflow designed to rebuild byte for byte. The submitter rebuilt each
+  release seen in a capture and got its measured index digest; [Rebuild](#rebuild)
+  says how and lists them. This repository has not repeated those rebuilds, and
+  the adapter does not check them, so
   `code_measurement_reproducible` is unknown, not true. The earlier captures'
   images (`@sha256:f5de8598…` on node 1/3, `@sha256:cad1953a…` on node 1/4)
   were built before the source was published and cannot be rebuilt from it.
@@ -209,23 +209,25 @@ its IPFS copy. `zs-proxy` and zs-node are built from public source.
 
 ## Rebuild
 
-The v0.39.0 release workflow
-([`release-docker.yml`](https://github.com/TxnLab/zs-node/blob/55bd67ccf61324b68f734a61efe93c538ddd077a/.github/workflows/release-docker.yml))
+zs-node's release workflow
+([`release-docker.yml`](https://github.com/TxnLab/zs-node/blob/main/.github/workflows/release-docker.yml))
 sets `SOURCE_DATE_EPOCH` to the tagged commit's time, exports with
-`rewrite-timestamp=true`, turns provenance off and pins the BuildKit image by
-digest. The Dockerfile pins its syntax frontend and Go base image by digest
-and builds `FROM scratch`. Repeating it from a fresh clone on an arm64 machine
-on 2026-12-04 gave index `sha256:9d388f61…` (amd64 manifest `2d7eebbb…`, arm64
-`55dc0038…`), the digest both nodes measure:
+`rewrite-timestamp=true` and turns provenance off; from v0.39.0 it also pins
+the BuildKit image by digest. The Dockerfile pins its Go base image (and from
+v0.39.0 its syntax frontend) by digest and builds `FROM scratch`. To rebuild
+the release a node measures, take the version from its `/v1/zs/details` and
+repeat the workflow from a fresh clone:
 
 ```bash
-git clone https://github.com/TxnLab/zs-node && cd zs-node && git checkout v0.39.0
-# A fresh builder on the BuildKit image release-docker.yml pins.
-docker buildx create --name rb --driver docker-container \
-  --driver-opt image=moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
+TAG=v0.39.0   # the release to rebuild
+git clone https://github.com/TxnLab/zs-node && cd zs-node && git checkout "$TAG"
+# A fresh builder on the BuildKit image the tag's workflow pins
+# (v0.38.0 and earlier pin none; see below).
+docker buildx create --name rb --driver docker-container --driver-opt \
+  "image=$(sed -n 's/^ *driver-opts: *image=//p' .github/workflows/release-docker.yml)"
 SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct) docker buildx build --builder rb --no-cache \
   --platform linux/amd64,linux/arm64 --provenance=false --sbom=false \
-  --build-arg VERSION=0.39.0 --build-arg COMMIT=55bd67c \
+  --build-arg VERSION="${TAG#v}" --build-arg COMMIT="$(git rev-parse --short=7 HEAD)" \
   --label org.opencontainers.image.source=https://github.com/txnlab/zs-node \
   --label 'org.opencontainers.image.description=Operator node for the ZeroSignal.ai private inference network' \
   --label org.opencontainers.image.licenses=FSL-1.1-ALv2 \
@@ -248,15 +250,20 @@ release runner. Their builder stage runs on `$BUILDPLATFORM` and copies its
 timestamps later than `SOURCE_DATE_EPOCH`, so the file keeps the base image's
 own mtime, which differs by 71 seconds between the amd64 and arm64 variants of
 the pinned Go image. From v0.39.0 the Dockerfile sets that mtime to epoch 0.
-The v0.38.0 rebuild on 2026-12-02 (`docker run -d --platform linux/amd64
---privileged --name bk moby/buildkit:buildx-stable-1`, then `docker buildx
-create --driver remote docker-container://bk`, with `VERSION=0.38.0` and
-`COMMIT=c71db35`) gave index `sha256:6a923b79…` (amd64 `1e9c65f1…`, arm64
-`b3d542d3…`).
+For those tags, replace the `buildx create` line with `docker run -d
+--platform linux/amd64 --privileged --name bk moby/buildkit:buildx-stable-1`
+and `docker buildx create --name rb --driver remote docker-container://bk`.
 
-The Dockerfile's `apk add ca-certificates git` still reads Alpine's live
-package index. As of 2026-12-04 that step leaves the base image's
+The Dockerfile's `apk add ca-certificates git` reads Alpine's live package
+index. In the rebuilds below that step left the base image's
 `ca-certificates` package, and so the copied file, unchanged.
+
+Rebuilds by the submitter, each from a fresh clone and a fresh builder:
+
+| Release | Commit | Rebuilt | BuildKit | Index (= measured) | amd64 | arm64 |
+|---|---|---|---|---|---|---|
+| v0.38.0 | `c71db355` | 2026-12-02 | `buildx-stable-1` as linux/amd64 | `sha256:6a923b79…` | `1e9c65f1…` | `b3d542d3…` |
+| v0.39.0 | `55bd67cc` | 2026-12-04 | the pinned `v0.35.1`, native arm64 | `sha256:9d388f61…` | `2d7eebbb…` | `55dc0038…` |
 
 ## Reproduce
 
