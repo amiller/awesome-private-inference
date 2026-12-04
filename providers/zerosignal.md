@@ -4,7 +4,8 @@
 route cards and assessment cells below were written by the submitter and need
 independent review. Nothing here is an observatory verdict. Evidence was
 captured on 2026-11-30 (node 1/3) and 2026-12-01 (node 1/4), and both nodes
-were captured again on 2026-12-02, after they moved to zs-node 0.38.0.
+were captured again on 2026-12-02 (zs-node 0.38.0) and 2026-12-04 (zs-node
+0.39.0).
 
 ## Claim
 
@@ -51,6 +52,12 @@ unauthenticated:
   zs-node `0.38.0+c71db35`, and both measured composes name
   `ghcr.io/txnlab/zs-node@sha256:6a923b79…`, the image the v0.38.0 release
   workflow pushed. Same OS image, postures and model lists as on 2026-12-01.
+- 2026-12-04 (the two attested nodes only): both report zs-node
+  `0.39.0+55bd67c`, and both measured composes name
+  `ghcr.io/txnlab/zs-node@sha256:9d388f61…`, the image the v0.39.0 release
+  workflow pushed. Node 1/4's config now pins Tinfoil's model enclaves by
+  config-registry project (below). Same OS image, postures, model lists and
+  operator inputs as on 2026-12-02.
 - Testnet (app 765860477), 2026-11-30: 2 registered nodes, neither reachable.
 
 Node 1/3's bound posture is `named_upstream` to `https://api.x.ai/v1` with
@@ -62,8 +69,14 @@ Node 1/4's bound posture is `named_upstream` to `https://inference.tinfoil.sh/v1
 with `upstream_attested: true`: the node says it appraised Tinfoil's router (its
 front enclave) and pins its connection to it. It serves `kimi-k3-1-pro`,
 `deepseek-v4-1-flash`, `glm-5-3` and `gpt-oss-120b`, and its measured compose
-lists the Tinfoil model repositories the router may send them to
-(`require_model_repos`).
+pins the Tinfoil model enclaves the router may send them to
+(`require_model_repos`). On zs-node 0.38.0 and earlier those pins were GitHub
+repositories (`tinfoilsh/confidential-*`), matched against the `repo` in the
+router's model map. By 2026-12-03 Tinfoil's router verified model enclaves
+against a config-registry `project` in that map instead, so the repository pins
+no longer constrained what it checked. From 0.39.0 (the 2026-12-04 capture) the
+node matches the project, and its config pins the four projects
+(`tinfoil-inference/*`).
 
 All models on both nodes have `weights_state` 3 (unverifiable from the node).
 Both advertise the egress built-ins `zs_web_search` and `zs_web_read`. No node
@@ -130,13 +143,14 @@ them only as a positive control. For the two images both sides cover (dstack
 
 Even with a derived row the verdict would be `not_checked`, never `verified`:
 
-- **Code.** On 2026-12-02 both nodes run
-  `ghcr.io/txnlab/zs-node@sha256:6a923b79…`, zs-node v0.38.0, whose source is
-  public at [TxnLab/zs-node](https://github.com/TxnLab/zs-node) (tag `v0.38.0`,
-  commit `c71db355`, FSL-1.1-ALv2). That source includes node 1/4's appraisal of
-  Tinfoil's router (`internal/upstreamattest`). The submitter rebuilt the tag
-  and got the same index digest (see [Rebuild](#rebuild)). This repository has
-  not repeated that rebuild, and the adapter does not check it, so
+- **Code.** On 2026-12-04 both nodes run
+  `ghcr.io/txnlab/zs-node@sha256:9d388f61…`, zs-node v0.39.0, whose source is
+  public at [TxnLab/zs-node](https://github.com/TxnLab/zs-node) (tag `v0.39.0`,
+  commit `55bd67cc`, FSL-1.1-ALv2). That source includes node 1/4's appraisal of
+  Tinfoil's router (`internal/upstreamattest`). On 2026-12-02 they ran v0.38.0
+  (`@sha256:6a923b79…`, commit `c71db355`). The submitter rebuilt both tags
+  and got the measured index digests (see [Rebuild](#rebuild)). This repository has
+  not repeated those rebuilds, and the adapter does not check them, so
   `code_measurement_reproducible` is unknown, not true. The earlier captures'
   images (`@sha256:f5de8598…` on node 1/3, `@sha256:cad1953a…` on node 1/4)
   were built before the source was published and cannot be rebuilt from it.
@@ -151,14 +165,17 @@ Even with a derived row the verdict would be `not_checked`, never `verified`:
   key, its model map and its prompt-cache config, at startup and on a timer, with
   a firmware floor that matches the router's. This repository's Tinfoil
   adapter rejects that router for TCB (SNP SPL `0x1B` below the `0x1D`
-  AMD-SB-3037/3038 minimum, checked 2026-12-01; see [tinfoil.md](tinfoil.md)). The router then
+  AMD-SB-3037/3038 minimum, checked 2026-12-01 and 2026-12-04; see [tinfoil.md](tinfoil.md)). The router then
   picks the model enclave and appraises it under Tinfoil's policy, which
   [SPEC.md](https://github.com/TxnLab/zerosignal/blob/56ce592f952fc50021fd89c3335e013a48fcc87f/SPEC.md)
-  says can be looser than the node's. The payer SDKs take the node's bound bit;
+  says can be looser than the node's. Most model enclaves' configs are now
+  endorsed by Tinfoil's config registry, under a key Tinfoil holds, rather than
+  by a Sigstore-logged release; ZeroSignal's docs say how the router checks
+  those enclaves has not been measured. The payer SDKs take the node's bound bit;
   neither fetches Tinfoil's evidence itself. On the live path this adapter runs
   the `tinfoil-router` adapter on the router the bound posture names, and
-  `backend_attested` carries that verdict: **False** on 2026-12-01, for the TCB
-  above. That appraisal is fetched separately; nothing in `report_data` ties the
+  `backend_attested` carries that verdict: **False** on 2026-12-01 and
+  2026-12-04, for the TCB above. That appraisal is fetched separately; nothing in `report_data` ties the
   node's pinned connection to the router instance it appraised.
 - **Operator inputs.** `allowed_envs` carries host-supplied values
   (`NODE_LLM_OPENAI_API_KEY`, `NODE_IMAGE_LLM_OPENAI_API_KEY`,
@@ -188,23 +205,23 @@ its IPFS copy. `zs-proxy` and zs-node are built from public source.
 
 ## Rebuild
 
-The v0.38.0 release workflow
-([`release-docker.yml`](https://github.com/TxnLab/zs-node/blob/c71db3551f143da1a50a80f528289b41e6b5b414/.github/workflows/release-docker.yml))
+The v0.39.0 release workflow
+([`release-docker.yml`](https://github.com/TxnLab/zs-node/blob/55bd67ccf61324b68f734a61efe93c538ddd077a/.github/workflows/release-docker.yml))
 sets `SOURCE_DATE_EPOCH` to the tagged commit's time, exports with
-`rewrite-timestamp=true` and turns provenance off. The Dockerfile pins its Go
-base image by digest and builds `FROM scratch`. Repeating it from a fresh clone
-on 2026-12-02 gave index `sha256:6a923b79…` (amd64 manifest `1e9c65f1…`, arm64
-`b3d542d3…`), the digest both nodes measure:
+`rewrite-timestamp=true`, turns provenance off and pins the BuildKit image by
+digest. The Dockerfile pins its syntax frontend and Go base image by digest
+and builds `FROM scratch`. Repeating it from a fresh clone on an arm64 machine
+on 2026-12-04 gave index `sha256:9d388f61…` (amd64 manifest `2d7eebbb…`, arm64
+`55dc0038…`), the digest both nodes measure:
 
 ```bash
-git clone https://github.com/TxnLab/zs-node && cd zs-node && git checkout v0.38.0
-# BuildKit must run as linux/amd64, like the release runner (see below).
-# This line does that, under emulation on an arm64 machine.
-docker run -d --platform linux/amd64 --privileged --name bk moby/buildkit:buildx-stable-1
-docker buildx create --name amd64 --driver remote docker-container://bk
-SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct) docker buildx build --builder amd64 --no-cache \
+git clone https://github.com/TxnLab/zs-node && cd zs-node && git checkout v0.39.0
+# A fresh builder on the BuildKit image release-docker.yml pins.
+docker buildx create --name rb --driver docker-container \
+  --driver-opt image=moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
+SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct) docker buildx build --builder rb --no-cache \
   --platform linux/amd64,linux/arm64 --provenance=false --sbom=false \
-  --build-arg VERSION=0.38.0 --build-arg COMMIT=c71db35 \
+  --build-arg VERSION=0.39.0 --build-arg COMMIT=55bd67c \
   --label org.opencontainers.image.source=https://github.com/txnlab/zs-node \
   --label 'org.opencontainers.image.description=Operator node for the ZeroSignal.ai private inference network' \
   --label org.opencontainers.image.licenses=FSL-1.1-ALv2 \
@@ -221,18 +238,21 @@ builder that ran before the release commit can reuse its cached
 `SOURCE_DATE_EPOCH`, so `rewrite-timestamp` leaves it, and the digest
 changes.
 
-The BuildKit platform matters. The builder stage runs on
-`$BUILDPLATFORM` and copies its `ca-certificates.crt` into the image.
-`rewrite-timestamp` clamps only timestamps later than `SOURCE_DATE_EPOCH`, so
-the file keeps the base image's own mtime, which differs by 71 seconds between
-the amd64 and arm64 variants of the pinned Go image. With BuildKit running as
-arm64, the zs-node binary layers match byte for byte, but that one layer and
-the digests above it do not.
+v0.38.0 and earlier also need BuildKit running as linux/amd64, like the
+release runner. Their builder stage runs on `$BUILDPLATFORM` and copies its
+`ca-certificates.crt` into the image, and `rewrite-timestamp` clamps only
+timestamps later than `SOURCE_DATE_EPOCH`, so the file keeps the base image's
+own mtime, which differs by 71 seconds between the amd64 and arm64 variants of
+the pinned Go image. From v0.39.0 the Dockerfile sets that mtime to epoch 0.
+The v0.38.0 rebuild on 2026-12-02 (`docker run -d --platform linux/amd64
+--privileged --name bk moby/buildkit:buildx-stable-1`, then `docker buildx
+create --driver remote docker-container://bk`, with `VERSION=0.38.0` and
+`COMMIT=c71db35`) gave index `sha256:6a923b79…` (amd64 `1e9c65f1…`, arm64
+`b3d542d3…`).
 
-The match holds as of 2026-12-02. Neither these commands nor the release
-workflow pins the BuildKit version, and the Dockerfile's `apk add
-ca-certificates git` reads Alpine's live package index. Today that step leaves
-the base image's `ca-certificates` package, and so the copied file, unchanged.
+The Dockerfile's `apk add ca-certificates git` still reads Alpine's live
+package index. As of 2026-12-04 that step leaves the base image's
+`ca-certificates` package, and so the copied file, unchanged.
 
 ## Reproduce
 
