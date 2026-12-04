@@ -29,7 +29,7 @@ LIMITATIONS = {
 NAMES = {'aci-gateway': 'ACI gateway', 'near-ai': 'NEAR AI', 'tinfoil': 'Tinfoil',
          'chutes': 'Chutes', 'venice': 'Venice', 'maple': 'Maple',
          'private-inference': 'Private Inference', 'privatemode': 'Privatemode',
-         'confidential-ai': 'Confidential AI'}
+         'confidential-ai': 'Confidential AI', 'zerosignal': 'ZeroSignal'}
 
 
 def validate(data):

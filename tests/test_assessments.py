@@ -90,7 +90,8 @@ def test_reviewed_routes_have_exact_sources_and_keep_known_distinctions():
     assert routes['near-ai-direct']['axes']['reply']['state'] == 'unknown'
     assert {r for r in routes if not routes[r]['assessed']} == {
         'maple-tinfoil', 'maple-privatemode', 'privatemode-proxy-auto', 'privatemode-proxy-pinned', 'privatemode-proxyless',
-        'private-inference-standard', 'private-inference-zdr', 'private-inference-private', 'confidential-ai-api'}
+        'private-inference-standard', 'private-inference-zdr', 'private-inference-private', 'confidential-ai-api',
+        'zerosignal-attested', 'zerosignal-attested-tinfoil', 'zerosignal-default'}
     assert routes['tinfoil-router']['axes']['hardware']['state'] == 'gap'
     assert routes['privatemode-proxy-auto']['axes']['updates']['state'] != routes['privatemode-proxy-pinned']['axes']['updates']['state']
 

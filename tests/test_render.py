@@ -62,7 +62,9 @@ def test_render_produces_html(tmp_path, monkeypatch):
     assert "Attestation checks across providers and models" in measurements
     assert (docs / "assessments.html").exists()
     assert html.count("Not assessed — dated source review only (2026-10-14)") == 13
-    assert html.count('colspan="7" class="unassessed"') == 13
+    assert html.count("Not assessed — dated source review only (2026-11-30)") == 2
+    assert html.count("Not assessed — dated source review only (2026-12-04)") == 2
+    assert html.count('colspan="7" class="unassessed"') == 17
     assert 'href="./assessments.html#route-private-inference-private">Not assessed — dated source review only (2026-10-14)</a> · 3 findings' in html
     assert 'href="./assessments.html#route-privatemode-proxy-pinned">Not assessed — dated source review only (2026-10-14)</a></td>' in html
     assert "#rubric-recipient" in html and "#rubric-reply" in html and '-session"' not in html
