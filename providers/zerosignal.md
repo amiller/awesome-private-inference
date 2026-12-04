@@ -169,9 +169,13 @@ Even with a derived row the verdict would be `not_checked`, never `verified`:
   picks the model enclave and appraises it under Tinfoil's policy, which
   [SPEC.md](https://github.com/TxnLab/zerosignal/blob/56ce592f952fc50021fd89c3335e013a48fcc87f/SPEC.md)
   says can be looser than the node's. Most model enclaves' configs are now
-  endorsed by Tinfoil's config registry, under a key Tinfoil holds, rather than
-  by a Sigstore-logged release; ZeroSignal's docs say how the router checks
-  those enclaves has not been measured. The payer SDKs take the node's bound bit;
+  signed by Tinfoil's config registry, under a CA Tinfoil holds ("Tinfoil
+  config registry root"), rather than by a GitHub release workflow. The
+  signature is still logged in Sigstore's public Rekor log (a glm-5-3 enclave's
+  document, fetched through Tinfoil's gateway on 2026-12-04, logs it in
+  `log2025-1.rekor.sigstore.dev`), and its runtime, platform and container
+  provenance are still Sigstore-logged builds. ZeroSignal's docs say how the
+  router checks those enclaves has not been measured. The payer SDKs take the node's bound bit;
   neither fetches Tinfoil's evidence itself. On the live path this adapter runs
   the `tinfoil-router` adapter on the router the bound posture names, and
   `backend_attested` carries that verdict: **False** on 2026-12-01 and
