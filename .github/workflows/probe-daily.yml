@@ -116,6 +116,7 @@ jobs:
           git add data/snapshots/ data/latest.json data/quality.json data/observations/ data/continuity/ data/references/ docs/
           if ! git diff --staged --quiet; then
             git commit -m "ci: refresh snapshot + dashboard [skip ci]"
+            git pull --rebase
             git push
           fi
 
