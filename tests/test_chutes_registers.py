@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from verifiers.chutes import _match_golden_rows, _parse_quote
+from verifiers.chutes import _match_golden_rows, _parse_quote, golden_rows
 
 EVIDENCE_DIR = Path(__file__).resolve().parents[1] / "data" / "observations" / "evidence" / "sha256"
 
@@ -40,7 +40,7 @@ def test_every_retained_quote_full_row_matches_publication():
         assert quoted, f"{path.name}: no instance quote retained"
         for e in quoted:
             meas = _parse_quote(e["quote_b64"])
-            matches, reason = _match_golden_rows(meas, data["golden_measurements"])
+            matches, reason = _match_golden_rows(meas, golden_rows(data))
             assert matches, f"{path.name} {e['instance_id']}: {reason}"
             assert reason is None
             # the recorded nonce/e2e key binding still holds on the real capture
@@ -56,7 +56,7 @@ def test_each_register_mutation_destroys_the_match():
         tampered = tampered[:start] + bytes([tampered[start] ^ 0xFF]) + tampered[start + 1:]
         assert tampered[start] != decoded[start]
         meas = _parse_quote(base64.b64encode(tampered).decode())
-        matches, reason = _match_golden_rows(meas, data["golden_measurements"])
+        matches, reason = _match_golden_rows(meas, golden_rows(data))
         assert matches == [], register
         assert reason, register
 
@@ -66,7 +66,7 @@ def test_mutated_publication_row_rejects_real_quote():
     the publication row's RTMR3 is altered."""
     path, data = _chutes_files()[0]
     meas = _parse_quote(data["quote_b64"])
-    rows = [dict(r) for r in data["golden_measurements"]]
+    rows = [dict(r) for r in golden_rows(data)]
     mutated = 0
     for row in rows:
         if row.get("mrtd", "").lower() == meas["mrtd"] and row.get("runtime_rtmrs"):
@@ -81,6 +81,6 @@ def test_mutated_publication_row_rejects_real_quote():
 def test_matched_rows_carry_row_identity():
     for path, data in _chutes_files()[:25]:
         meas = _parse_quote(data["quote_b64"])
-        matches, _ = _match_golden_rows(meas, data["golden_measurements"])
+        matches, _ = _match_golden_rows(meas, golden_rows(data))
         for row in matches:
             assert row["name"] and row["gpu_count"]

@@ -11,6 +11,13 @@ import pytest
 from verifiers import chutes
 
 
+@pytest.fixture(autouse=True)
+def _blobs_in_tmp(monkeypatch, tmp_path):
+    """verify() stores the golden set in the blob store; keep test sets out of data/blobs."""
+    from probes import blobstore
+    monkeypatch.setattr(blobstore, "BLOBS", tmp_path / "blobs")
+
+
 NONCE = "01" * 32
 PUBKEY = "public-key"
 CERT_HASH = bytes.fromhex("bb" * 32)

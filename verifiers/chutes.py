@@ -62,6 +62,7 @@ from .common import (
     sha256_nonce_pubkey_binding,
 )
 from . import nvidia_nras, phala_tdx
+from probes import blobstore
 
 _TEE_AUDITS = Path(__file__).resolve().parents[1] / "data" / "audits" / "chutes_tee.json"
 
@@ -94,6 +95,18 @@ def _parse_quote(quote_b64: str) -> Dict[str, str]:
         "rtmr3": body[472:520].hex().lower(),
         "report_data": body[520:584].hex(),  # 64 bytes
     }
+
+
+def _golden_digest(rows: List[Dict[str, Any]]) -> str:
+    return hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def golden_rows(raw: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The golden set of retained evidence: inline before 2026-12-04, a shared blob since."""
+    rows = raw["golden_measurements"] if "golden_measurements" in raw else blobstore.get(raw["golden_measurements_blob"])
+    if _golden_digest(rows) != raw["golden_set_sha256"]:
+        raise ValueError("golden set does not match golden_set_sha256")
+    return rows
 
 
 def _match_golden_rows(meas: Dict[str, str],
@@ -205,8 +218,7 @@ def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
     golden_entries = [{k: item[k] for k in _GOLDEN_FIELDS if k in item}
                       for item in golden_response]
     golden = {c["mrtd"].lower() for c in golden_entries}
-    golden_digest = hashlib.sha256(json.dumps(
-        golden_entries, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    golden_digest = _golden_digest(golden_entries)
     golden_publication = {
         "url": f"{api_base}/servers/tee/measurements",
         "captured_at": now_iso(),
@@ -357,7 +369,8 @@ def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
         "nonce": nonce, "e2e_pubkey": shown["e2e_pubkey"],
         "quote_b64": shown.get("quote_b64"),
         "certificate_der_b64": shown.get("certificate_der_b64"),
-        "golden_measurements": golden_entries,
+        # every capture repeats the same published set; it is stored once
+        "golden_measurements_blob": blobstore.put(golden_entries),
         "golden_set_sha256": golden_digest,
         "golden_publication": golden_publication,
         "fleet_census": [{k: v for k, v in e.items()
