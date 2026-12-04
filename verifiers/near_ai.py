@@ -81,8 +81,10 @@ def _rpc(method: str, params: list) -> Any:
 
 
 def _chain_snapshot() -> dict:
-    """A single numbered Base block pins every authorization query in one run."""
-    block = _rpc("eth_getBlockByNumber", ["latest", False])
+    """A single numbered Base block pins every authorization query in one run. It is the finalized
+    block: dstack's KMS authorizes at finalized, and a `latest` block number is often unknown to the
+    load-balanced node that answers the next query ("block not found")."""
+    block = _rpc("eth_getBlockByNumber", ["finalized", False])
     if not block or not block.get("number") or not block.get("hash"):
         raise ValueError("Base RPC returned no pinned block")
     return {"chain_id": int(_rpc("eth_chainId", []), 16),
