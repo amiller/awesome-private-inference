@@ -174,6 +174,12 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: .venv/bin/python -m probes.machine_census
 
+      - name: Machines named by quotes on public chains
+        if: ${{ !cancelled() }}
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: .venv/bin/python -m probes.onchain_ppids
+
       - name: Commit machine archive
         if: always()
         run: |
@@ -181,7 +187,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           if ! git diff --staged --quiet; then
-            git commit -m "ci: NEAR and Phala machine archive, machine census [skip ci]"
+            git commit -m "ci: NEAR and Phala machine archive, machine census, on-chain PPIDs [skip ci]"
             git pull --rebase
             git push
           fi
