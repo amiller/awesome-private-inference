@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-05T21:16:58.470449Z",
+  "generated_at": "2026-12-06T21:16:25.725145Z",
   "window": {
     "first": "2026-04-21",
-    "last": "2026-12-05",
-    "days": 221
+    "last": "2026-12-06",
+    "days": 222
   },
   "calibration": {
-    "observations": 4243,
+    "observations": 4260,
     "pass": 2518,
-    "transport": 949,
-    "no-error-invalid": 699,
-    "verification-failure": 77,
-    "explicit_error_bucket": 77,
+    "transport": 953,
+    "no-error-invalid": 702,
+    "verification-failure": 87,
+    "explicit_error_bucket": 87,
     "interpretation": "Historical adapter outcomes, not a security failure rate or independent trials",
     "no_error_invalid_by_provider": {
       "aci-gateway": 166,
       "chutes": 263,
-      "near-ai": 66,
+      "near-ai": 69,
       "redpill": 123,
       "venice": 81
     },
-    "note": "699 of 4243 observations were invalid with no error attached: aci-gateway 166, chutes 263, near-ai 66, redpill 123, venice 81. Read these carefully. A row lands here when a required layer came back False without an exception, which is a genuine failure \u2014 but until 2026-08-18 it also caught a failed call to Phala's appraisal service, because the helper read an error body as `verified: false`. That is fixed (the call now raises, so it is recorded as transport), and counts from earlier snapshots mix the two. Error-string classes are not a calibrated detector. Retired providers stay in this history; removing an integration must not improve the registry's grade."
+    "note": "702 of 4260 observations were invalid with no error attached: aci-gateway 166, chutes 263, near-ai 69, redpill 123, venice 81. Read these carefully. A row lands here when a required layer came back False without an exception, which is a genuine failure \u2014 but until 2026-08-18 it also caught a failed call to Phala's appraisal service, because the helper read an error body as `verified: false`. That is fixed (the call now raises, so it is recorded as transport), and counts from earlier snapshots mix the two. Error-string classes are not a calibrated detector. Retired providers stay in this history; removing an integration must not improve the registry's grade."
   },
   "coverage": [
     {
@@ -33,7 +33,7 @@
       "missing": [],
       "version_identity": "content-hash",
       "version_source": "control-plane",
-      "error": "KeyError: 'tee_only_domains'",
+      "error": "HTTPError: 525 Server Error: <none> for url: https://cloud-api.phala.network/api",
       "hidden_layers": []
     },
     {
@@ -46,7 +46,7 @@
       "missing": [],
       "version_identity": "content-hash",
       "version_source": "control-plane",
-      "error": "KeyError: 'tee_only_domains'",
+      "error": "HTTPError: 525 Server Error: <none> for url: https://cloud-api.phala.network/api",
       "hidden_layers": []
     },
     {
@@ -59,67 +59,59 @@
       "missing": [],
       "version_identity": "content-hash",
       "version_source": "control-plane",
-      "error": "KeyError: 'tee_only_domains'",
+      "error": "HTTPError: 525 Server Error: <none> for url: https://cloud-api.phala.network/api",
       "hidden_layers": []
     },
     {
       "provider": "chutes",
       "model": "DeepSeek-V3.2-TEE",
-      "shape": "chutes-tee",
-      "status": "not_checked",
-      "proven": 3,
-      "required": 4,
-      "missing": [
-        "serving_code_attested"
-      ],
+      "shape": "error",
+      "status": "unreachable",
+      "proven": 0,
+      "required": 0,
+      "missing": [],
       "version_identity": "content-hash",
       "version_source": "instance-sampled",
-      "error": null,
+      "error": "HTTPError: 525 Server Error: <none> for url: https://cloud-api.phala.network/api",
       "hidden_layers": []
     },
     {
       "provider": "chutes",
       "model": "GLM-5.1-TEE",
-      "shape": "chutes-tee",
-      "status": "not_checked",
-      "proven": 3,
-      "required": 4,
-      "missing": [
-        "serving_code_attested"
-      ],
+      "shape": "error",
+      "status": "unreachable",
+      "proven": 0,
+      "required": 0,
+      "missing": [],
       "version_identity": "content-hash",
       "version_source": "instance-sampled",
-      "error": null,
+      "error": "HTTPError: 525 Server Error: <none> for url: https://cloud-api.phala.network/api",
       "hidden_layers": []
     },
     {
       "provider": "chutes",
       "model": "GLM-5.2-TEE",
-      "shape": "chutes-tee",
-      "status": "not_checked",
-      "proven": 3,
-      "required": 4,
-      "missing": [
-        "serving_code_attested"
-      ],
+      "shape": "error",
+      "status": "unreachable",
+      "proven": 0,
+      "required": 0,
+      "missing": [],
       "version_identity": "content-hash",
       "version_source": "instance-sampled",
-      "error": null,
+      "error": "HTTPError: 525 Server Error: <none> for url: https://cloud-api.phala.network/api",
       "hidden_layers": []
     },
     {
       "provider": "chutes",
       "model": "Kimi-K2.6-TEE",
-      "shape": "chutes-tee",
-      "status": "not_checked",
-      "proven": 3,
-      "required": 4,
-      "missing": [
-        "serving_code_attested"
-      ],
+      "shape": "error",
+      "status": "unreachable",
+      "proven": 0,
+      "required": 0,
+      "missing": [],
       "version_identity": "content-hash",
       "version_source": "instance-sampled",
-      "error": null,
+      "error": "HTTPError: 525 Server Error: <none> for url: https://cloud-api.phala.network/api",
       "hidden_layers": []
     },
     {
@@ -138,16 +130,14 @@
     {
       "provider": "chutes",
       "model": "gemma-4-31B-TEE",
-      "shape": "chutes-tee",
-      "status": "invalid",
-      "proven": 3,
-      "required": 4,
-      "missing": [
-        "serving_code_attested"
-      ],
+      "shape": "error",
+      "status": "unreachable",
+      "proven": 0,
+      "required": 0,
+      "missing": [],
       "version_identity": "content-hash",
       "version_source": "instance-sampled",
-      "error": null,
+      "error": "HTTPError: 525 Server Error: <none> for url: https://cloud-api.phala.network/api",
       "hidden_layers": []
     },
     {
@@ -332,26 +322,6 @@
       "provider": "venice",
       "model": "e2ee-qwen3-6-35b-a3b",
       "shape": "venice",
-      "status": "partial",
-      "proven": 8,
-      "required": 14,
-      "missing": [
-        "code_measurement_reproducible",
-        "event_log_replayed",
-        "prod_os_image",
-        "serving_code_attested",
-        "tee_boot_config",
-        "tee_hardware_config"
-      ],
-      "version_identity": "absent",
-      "version_source": "none",
-      "error": null,
-      "hidden_layers": []
-    },
-    {
-      "provider": "venice",
-      "model": "e2ee-qwen3-6-35b-a3b-uncensored-p",
-      "shape": "venice",
       "status": "unreachable",
       "proven": 0,
       "required": 14,
@@ -373,15 +343,26 @@
       ],
       "version_identity": "absent",
       "version_source": "none",
-      "error": "HTTP 502: {\"api_version\":\"aci/1\",\"workload_keyset_digest\":\"sha256:a5dc70999a4571",
+      "error": "HTTP 502: {\"model_name\":\"Qwen/Qwen3.6-35B-A3B-FP8\",\"signing_address\":\"0xfdbd7952",
+      "hidden_layers": []
+    },
+    {
+      "provider": "venice",
+      "model": "e2ee-qwen3-6-35b-a3b-uncensored-p",
+      "shape": "error",
+      "status": "unreachable",
+      "proven": 0,
+      "required": 0,
+      "missing": [],
+      "version_identity": "absent",
+      "version_source": "none",
+      "error": "HTTPError: 525 Server Error: <none> for url: https://cloud-api.phala.network/api",
       "hidden_layers": []
     }
   ],
   "coverage_summary": {
-    "unreachable": 10,
-    "not_checked": 4,
-    "invalid": 5,
-    "partial": 1
+    "unreachable": 16,
+    "invalid": 4
   },
   "unmeasurable_providers": [
     "venice"
@@ -391,7 +372,7 @@
     "builds_reviewed": 7,
     "backlog": 111,
     "last_audit": "2026-09-02",
-    "days_since_last_audit": 94,
+    "days_since_last_audit": 95,
     "by_provider": {
       "near-ai": {
         "builds_observed": 41,
@@ -415,9 +396,9 @@
   },
   "density": {
     "published_cells": 560,
-    "carrying_signal": 69,
-    "dashes": 491,
-    "signal_fraction": 0.123
+    "carrying_signal": 35,
+    "dashes": 525,
+    "signal_fraction": 0.062
   },
   "hidden_layer_targets": [],
   "cadence": [
@@ -567,27 +548,27 @@
     {
       "provider": "near-ai",
       "model": "Qwen/Qwen3.8-27B",
-      "observations": 17,
-      "span_days": 19,
+      "observations": 18,
+      "span_days": 20,
       "distinct": 4,
       "novel": 3,
       "revisit": 0,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 6.3,
+      "observed_days_per_new_identity": 6.7,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
       "provider": "near-ai",
       "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "observations": 4,
-      "span_days": 4,
+      "observations": 5,
+      "span_days": 5,
       "distinct": 2,
       "novel": 1,
       "revisit": 0,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 4.0,
+      "observed_days_per_new_identity": 5.0,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
@@ -606,14 +587,14 @@
     {
       "provider": "near-ai",
       "model": "z-ai/glm-5.3-flash",
-      "observations": 8,
-      "span_days": 18,
+      "observations": 9,
+      "span_days": 19,
       "distinct": 4,
       "novel": 3,
       "revisit": 0,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 6.0,
+      "observed_days_per_new_identity": 6.3,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
@@ -710,8 +691,8 @@
     {
       "provider": "tinfoil",
       "model": "router",
-      "observations": 216,
-      "span_days": 223,
+      "observations": 217,
+      "span_days": 224,
       "distinct": 63,
       "novel": 62,
       "revisit": 0,
