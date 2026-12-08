@@ -5,14 +5,21 @@ import datetime as dt
 import json
 from pathlib import Path
 import subprocess
+import time
 
 
-def github(endpoint):
-    result = subprocess.run(["gh", "api", endpoint], capture_output=True, text=True, timeout=60)
-    if result.returncode:
-        # Do not retain arbitrary CLI stderr (auth or local configuration).
-        raise RuntimeError(f"GitHub read failed (exit {result.returncode}): {endpoint}")
-    return json.loads(result.stdout)
+def github(endpoint, waits=(0, 30, 60)):
+    # Search allows 30 requests a minute per account, shared with other jobs; wait out that limit.
+    for wait in waits:
+        time.sleep(wait)
+        result = subprocess.run(["gh", "api", endpoint], capture_output=True, text=True, timeout=60)
+        if not result.returncode:
+            return json.loads(result.stdout)
+        if "rate limit" not in result.stderr.lower():
+            break
+    # Do not retain arbitrary CLI stderr (auth or local configuration).
+    kind = "rate limited" if "rate limit" in result.stderr.lower() else f"exit {result.returncode}"
+    raise RuntimeError(f"GitHub read failed ({kind}): {endpoint}")
 
 
 def pages(endpoint, fetch=github):
