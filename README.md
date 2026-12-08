@@ -60,6 +60,18 @@ and shows why a gateway quote or verifier success flag can be narrower than a
 client assumes. Report links pin the reviewed source; historical stage language
 does not become a new stage award here.
 
+Chen, Ding, Lee, Cheng and Kang's
+[Attested Code, Unattested Behavior](https://github.com/uiuc-kang-lab/TEE_Audit_Poster/blob/main/TEE_audit_paper.pdf)
+(HAIPS@COLM 2026) audits six TEE attestation systems for AI inference against a
+dishonest provider and sorts 18 proof-of-concept attacks into nine failure classes.
+The [artifact repository](https://github.com/uiuc-kang-lab/attested_code_ai) holds
+the PoCs and per-vendor findings. It reviewed NEAR AI Cloud's published verifier
+scripts and the tinfoil-go client SDK at May 2026 commits, not the deployed routes
+assessed here, and it excludes systems that promise only confidentiality. The same
+group's Confine work ([verify-zdr](https://github.com/uiuc-kang-lab/verify-zdr),
+[provable-zdr](https://github.com/intrinsic-technologies/provable-zdr)) formally
+verifies zero-data-retention inference on AWS Nitro Enclaves.
+
 Assessments should name the evidence and unfinished obligation. A missing AMD
 signature check in our Python adapter is work for this repository, not evidence
 that the provider lacks hardware attestation. A demonstrated plaintext-access
