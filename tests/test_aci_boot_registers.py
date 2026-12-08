@@ -16,6 +16,7 @@ import pathlib
 from types import SimpleNamespace
 
 import pytest
+import yaml
 
 from verifiers import aci, dstack_boot_registers
 
@@ -181,3 +182,13 @@ def test_tcb_status_is_retained_verbatim(monkeypatch):
 def test_tcb_failure_propagates_instead_of_null(monkeypatch):
     with pytest.raises(RuntimeError, match="collateral"):
         _replay(monkeypatch, tcb_status=RuntimeError("collateral fetch failed"))
+
+
+def test_every_host_is_tee_only_unless_allowed():
+    compose = yaml.safe_dump({"configs": {"gateway-config": {"content": json.dumps(
+        {"middleware": {"control_url": "x"}, "allow_non_tee_domains": ["api.redpill.ai"]})}}})
+    policy = aci._tee_only_policy(compose)
+    assert aci._is_tee_only(policy, "tee.redpill.ai")
+    assert not aci._is_tee_only(policy, "api.redpill.ai")
+    unset = yaml.safe_dump({"configs": {"gateway-config": {"content": json.dumps({"middleware": {}})}}})
+    assert aci._is_tee_only(aci._tee_only_policy(unset), "api.redpill.ai")
