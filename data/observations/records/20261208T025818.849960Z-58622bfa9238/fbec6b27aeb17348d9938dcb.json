@@ -1,0 +1,302 @@
+{
+  "captured_at": "2026-12-08T02:58:26Z",
+  "checks": {
+    "attested_serving_enforced": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "backend_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "catalog_nonempty": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "catalog_serves": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "client_nonce_supported": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "code_measurement_reproducible": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "compose_hash_committed": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "event_log_replayed": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gateway_reference_audited": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gpu_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "hardware_signature_verified": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "hpke_pubkey_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "key_derives_to_address": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "measurement_matches_release": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "nonce_bound": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "os_image_archive_declares_production": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "prod_os_image": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "release_provenance_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "report_data_binds_key": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "runtime_config_fully_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "serving_code_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "sessions_publish_evidence_digests": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tcb_current": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tdx_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tee_boot_config": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tee_debug_disabled": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tee_hardware_config": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tls_pubkey_pinned": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    }
+  },
+  "evidence": {
+    "adapter_report": {
+      "attestation_type": "tinfoil-sev-snp-v2",
+      "details": {
+        "build_reproduction": "not_checked",
+        "digest": "a11b3a1db7d75282e9bd3fbde08163b82c3d3c92c1c325cbf1a710a0b4e9b943",
+        "digest_audited": false,
+        "domain": "router-0.tinfoil.sh",
+        "encrypted_request_binding": "not_checked",
+        "freshness": "not_checked: no authenticated session freshness test",
+        "hardware_signature_verification": {
+          "ark_der_sha256": "4c6598d19c18719c5dfd4a7d335f674e5bfe1d8f800cea2cf270c10d103db2f1",
+          "ask_der_sha256": "5464738c1546aed5f2cecf1dc98c5c960a92e8913238a61711bc90ec6e828521",
+          "checks": [
+            "ARK-Genoa self-signature (RSA-PSS) + pinned DER SHA-256",
+            "ARK->ASK (RSA-PSS), issuer DN + validity window",
+            "ASK->VCEK (RSA-PSS), issuer DN + validity window",
+            "VCEK X.509 v3, ECDSA P-384 key, CN=SEV-VCEK, product=Genoa, no CSP_ID",
+            "VCEK hwID == report chip_id",
+            "VCEK bl/tee/snp/ucode SPL == report reported_tcb",
+            "ECDSA P-384/SHA-384 report signature over bytes [0x0, 0x2a0)"
+          ],
+          "hwid_hex": "cfdce31f5c40fc4e6eef803f6b5ed77e88b22603a91337bacab58446ab05fb8ef7bb5221611dced98dfa01d1eac114ca9a7952c262705977a36d81b0a53f856e",
+          "product_name": "Genoa",
+          "spl": {
+            "bl": 10,
+            "snp": 27,
+            "tee": 0,
+            "ucode": 88
+          },
+          "status": "verified",
+          "trust_anchor_provenance": {
+            "captured_from": "https://kdsintf.amd.com/vcek/v1/Genoa/cert_chain",
+            "captured_utc": "2026-11-05T13:35:00Z",
+            "cross_checked_against": "PyPI package tinfoil==0.15.0 (tinfoil/attestation/genoa_cert_chain.py)"
+          },
+          "vcek_der_sha256": "6e8d4887d626da68dfea00253d2ce25678b34dede45b7bdb4b5cc8fea94dc731"
+        },
+        "models_pinned": 22,
+        "models_served": 20,
+        "models_unpinned": [],
+        "predicate": "https://tinfoil.sh/predicate/sev-snp-guest/v2",
+        "raw_evidence_ref": "observations/evidence/sha256/d5454877dc05cb6ae800c47ea6f1816e75f8b8c779d3395cb971ee3b44cbf328.json",
+        "raw_evidence_sha256": "d5454877dc05cb6ae800c47ea6f1816e75f8b8c779d3395cb971ee3b44cbf328",
+        "repo": "tinfoilsh/confidential-model-router",
+        "repos": [
+          "tinfoilsh/confidential-decision-models",
+          "tinfoilsh/confidential-deepseek-v4-1-flash",
+          "tinfoilsh/confidential-doc-upload",
+          "tinfoilsh/confidential-gemma4-31b",
+          "tinfoilsh/confidential-glm5-3-nvfp4",
+          "tinfoilsh/confidential-gpt-oss-120b",
+          "tinfoilsh/confidential-gpt-oss-safeguard-120b",
+          "tinfoilsh/confidential-inkling-2-small",
+          "tinfoilsh/confidential-kimi-k3-1-pro",
+          "tinfoilsh/confidential-llama3-3-70b",
+          "tinfoilsh/confidential-pii-cpu",
+          "tinfoilsh/confidential-small-models",
+          "tinfoilsh/confidential-voxtral-small-24b",
+          "tinfoilsh/confidential-websearch"
+        ],
+        "sev": {
+          "current_tcb": "581b00000000000a",
+          "current_tcb_parts": {
+            "bl": 10,
+            "snp": 27,
+            "tee": 0,
+            "ucode": 88
+          },
+          "debug": false,
+          "measurement": "bc87e90ff6f515a66f81d097f29f064029b6520137e42de9364aac8891550f6823325b9ce5c64ab7dc15498b2d407270",
+          "policy_hex": "0x30000",
+          "product_name": "Genoa",
+          "report_data": "b766e52acfea2c4918e311c8cb32f42b6cd8131322b43c42a59f31892b8c60c9129308376c8a74305da25c608acc444fa911a1600e7e27069857c8c67318d101",
+          "reported_tcb": "581b00000000000a",
+          "reported_tcb_parts": {
+            "bl": 10,
+            "snp": 27,
+            "tee": 0,
+            "ucode": 88
+          },
+          "version": 5,
+          "vmpl": 0
+        },
+        "tcb_minimum": {
+          "minimum": {
+            "bl": 10,
+            "snp": 29,
+            "tee": 0,
+            "ucode_by_stepping": {
+              "1": 86,
+              "2": 81
+            }
+          },
+          "reason": "TCB below AMD-published minimum: {'snp': '0x1b < 0x1d'}",
+          "reported": {
+            "bl": 10,
+            "snp": 27,
+            "tee": 0,
+            "ucode": 88
+          },
+          "source": "AMD-SB-3037/3038 GenoaPI_1.0.0.J 2026-06-26 (snp), AMD-SB-3027 (ucode), observed (bl, tee)",
+          "status": "rejected"
+        },
+        "verification_reason": "TCB below AMD-published minimum: {'snp': '0x1b < 0x1d'}",
+        "verification_status": "rejected"
+      },
+      "error": "TCB below AMD-published minimum: {'snp': '0x1b < 0x1d'}",
+      "latency_s": 0.0,
+      "model": "router",
+      "provider": "tinfoil",
+      "scorecard": {
+        "attested_serving_enforced": null,
+        "backend_attested": null,
+        "catalog_nonempty": null,
+        "catalog_serves": null,
+        "client_nonce_supported": false,
+        "code_measurement_reproducible": null,
+        "compose_hash_committed": null,
+        "event_log_replayed": null,
+        "gateway_reference_audited": null,
+        "gpu_attested": null,
+        "hardware_signature_verified": true,
+        "hpke_pubkey_attested": null,
+        "key_derives_to_address": null,
+        "measurement_matches_release": null,
+        "nonce_bound": null,
+        "os_image_archive_declares_production": null,
+        "prod_os_image": null,
+        "release_provenance_verified": null,
+        "report_data_binds_key": null,
+        "runtime_config_fully_attested": null,
+        "serving_code_attested": null,
+        "sessions_publish_evidence_digests": null,
+        "tcb_current": null,
+        "tdx_verified": null,
+        "tee_boot_config": null,
+        "tee_debug_disabled": null,
+        "tee_hardware_config": null,
+        "tls_pubkey_pinned": null
+      },
+      "signing_address": "",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "",
+      "valid": false,
+      "verified_at": "2026-12-08T02:58:26Z"
+    },
+    "adapter_report_ref": null,
+    "adapter_report_sha256": "ac6d8cbeb75574704c2d65697483d33055a1d999f1f236f145db5da7b8193606",
+    "raw_evidence_ref": "observations/evidence/sha256/d5454877dc05cb6ae800c47ea6f1816e75f8b8c779d3395cb971ee3b44cbf328.json",
+    "raw_evidence_sha256": "d5454877dc05cb6ae800c47ea6f1816e75f8b8c779d3395cb971ee3b44cbf328",
+    "raw_evidence_status": "stored_separately",
+    "stored_report_sha256": "d622e713766bdccc99f24517aa0ab861b0f1cff0b906d625db068b8651aad4dc"
+  },
+  "identities": [
+    {
+      "component_id": "tinfoil/router",
+      "kind": "bundle_digest",
+      "model_scope": "*",
+      "value": "a11b3a1db7d75282e9bd3fbde08163b82c3d3c92c1c325cbf1a710a0b4e9b943"
+    },
+    {
+      "component_id": "tinfoil/router",
+      "kind": "measurement",
+      "model_scope": "*",
+      "value": "bc87e90ff6f515a66f81d097f29f064029b6520137e42de9364aac8891550f6823325b9ce5c64ab7dc15498b2d407270"
+    }
+  ],
+  "identity_trust": "untrusted_report",
+  "instance_id": null,
+  "legacy": false,
+  "model": "router",
+  "observation_id": "20261208T025818.849960Z-58622bfa9238/fbec6b27aeb17348d9938dcb",
+  "observer": "daily-probe",
+  "outcome": "rejected",
+  "policy_revision": "unknown",
+  "provider": "tinfoil",
+  "reason": "unspecified",
+  "reason_detail": "TCB below AMD-published minimum: {'snp': '0x1b < 0x1d'}",
+  "route_id": "tinfoil/router",
+  "run_id": "20261208T025818.849960Z-58622bfa9238",
+  "schema_version": "1",
+  "source_snapshot": null,
+  "verification_scope": "current_adapter_result",
+  "verifier_revision": "b2847251b98a2d05c0dabd38f728fa40061ee595a503dab1c0d64f72ee745667"
+}
