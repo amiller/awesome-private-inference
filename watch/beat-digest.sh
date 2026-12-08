@@ -28,6 +28,9 @@ THREAD_ACTIVITY="$ARCHIVE/evidence/$RUN_ID-thread-activity.json"
 python3 watch/thread_activity.py --output "$THREAD_ACTIVITY"
 FIRMWARE="$ARCHIVE/evidence/$RUN_ID-firmware.txt"
 COMMIT=("$PUB/$DATE.md" notes/teep-parity.md)
+TEE_LEDGER="$HOME/.local/share/tee-beat/$DATE.md"
+BRIEF=no
+[ "$BEAT" = beat-digest ] && BRIEF=yes && COMMIT+=("$PUB/$DATE-brief.md")
 if grep -q '{{FIRMWARE}}' "$PROMPT"; then
   SNAPS="$HISTORY/gce-tcb"
   GCE_HISTORY=data/gce-tcb-endorsements.json
@@ -83,15 +86,16 @@ if [ "$MODE" = dry ]; then
   PUBLISH_INSTRUCTION="DRY RUN: write the digest, but skip step B entirely. Do not post, sync or send messages. No router or Bash tools are available. Use the pre-collected GitHub evidence and public WebFetch/WebSearch; label any source you cannot inspect as a dry-run coverage gap."
 else
   BASE_TOOLS="$BASE_TOOLS,Bash"
-  TOOLS="$TOOLS,Bash(gh:*),Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(jq:*),Bash(ls:*),mcp__shaperotator__router_write,mcp__public__router_write_entry"
+  TOOLS="$TOOLS,Bash(gh:*),Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(jq:*),Bash(ls:*)"
+  [ "$BRIEF" = yes ] && TOOLS="$TOOLS,mcp__shaperotator__router_write,mcp__public__router_write_entry"
   PUBLISH_INSTRUCTION="LIVE RUN: follow the publication instructions below."
 fi
 # --tools restricts the base tool inventory as well as the approval allowlist;
 # no generic network shell or MCP discovery tools are exposed by the dry runner.
-python3 - "$DATE" "$ARCHIVE" "$HISTORY" "$MODE" "$THREAD_ACTIVITY" "$REFERENCE_ACTIVITY" "$FIRMWARE" "$X_POSTS" "$PUBLISH_INSTRUCTION" "$PROMPT" <<'PYTHON' |
+python3 - "$DATE" "$ARCHIVE" "$HISTORY" "$MODE" "$THREAD_ACTIVITY" "$REFERENCE_ACTIVITY" "$FIRMWARE" "$X_POSTS" "$PUBLISH_INSTRUCTION" "$TEE_LEDGER" "$PROMPT" <<'PYTHON' |
 import pathlib, sys
 text = pathlib.Path(sys.argv[-1]).read_text()
-for key, value in zip(["DATE", "ARCHIVE", "HISTORY", "MODE", "THREAD_ACTIVITY", "REFERENCE_ACTIVITY", "FIRMWARE", "X_POSTS", "PUBLISH_INSTRUCTION"], sys.argv[1:-1]):
+for key, value in zip(["DATE", "ARCHIVE", "HISTORY", "MODE", "THREAD_ACTIVITY", "REFERENCE_ACTIVITY", "FIRMWARE", "X_POSTS", "PUBLISH_INSTRUCTION", "TEE_LEDGER"], sys.argv[1:-1]):
     text = text.replace("{{" + key + "}}", value)
 print(text)
 PYTHON
@@ -99,10 +103,12 @@ PYTHON
     --tools "$BASE_TOOLS" "${MODE_FLAGS[@]}" \
     --allowedTools "$TOOLS" --add-dir "$ARCHIVE" --add-dir "$HISTORY"
 test -s "$ARCHIVE/$DATE.md"
+[ "$BRIEF" = no ] || test -s "$ARCHIVE/$DATE-brief.md"
 if [ "$MODE" = live ]; then
   # Public archive in this repo: the script commits only the new digest and firmware history, never the agent.
   mkdir -p "$PUB"
   cp "$ARCHIVE/$DATE.md" "$PUB/$DATE.md"
+  [ "$BRIEF" = no ] || cp "$ARCHIVE/$DATE-brief.md" "$PUB/$DATE-brief.md"
   git add "${COMMIT[@]}"
   git diff --cached --quiet || git commit -q -m "${PUB#watch/}: $DATE digest" -- "${COMMIT[@]}"
   git pull --rebase -q
