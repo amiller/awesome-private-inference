@@ -83,7 +83,7 @@ if [ "$MODE" = dry ]; then
   MODE_FLAGS=(--permission-mode dontAsk --permission-prompts none)
   MCP="$ARCHIVE/no-post-mcp.json"
   printf '{"mcpServers":{}}\n' > "$MCP"
-  PUBLISH_INSTRUCTION="DRY RUN: write the digest, but skip step B entirely. Do not post, sync or send messages. No router or Bash tools are available. Use the pre-collected GitHub evidence and public WebFetch/WebSearch; label any source you cannot inspect as a dry-run coverage gap."
+  PUBLISH_INSTRUCTION="DRY RUN: write the ledger and brief, but skip the router step entirely. Do not post, sync or send messages. No router or Bash tools are available. Use the pre-collected GitHub evidence and public WebFetch/WebSearch; label any source you cannot inspect as a dry-run coverage gap."
 else
   BASE_TOOLS="$BASE_TOOLS,Bash"
   TOOLS="$TOOLS,Bash(gh:*),Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(jq:*),Bash(ls:*)"
