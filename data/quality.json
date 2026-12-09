@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-08T02:58:18.850008Z",
+  "generated_at": "2026-12-09T00:05:28.792658Z",
   "window": {
     "first": "2026-04-21",
-    "last": "2026-12-08",
-    "days": 223
+    "last": "2026-12-09",
+    "days": 224
   },
   "calibration": {
-    "observations": 4277,
-    "pass": 2519,
-    "transport": 956,
-    "no-error-invalid": 714,
-    "verification-failure": 88,
-    "explicit_error_bucket": 88,
+    "observations": 4294,
+    "pass": 2520,
+    "transport": 959,
+    "no-error-invalid": 726,
+    "verification-failure": 89,
+    "explicit_error_bucket": 89,
     "interpretation": "Historical adapter outcomes, not a security failure rate or independent trials",
     "no_error_invalid_by_provider": {
-      "aci-gateway": 169,
-      "chutes": 268,
-      "near-ai": 72,
+      "aci-gateway": 172,
+      "chutes": 273,
+      "near-ai": 75,
       "redpill": 123,
-      "venice": 82
+      "venice": 83
     },
-    "note": "714 of 4277 observations were invalid with no error attached: aci-gateway 169, chutes 268, near-ai 72, redpill 123, venice 82. Read these carefully. A row lands here when a required layer came back False without an exception, which is a genuine failure \u2014 but until 2026-08-18 it also caught a failed call to Phala's appraisal service, because the helper read an error body as `verified: false`. That is fixed (the call now raises, so it is recorded as transport), and counts from earlier snapshots mix the two. Error-string classes are not a calibrated detector. Retired providers stay in this history; removing an integration must not improve the registry's grade."
+    "note": "726 of 4294 observations were invalid with no error attached: aci-gateway 172, chutes 273, near-ai 75, redpill 123, venice 83. Read these carefully. A row lands here when a required layer came back False without an exception, which is a genuine failure \u2014 but until 2026-08-18 it also caught a failed call to Phala's appraisal service, because the helper read an error body as `verified: false`. That is fixed (the call now raises, so it is recorded as transport), and counts from earlier snapshots mix the two. Error-string classes are not a calibrated detector. Retired providers stay in this history; removing an integration must not improve the registry's grade."
   },
   "coverage": [
     {
@@ -390,22 +390,22 @@
     "venice"
   ],
   "audit_debt": {
-    "builds_observed": 119,
+    "builds_observed": 121,
     "builds_reviewed": 7,
-    "backlog": 112,
+    "backlog": 114,
     "last_audit": "2026-09-02",
-    "days_since_last_audit": 97,
+    "days_since_last_audit": 98,
     "by_provider": {
       "near-ai": {
-        "builds_observed": 41,
+        "builds_observed": 42,
         "builds_reviewed": 4,
-        "backlog": 37,
+        "backlog": 38,
         "last_audit": "2026-09-02"
       },
       "tinfoil": {
-        "builds_observed": 76,
+        "builds_observed": 77,
         "builds_reviewed": 1,
-        "backlog": 75,
+        "backlog": 76,
         "last_audit": "2026-09-02"
       },
       "chutes": {
@@ -427,53 +427,53 @@
     {
       "provider": "aci-gateway",
       "model": "api.redpill.ai",
-      "observations": 101,
-      "span_days": 112,
-      "distinct": 25,
-      "novel": 24,
+      "observations": 102,
+      "span_days": 113,
+      "distinct": 26,
+      "novel": 25,
       "revisit": 1,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 4.7,
+      "observed_days_per_new_identity": 4.5,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
       "provider": "aci-gateway",
       "model": "inference.phala.com",
-      "observations": 101,
-      "span_days": 112,
-      "distinct": 25,
-      "novel": 24,
+      "observations": 102,
+      "span_days": 113,
+      "distinct": 26,
+      "novel": 25,
       "revisit": 0,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 4.7,
+      "observed_days_per_new_identity": 4.5,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
       "provider": "aci-gateway",
       "model": "tee.redpill.ai",
-      "observations": 101,
-      "span_days": 112,
-      "distinct": 25,
-      "novel": 24,
+      "observations": 102,
+      "span_days": 113,
+      "distinct": 26,
+      "novel": 25,
       "revisit": 0,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 4.7,
+      "observed_days_per_new_identity": 4.5,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
       "provider": "chutes",
       "model": "DeepSeek-V3.2-TEE",
-      "observations": 159,
-      "span_days": 173,
+      "observations": 160,
+      "span_days": 174,
       "distinct": 2,
       "novel": 1,
       "revisit": 0,
       "version_source": "instance-sampled",
       "retired": false,
-      "observed_days_per_new_identity": 173.0,
+      "observed_days_per_new_identity": 174.0,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
@@ -492,8 +492,8 @@
     {
       "provider": "chutes",
       "model": "GLM-5.1-TEE",
-      "observations": 99,
-      "span_days": 112,
+      "observations": 100,
+      "span_days": 113,
       "distinct": 1,
       "novel": 0,
       "revisit": 0,
@@ -505,8 +505,8 @@
     {
       "provider": "chutes",
       "model": "GLM-5.2-TEE",
-      "observations": 98,
-      "span_days": 112,
+      "observations": 99,
+      "span_days": 113,
       "distinct": 1,
       "novel": 0,
       "revisit": 0,
@@ -518,14 +518,14 @@
     {
       "provider": "chutes",
       "model": "Kimi-K2.6-TEE",
-      "observations": 158,
-      "span_days": 173,
+      "observations": 159,
+      "span_days": 174,
       "distinct": 2,
       "novel": 1,
       "revisit": 4,
       "version_source": "instance-sampled",
       "retired": false,
-      "observed_days_per_new_identity": 173.0,
+      "observed_days_per_new_identity": 174.0,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
@@ -544,14 +544,14 @@
     {
       "provider": "chutes",
       "model": "gemma-4-31B-TEE",
-      "observations": 156,
-      "span_days": 173,
+      "observations": 157,
+      "span_days": 174,
       "distinct": 2,
       "novel": 1,
       "revisit": 22,
       "version_source": "instance-sampled",
       "retired": false,
-      "observed_days_per_new_identity": 173.0,
+      "observed_days_per_new_identity": 174.0,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
@@ -570,27 +570,27 @@
     {
       "provider": "near-ai",
       "model": "Qwen/Qwen3.8-27B",
-      "observations": 19,
-      "span_days": 22,
-      "distinct": 4,
-      "novel": 3,
+      "observations": 20,
+      "span_days": 23,
+      "distinct": 5,
+      "novel": 4,
       "revisit": 0,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 7.3,
+      "observed_days_per_new_identity": 5.8,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
       "provider": "near-ai",
       "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "observations": 6,
-      "span_days": 7,
-      "distinct": 2,
-      "novel": 1,
+      "observations": 7,
+      "span_days": 8,
+      "distinct": 3,
+      "novel": 2,
       "revisit": 0,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 7.0,
+      "observed_days_per_new_identity": 4.0,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
@@ -609,14 +609,14 @@
     {
       "provider": "near-ai",
       "model": "z-ai/glm-5.3-flash",
-      "observations": 10,
-      "span_days": 21,
-      "distinct": 4,
-      "novel": 3,
+      "observations": 11,
+      "span_days": 22,
+      "distinct": 5,
+      "novel": 4,
       "revisit": 0,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 7.0,
+      "observed_days_per_new_identity": 5.5,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     },
     {
@@ -713,14 +713,14 @@
     {
       "provider": "tinfoil",
       "model": "router",
-      "observations": 218,
-      "span_days": 226,
-      "distinct": 64,
-      "novel": 63,
+      "observations": 219,
+      "span_days": 227,
+      "distinct": 65,
+      "novel": 64,
       "revisit": 0,
       "version_source": "control-plane",
       "retired": false,
-      "observed_days_per_new_identity": 3.6,
+      "observed_days_per_new_identity": 3.5,
       "sampling_limit": "Newly observed identity, not confirmed deployment; gaps and fleet sampling remain unidentifiable"
     }
   ]
