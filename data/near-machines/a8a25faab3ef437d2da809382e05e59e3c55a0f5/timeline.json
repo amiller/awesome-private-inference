@@ -1,5 +1,5 @@
 {
-  "captures": 40,
+  "captures": 41,
   "changes": [
     {
       "at": "2026-11-20T21:04:38.000000Z",
@@ -472,6 +472,31 @@
         "e8d1df42f99613afe25b8e5730ae1beaedbec163e33bea9f2db053534b3a36c2"
       ],
       "run_id": "20261208T003039.846948Z-f026c500c634"
+    },
+    {
+      "at": "2026-12-09T00:07:30.257390Z",
+      "field": "machine_facts_sha256",
+      "new": [
+        "ab666aa0794906cf36641d066d7978caa6d3fef54d63d8ed3da6d3dcba3fc5e9"
+      ],
+      "old": [
+        "f17d5c5044f1447f37fdce8839cf8d09ea41ee009287e0d70abb5e325b521510"
+      ],
+      "run_id": "20261209T000730.257398Z-bff9dbfc7c7c"
+    },
+    {
+      "at": "2026-12-09T00:07:30.257390Z",
+      "field": "running",
+      "new": [
+        "prod/pack-small-models.yaml@4a1236e4fdf919345b42071597a4c0e907fc544e:2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+        "prod/pack-small-models.yaml@7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5:a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+        "prod/pack-small-models.yaml@ef96e7f8e54ce28c2bfbbe94c579606bdf56368f:3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b"
+      ],
+      "old": [
+        "prod/pack-small-models.yaml@4a1236e4fdf919345b42071597a4c0e907fc544e:2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+        "prod/pack-small-models.yaml@feaea76624c99fdfa937e9ab48c2149cec957db5:a2cc8f12ed7dd9ee68d81232e331204c88c2f10b05b3a427f108b27fc287aecc"
+      ],
+      "run_id": "20261209T000730.257398Z-bff9dbfc7c7c"
     }
   ],
   "deploy_actions": [
@@ -4304,10 +4329,77 @@
       "container": "model-sg-qwen36-35b-a3b-fp8-tp1-r1",
       "sha256": "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
       "timestamp": "2026-12-05T11:02:26.962203963+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+      "services": [
+        "model-vllm-glm53-a-prefill0",
+        "model-vllm-glm53-a-decode0",
+        "pd-router-glm53-a"
+      ],
+      "sha256": "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+      "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+      "timestamp": "2026-12-08T06:00:06.310695911+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+      "services": [
+        "otelcol-contrib"
+      ],
+      "sha256": "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+      "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+      "timestamp": "2026-12-08T06:16:40.756293474+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "file": "prod/sage-pull.yaml",
+      "file_sha256": "f51ae989d8d8159b383a3a9b2f513b5ab894cb29fa6d2017fb1411c4fbe08b9b",
+      "services": [
+        "sage-pull"
+      ],
+      "sha256": "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+      "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "timestamp": "2026-12-08T18:39:58.621618701+00:00"
+    },
+    {
+      "action": "compose_down",
+      "bound": true,
+      "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "file": "prod/sage-pull.yaml",
+      "services": [
+        "sage-pull"
+      ],
+      "sha256": "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+      "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "timestamp": "2026-12-08T18:40:36.979895604+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+      "services": [
+        "sage",
+        "sage-dstack"
+      ],
+      "sha256": "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+      "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "timestamp": "2026-12-08T18:40:53.603042993+00:00"
     }
   ],
   "first_seen": "2026-11-16T22:52:58.000000Z",
   "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
   "label": "gpu13",
-  "last_seen": "2026-12-08T03:02:17.990293Z"
+  "last_seen": "2026-12-09T00:07:30.257390Z"
 }
