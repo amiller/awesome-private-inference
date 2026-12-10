@@ -1,0 +1,304 @@
+{
+  "app_compose": {
+    "allowed_envs": [
+      "BEARER_TOKEN",
+      "CM_MIN_TAG_AGE_HOURS",
+      "SLACK_WEBHOOK_URL",
+      "CERTBOT_EMAIL",
+      "CLOUDFLARE_API_TOKEN",
+      "DOCKER_REGISTRY_USER",
+      "DOCKER_REGISTRY_TOKEN",
+      "LAUNCHER_CHANNEL",
+      "DD_API_KEY",
+      "HUGGING_FACE_HUB_TOKEN",
+      "PROXY_TOKEN",
+      "ENV",
+      "HOST_IP",
+      "DD_HOSTNAME",
+      "HOSTNAME",
+      "MONITORING_INGEST_TOKEN",
+      "CVM_NAME",
+      "CVM_HOST"
+    ],
+    "builds_in_vm": [],
+    "compose_hash": "e3902667a26282dd8b4015a901848c521b20243a155a457148f88acf48a45959",
+    "dstack_envs": [],
+    "gateway_enabled": false,
+    "images": {
+      "certbot": "certbot/dns-cloudflare@sha256:742dbd2e61c8709b930712c38958386c3cb3928e09eeb1f1e490600c127e2edb",
+      "certbot-init": "certbot/dns-cloudflare@sha256:742dbd2e61c8709b930712c38958386c3cb3928e09eeb1f1e490600c127e2edb",
+      "compose-manager": "${COMPOSE_MANAGER_IMAGE:-nearaidev/compose-manager@sha256:ae4332fdb0bfccf6410bc153a58d0b72a596a989cbb98fd5b6461fe32e079814}",
+      "compose-manager-launcher": "nearaidev/compose-manager-launcher@sha256:69055bd12da3d2f065768a8551e73750f095662212beb4190f3c16859cd7dd9b",
+      "otelcol-management": "${OTELCOL_MANAGEMENT_IMAGE:-nearaidev/compose-manager-otelcol@sha256:ac9b349081fc86413c2e25b44558daa14e8b33669f9e50fc0fec92dc77ce768a}"
+    },
+    "images_from_env": [
+      "compose-manager",
+      "otelcol-management"
+    ],
+    "images_without_digest": [],
+    "kms_enabled": true,
+    "local_key_provider_enabled": false,
+    "no_instance_id": false,
+    "privileged": [],
+    "public_logs": false,
+    "public_sysinfo": true,
+    "script_sha256": {
+      "pre_launch_script": "5b0160625f2849d5f827917d51acb252940c5511bd5c2e7614391051da8bd420"
+    },
+    "socket_access": {
+      "compose-manager": [
+        "/run/docker.sock",
+        "/run/dstack.sock"
+      ],
+      "compose-manager-launcher": [
+        "/run/docker.sock"
+      ],
+      "otelcol-management": [
+        "/run/docker.sock",
+        "/run/dstack.sock",
+        "/run/tappd.sock"
+      ]
+    }
+  },
+  "deployments": [
+    {
+      "builds_in_vm": [],
+      "commit": "0a51138ef3ec104706c40a53dab0c3bcea75d7b3",
+      "file": "prod/GLM-5.3-Flash-SGL-TP4.yaml",
+      "file_ref": "data/blobs/43/432bf83ba083ed4f2d939826da1b315b6f02fcc918a82c3b19710d31b1a0cbd3.json.gz",
+      "file_sha256": "b2d8b87cf185ff809f662ce276c2487da852e9903fe5fe0f0dbc3980af49f4ba",
+      "http_status": 200,
+      "images": {
+        "hf-cleanup": "alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "model-downloader": "ghcr.io/astral-sh/uv:python3.11-bookworm-slim@sha256:4f5d923c9dcea037f57bda425dd209f3ec643da2f0b74227f68d09dab0b3bb36"
+      },
+      "images_from_env": [],
+      "images_without_digest": [],
+      "privileged": [],
+      "public_sha256": "b2d8b87cf185ff809f662ce276c2487da852e9903fe5fe0f0dbc3980af49f4ba",
+      "public_sha256_matches": true,
+      "services": [
+        "model-downloader",
+        "hf-cleanup"
+      ],
+      "socket_access": {},
+      "tag": "v0.0.443"
+    },
+    {
+      "builds_in_vm": [],
+      "commit": "0eb5c6d9f0842af579e24e39d661ede0ed79e440",
+      "file": "prod/GLM-5.3-Flash-SGL-TP4.yaml",
+      "file_ref": "data/blobs/5f/5f5d0cfee6752559a272400f5c4ef270c8f43c9ce4ce210f3135ff3c26327538.json.gz",
+      "file_sha256": "a2d3f073aa2f01864bb8eac72ba1f4292ad8391aebdc28e29b84fe8cde48afab",
+      "http_status": 200,
+      "images": {
+        "dcgm-glm53": "nvcr.io/nvidia/k8s/dcgm-exporter@sha256:613ab03c11d442fd960ff515f547e9921537454a712d08160bc8f677f89f1c35"
+      },
+      "images_from_env": [],
+      "images_without_digest": [],
+      "privileged": [],
+      "public_sha256": "a2d3f073aa2f01864bb8eac72ba1f4292ad8391aebdc28e29b84fe8cde48afab",
+      "public_sha256_matches": true,
+      "services": [
+        "dcgm-glm53"
+      ],
+      "socket_access": {},
+      "tag": "v0.0.404"
+    },
+    {
+      "builds_in_vm": [],
+      "commit": "5ba5a5bb92b7b1bbbe72fe9b7a8fbaec729627a1",
+      "file": "prod/GLM-5.3-Flash-SGL-TP4.yaml",
+      "file_ref": "data/blobs/c3/c3e04aa0dc28955eb4c9a8d07e23ed4fb2f742bc70fc60245492b8185052fa30.json.gz",
+      "file_sha256": "afe6a626b91b8c18d9b8addd22fc50aabfcc7824b488f635b72af96c5a324e5a",
+      "http_status": 200,
+      "images": {
+        "model-proxy-registrar": "curlimages/curl@sha256:d94d07ba9e7d6de898b6d96c1a072f6f8266c687af78a74f380087a0addf5d17"
+      },
+      "images_from_env": [],
+      "images_without_digest": [],
+      "privileged": [],
+      "public_sha256": "afe6a626b91b8c18d9b8addd22fc50aabfcc7824b488f635b72af96c5a324e5a",
+      "public_sha256_matches": true,
+      "services": [
+        "model-proxy-registrar"
+      ],
+      "socket_access": {},
+      "tag": "v0.0.428"
+    },
+    {
+      "builds_in_vm": [],
+      "commit": "7e8e1aba17ba2e358c29049925d59a4fe40f2ee5",
+      "file": "prod/GLM-5.3-Flash-SGL-TP4.yaml",
+      "file_ref": "data/blobs/f4/f415aad5f7dd0291257079c8383b96f5345210717b6b6772afeeb6a02c15da38.json.gz",
+      "file_sha256": "0844864e1ba1b477cd0e57a1f98e01bbfef9f3dd535e3b8bbbacf2cac97a570f",
+      "http_status": 200,
+      "images": {
+        "glm53-perception-check": "docker.io/nearaidev/sglang@sha256:e9d29a1cb1cd65284392c4d62d5f2a36669628057e15c60fe93ea40cfe4fc7e7"
+      },
+      "images_from_env": [],
+      "images_without_digest": [],
+      "privileged": [],
+      "public_sha256": "0844864e1ba1b477cd0e57a1f98e01bbfef9f3dd535e3b8bbbacf2cac97a570f",
+      "public_sha256_matches": true,
+      "services": [
+        "glm53-perception-check"
+      ],
+      "socket_access": {},
+      "tag": "v0.0.427"
+    },
+    {
+      "builds_in_vm": [],
+      "commit": "8f97e8f22db8a32b915b7b59702fc09635a8ac24",
+      "file": "prod/GLM-5.3-Flash-SGL-TP4.yaml",
+      "file_ref": "data/blobs/97/97b7a106a4d1c9bb64bc719304c415afb91047919ce2b98a32281c13ab8f8c36.json.gz",
+      "file_sha256": "dac8e7bd277ba8f6dbf51201a859374f956e92d2546637e17c73608911e65bf4",
+      "http_status": 200,
+      "images": {
+        "nginx": "nginx@sha256:1d13701a5f9f3fb01aaa88cef2344d65b6b5bf6b7d9fa4cf0dca557a8d7702ba",
+        "proxy-glm53": "nearaidev/vllm-proxy-rs@sha256:b3a8c6260834231271b4356c56a7aa2718608c8a537b35973916e0a56dc88fba"
+      },
+      "images_from_env": [],
+      "images_without_digest": [],
+      "privileged": [
+        "proxy-glm53"
+      ],
+      "public_sha256": "dac8e7bd277ba8f6dbf51201a859374f956e92d2546637e17c73608911e65bf4",
+      "public_sha256_matches": true,
+      "services": [
+        "proxy-glm53",
+        "nginx"
+      ],
+      "socket_access": {
+        "proxy-glm53": [
+          "/run/dstack.sock"
+        ]
+      },
+      "tag": "v0.0.422"
+    },
+    {
+      "builds_in_vm": [
+        "model-sg-glm53-fp8-tp4-r1",
+        "model-sg-glm53-fp8-tp4-r2"
+      ],
+      "commit": "d36548db2486f91cc527792ea0c735068eede5de",
+      "file": "prod/GLM-5.3-Flash-SGL-TP4.yaml",
+      "file_ref": "data/blobs/7a/7a82db36617fd566f3643f4ad5632f94a9c405d52c86adfbbe604a4cd97b1f56.json.gz",
+      "file_sha256": "d76413cd231a4e871a515e4fa829c6510a374fe335e77fae3ea5a6dccf783909",
+      "http_status": 200,
+      "images": {
+        "dcgm-glm53": "nvcr.io/nvidia/k8s/dcgm-exporter:4.5.2-4.8.1-distroless",
+        "hf-cleanup": "alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "model-downloader": "ghcr.io/astral-sh/uv:python3.11-bookworm-slim@sha256:4f5d923c9dcea037f57bda425dd209f3ec643da2f0b74227f68d09dab0b3bb36",
+        "model-proxy-registrar": "curlimages/curl@sha256:d94d07ba9e7d6de898b6d96c1a072f6f8266c687af78a74f380087a0addf5d17",
+        "model-sg-glm53-fp8-tp4-r1": "nearai/glm53-sglang-r12-budget:local",
+        "model-sg-glm53-fp8-tp4-r2": "nearai/glm53-sglang-r12-budget:local",
+        "nginx": "nginx@sha256:1d13701a5f9f3fb01aaa88cef2344d65b6b5bf6b7d9fa4cf0dca557a8d7702ba",
+        "otelcol-contrib": "otel/opentelemetry-collector-contrib@sha256:85ac41c2db88d0df9bd6145e608a3cb023f5d8443868adbfbbf66efb51087917",
+        "proxy-glm53": "nearaidev/vllm-proxy-rs@sha256:b183677a5d32267539b9b21ec45327a4f3be0a013afeb608c68c4d76e9472e36"
+      },
+      "images_from_env": [],
+      "images_without_digest": [
+        "dcgm-glm53",
+        "model-sg-glm53-fp8-tp4-r1",
+        "model-sg-glm53-fp8-tp4-r2"
+      ],
+      "privileged": [
+        "proxy-glm53"
+      ],
+      "public_sha256": "d76413cd231a4e871a515e4fa829c6510a374fe335e77fae3ea5a6dccf783909",
+      "public_sha256_matches": true,
+      "services": [
+        "*"
+      ],
+      "socket_access": {
+        "proxy-glm53": [
+          "/run/dstack.sock"
+        ]
+      },
+      "tag": "v0.0.380"
+    },
+    {
+      "builds_in_vm": [],
+      "commit": "7096ece970ff9b3c76db478057b6d91a1070da72",
+      "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+      "file_ref": "data/blobs/dd/dd457dec639c17a64a9b51d10d9c8e20da0daf2acaa1df3e3da25f487b754c7a.json.gz",
+      "file_sha256": "c979593ea19c2cde8e70421233f91aeeb5c31eb71e6a5e23d694205c4184a95b",
+      "http_status": 200,
+      "images": {
+        "nginx": "nginx@sha256:9e596d26590907ed433eb53c83c4016038025d4e004b15922786ba85c8957264",
+        "proxy-dsv41": "nearaidev/vllm-proxy-rs@sha256:9d2128e9c275ec6d672be49c8f2505aa9eaa4085840c9feacc0fff4f45c522ec",
+        "proxy-dsv41-abliterated": "nearaidev/vllm-proxy-rs@sha256:9d2128e9c275ec6d672be49c8f2505aa9eaa4085840c9feacc0fff4f45c522ec"
+      },
+      "images_from_env": [],
+      "images_without_digest": [],
+      "privileged": [
+        "proxy-dsv41",
+        "proxy-dsv41-abliterated"
+      ],
+      "public_sha256": "c979593ea19c2cde8e70421233f91aeeb5c31eb71e6a5e23d694205c4184a95b",
+      "public_sha256_matches": true,
+      "services": [
+        "proxy-dsv41",
+        "proxy-dsv41-abliterated",
+        "nginx"
+      ],
+      "socket_access": {
+        "proxy-dsv41": [
+          "/run/dstack.sock"
+        ],
+        "proxy-dsv41-abliterated": [
+          "/run/dstack.sock"
+        ]
+      },
+      "tag": "7096ece970ff9b3c76db478057b6d91a1070da72"
+    },
+    {
+      "builds_in_vm": [],
+      "commit": "92a67a08fca81e86cb27a5626bfc26df6e8b52c5",
+      "file": "prod/sage.yaml",
+      "file_ref": "data/blobs/89/89091a2e01e5953a3b92e230d48619b8bf48c278ee68fe2aa9fb0c555d92a5bb.json.gz",
+      "file_sha256": "1a8a0aa79ff15ca319b0f6ea9d133adab4d06d531429d94cdc2f259cf873e9d4",
+      "http_status": 200,
+      "images": {
+        "sage": "levantolabs/sage-v1.4-hopper-pod@sha256:6c15ca25e06d8fb797ab3e8b4992f0df60f6507bb99141cd8d7804c141e0f0e6",
+        "sage-dstack": "nginx@sha256:1d13701a5f9f3fb01aaa88cef2344d65b6b5bf6b7d9fa4cf0dca557a8d7702ba"
+      },
+      "images_from_env": [],
+      "images_without_digest": [],
+      "privileged": [],
+      "public_sha256": "1a8a0aa79ff15ca319b0f6ea9d133adab4d06d531429d94cdc2f259cf873e9d4",
+      "public_sha256_matches": true,
+      "services": [
+        "*"
+      ],
+      "socket_access": {
+        "sage-dstack": [
+          "/run/dstack.sock"
+        ]
+      },
+      "tag": "v0.0.503"
+    },
+    {
+      "builds_in_vm": [],
+      "commit": "b6c59d58bdd1dad2ab22f8bd1de2d7f8c7160f18",
+      "file": "prod/util-empty-volume.yaml",
+      "file_ref": "data/blobs/95/9509ebc3121837b0d18ba3f525f51e65dce831e64424aba4172ee67183348a9e.json.gz",
+      "file_sha256": "b07ef648048f9f7a83ebd689c4c85c7407ec41b13748c9c61ffee15087b7e15a",
+      "http_status": 200,
+      "images": {
+        "empty-volume": "alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc"
+      },
+      "images_from_env": [],
+      "images_without_digest": [],
+      "privileged": [],
+      "public_sha256": "b07ef648048f9f7a83ebd689c4c85c7407ec41b13748c9c61ffee15087b7e15a",
+      "public_sha256_matches": true,
+      "services": [
+        "empty-volume"
+      ],
+      "socket_access": {},
+      "tag": "v0.0.644"
+    }
+  ]
+}

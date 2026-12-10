@@ -1,5 +1,5 @@
 {
-  "captures": 41,
+  "captures": 42,
   "changes": [
     {
       "at": "2026-11-20T21:04:38.000000Z",
@@ -497,6 +497,17 @@
         "prod/pack-small-models.yaml@feaea76624c99fdfa937e9ab48c2149cec957db5:a2cc8f12ed7dd9ee68d81232e331204c88c2f10b05b3a427f108b27fc287aecc"
       ],
       "run_id": "20261209T000730.257398Z-bff9dbfc7c7c"
+    },
+    {
+      "at": "2026-12-10T04:09:34.139401Z",
+      "field": "machine_facts_sha256",
+      "new": [
+        "8221f77e67c63ed9a8af8c3c70fd4e96f11c67d68489523b9a2133d2db812629"
+      ],
+      "old": [
+        "ab666aa0794906cf36641d066d7978caa6d3fef54d63d8ed3da6d3dcba3fc5e9"
+      ],
+      "run_id": "20261210T040934.139411Z-9b5996b0fb2d"
     }
   ],
   "deploy_actions": [
@@ -4396,10 +4407,40 @@
       "sha256": "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
       "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
       "timestamp": "2026-12-08T18:40:53.603042993+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+      "services": [
+        "dcgm-shared-gpu3",
+        "model-sg-flux2-klein-4b-tp1",
+        "model-vllm-whisper-large-v3-tp1"
+      ],
+      "sha256": "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+      "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "timestamp": "2026-12-09T03:10:39.717569413+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+      "services": [
+        "dcgm-shared-gpu3",
+        "model-sg-flux2-klein-4b-tp1",
+        "model-vllm-whisper-large-v3-tp1"
+      ],
+      "sha256": "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979",
+      "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+      "timestamp": "2026-12-09T03:10:46.690301952+00:00"
     }
   ],
   "first_seen": "2026-11-16T22:52:58.000000Z",
   "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
   "label": "gpu13",
-  "last_seen": "2026-12-09T00:07:30.257390Z"
+  "last_seen": "2026-12-10T04:09:34.139401Z"
 }
