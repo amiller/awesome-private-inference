@@ -1,0 +1,3032 @@
+{
+  "captured_at": "2026-12-11T06:36:12.602791Z",
+  "entries": [
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "e1a9c0c6bfdb8a051124ea1aba7803f609f4ed76fee3e1b18c195b141e7dc81f",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "black-forest-labs/FLUX.2-klein-4B",
+      "nonce": "bdd28d3a53f2c8eada8f58f8c8e2ae0c9c0dc76f0e131e0006f0b056931906e6",
+      "nonce_ours": true,
+      "ohttp_key_config": "01002099bfe5250146477ef94740a5c292f8a3cc678c22070fd094129825381eeaf57c00080001000100010003",
+      "quote_sha256": "476de3b5665763ea5a32f725f91b792747ea7b3eeb155eb740b6ab29a7cabdcb",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/cb/cbd768acd036eaac142ca9b1fb3ed8e7467102afbac9e25ee32fea4d7147c20a.json.gz",
+      "served_model": "black-forest-labs/FLUX.2-klein-4B",
+      "signing_address": "0x98a43dfc25d22e12e774c218cc2051f2e480a803",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "2ecfccdbd465105862d3b8d2ed446236d0835db7b39337f323e19016e421af57256b61500808c9983afe82b5bb9b468c6315c48c8cbbab8e427b00598fe0a70f",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "8bce50f75d7325500d667dff6a298a09438037f3b3416731788ad2c6645fdca1",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "openai/privacy-filter",
+      "nonce": "7e67b3d6a90b3b66002a6b73097b4fef13ec0dc6791b3886bce3f387f90e72bf",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020ddbe3c30fb181f605c7c6dd10beef9632072c7a8deb3ddcaae1560c117848a7900080001000100010003",
+      "quote_sha256": "304396e045de3913e6b9d067f600ecaa94b25b25618e0b194f098e85fdaf9d04",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/d4/d4c84f7db93751aebcee20d15aed4a23bbf3c5b6283faa74675f69cf2864232c.json.gz",
+      "served_model": "openai/privacy-filter",
+      "signing_address": "0x17ce5f31b1d911a7416245230a09bad34b04b7cf",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "6f3bfc9b1ce9c2e48a51766e92fc61d245920ed2992399ec532208669cdb4072ab8cca486778f98c341e10ad9729cc2b9803b87cbeb46484dae54a7777399519",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "b276457a0138c4ae26383e078c3c98645de6d4d11f05c135d2b5b45e53d2703f",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "openai/whisper-large-v3",
+      "nonce": "aca60931504b65e39297b9ca31a69299c933056f52f4a5346f265c312fa4827f",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100207a1232b8052bda71cb8992db40d66285203a230d2cf95b254337c510552c867c00080001000100010003",
+      "quote_sha256": "4fa8b38f0ed7c66f4fb10962e0523b6fed85d1bde8a7ff726b287e5ce6c784ae",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/22/221aa89753edf187124ef0fc4dd591fc948224e97a8b7007bcd7ffd108cb5770.json.gz",
+      "served_model": "openai/whisper-large-v3",
+      "signing_address": "0x2f50de86d99f04190d952f878d86093bf0f67e4c",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "f344214ad3de1b4949c504de6743a79717c4d36cde955b1a3f68de1c19c9995ebd791ac75d568c276f8ae80b4ebf64ee9cc38f017e2c1b1263afc0f4cd65f784",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "3f78911cfc7e8443dc41b3e31f4b830799d6cedf2173d93060532e1658e11a49",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "nonce": "475c050b2b533a1af884b9f239332f418bba4865007cd099ec1d2ba72a56fe41",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100209952f70411906bda19c396b7cf08371a6b94207628438c0df7c1a68daae27e5400080001000100010003",
+      "quote_sha256": "d1f1bcad63ef90df09b58764890da30e41fdec4b3ff6193e7f58b8f30a5a90d4",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/1e/1e95def9141a3dd52492ad577492dd424f867f4e297423a9b2b80c63cfac0eb8.json.gz",
+      "served_model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "signing_address": "0xfdbd7952498b333206f360d71d97a1e0961e8ddf",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "6da5019dcc34e836adcf1d542cceee52f223fcd2359425f3b4b7c29bf31f2ecab8c4534912b038b75b0066816adb7680641f931dd67bbaef7a1e510a8e72510d",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "f012dff1ae95da27ca3d8a9cd35c9a8d6ee5bc47661b4b60f1056a673cec9202",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3.8-27B",
+      "nonce": "a27caada684d8db96444569c7b4a6a1858258354c4f832f9090a3e1952659a93",
+      "nonce_ours": true,
+      "ohttp_key_config": "01002090058c10392d01f8ab34b923a16eb8f6b00a85fa54056d838770a1b8bdee2c4c00080001000100010003",
+      "quote_sha256": "f83a1fe14d772abdbb2f07969598681173de34a89f6d57dbc48ad6982d0f5429",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/e2/e26352455fadb3e156bf91aa60ef7142e4942145c68d0b980ff36c5342dcc0c8.json.gz",
+      "served_model": "Qwen/Qwen3.8-27B",
+      "signing_address": "0x835ab53d20294ef795906dff21ae4c045336aa26",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "db10f54ceab867043a1528a1958f69602499a5518a5dc3f2252259d738322c407b1b9990c7dea6073f7380242ac574b7540a9ae224f51057de8aa2766ecf372a",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "822e9c3a9b2f9ffaa5a829f8552c425b4cad5945aea5738244016253cc7dd871",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3.8-27B-abliterated",
+      "nonce": "d4e861e2b17b23ec76bc413b6cb71d971ee2ce077b1bd52ea013903547704130",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100200abac6de96028a0eab337991f6348616cf6c64bd26feb7b27686758df3f2bb0300080001000100010003",
+      "quote_sha256": "11b1148dfdf380687df08855b99dc1f868a845323f75663d5e6c22299745ed2d",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/5e/5ec43178248092d31f0c99120118cddb81fb7b2b450bafb942db910881ae682f.json.gz",
+      "served_model": "Qwen/Qwen3.8-27B-abliterated",
+      "signing_address": "0x979121f480a3c974b80cb37b81423ddc37093474",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "f8a8862e95dbdfb1affeed35354275e92e11d9a6d6eeb0a4104eb45570b0813aa22c9aa43229ffb88b8bf043c272f444b01a03ffd6e63725d31f5f652d315507",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "921dabc15887071b791a1695a2d3eb800306e1754b93b38094508bfa9756c8c3",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "nonce": "628baf85362dd7a03b488594ec3b2361c01790c893c17e313dcf8ea050e3654b",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020a74bc254f894ebf69507bfa3d06ee89331f211414a97fa01a654bb12c877785100080001000100010003",
+      "quote_sha256": "a8db9a474e96dcfdbca88261bed7e6a9cb79737f988abc36c90df0a9f6e88901",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/f9/f9a2f23f5f846d898e5f7247fd60906fb46ebbe352d33f4c1e30bc8692210b3c.json.gz",
+      "served_model": "Qwen/Qwen3-Embedding-0.6B",
+      "signing_address": "0x4addeec6d001cf44501557594c6e8da005fc9fcf",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "08d1246b04ff3d851eabf4ee9fe80536c16cc5525cc8608e329f7521eaedab070b96eccf71d12370f73a6bcbed156f87818df710c218d9ac83527448a763c8e4",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "3657bd3e32554e7ef3f0f383a3abcfcb667d7a24046e73cda3ccd7999f04cafa",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "nonce": "12347f09071530ab789c12b7f719435294482d3ac395911a0bebec250341b6cf",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100207d9e5c13418510e26083aa24d070abde826d12ba02f477f5650e49e5c31e4b7d00080001000100010003",
+      "quote_sha256": "0e2cb981f68bdd2eca1abc5c8ac821e73044691a723f3e98dc28e8595d85353b",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/66/669fc1d4c3d9b7e427dfad608f4f754c9a79c9256ad80ca1f3c919278a3d121d.json.gz",
+      "served_model": "Qwen/Qwen3-Reranker-0.6B",
+      "signing_address": "0x37a30b098e12ad6de49608c05c479aec5814bda2",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "00eba86ddb6480a764fe3a7b2ecf36d943aeeab2fdfa883eb1ba491605a682e2c7c3c99ca5dd6236f4a8204c1a903e3b74334cfa39e5b406511a0bbb7c4566e0",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "45b1e7acc7993c1b7066a555213a3ad5b7c5b44dd4d016ca7b4ebf139e5e1444",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "nonce": "def34567192753b2bf4cd55371ce7b45dbddbd7b32da036c4f502e3471751eb6",
+      "nonce_ours": true,
+      "ohttp_key_config": "01002087abaee9db9b6bdd394130be6daa773b0035dff11169130a14fd39484c0c2e1d00080001000100010003",
+      "quote_sha256": "203d61c61cd8e60fceb7cbe1cc5d92bccf2e0096e437cbdc4a17916991ac1a53",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/bb/bb435a86aa0e028b7699266c13efc0e7f78b5907638e156081a7c12fbe783787.json.gz",
+      "served_model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "signing_address": "0x2665cce942fa427ef30d87f4b0bff67fb7645462",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "c1f246a31892b6c642f6dec8d42243c552a907b2f942c4343c44f1c19d86b2bf21666f39d08a2ba815ef8c2cd14a907aef0df8ebfb7e71d5de93966b4d7629b3",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-qwen36-35b-a3b",
+                "proxy-qwen38-27b",
+                "proxy-glm53",
+                "proxy-flux2-klein-4b",
+                "proxy-qwen3vl-30b-a3b",
+                "proxy-qwen3-embedding-0.6b",
+                "proxy-qwen3-reranker-0.6b",
+                "proxy-whisper-large-v3",
+                "proxy-privacy-filter",
+                "nginx",
+                "nginx-qwen38"
+              ],
+              "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+            },
+            {
+              "aged": false,
+              "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "model-vllm-glm53-a-prefill0",
+                "model-vllm-glm53-a-decode0",
+                "pd-router-glm53-a",
+                "otelcol-contrib"
+              ],
+              "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+            },
+            {
+              "aged": false,
+              "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+              "file": "prod/pack-small-models.yaml",
+              "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "sage",
+                "sage-dstack",
+                "dcgm-shared-gpu3",
+                "model-sg-flux2-klein-4b-tp1",
+                "model-vllm-whisper-large-v3-tp1"
+              ],
+              "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "e1e0b243f44c6c82f3f36dd672af9f2381abd54e80d9261771bff4164e49ea9c",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "z-ai/glm-5.3-flash",
+      "nonce": "d0be14dd863d1dad37018a294024a3da0cc0fabddd3c5a499e9328a3179ebc9a",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020da8c5a2429c23ca13bc29fbbcf6f665bfc43fb7190b4141aeac79ebcae746d1400080001000100010003",
+      "quote_sha256": "c93dc201bc94c3be3ee19fb9e793d56f0eca1a7872aa03891b947c9242cce844",
+      "raw_index": 1,
+      "raw_ref": "data/blobs/87/87e4f4799cb21ce71ee519b7fd310d947032b1c80a1933e93756b5970165b863.json.gz",
+      "served_model": "z-ai/glm-5.3-flash",
+      "signing_address": "0x3b753b4406613c5e70ae640508632b600424fa0c",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "42d42e51842e50841e08b096b62cdaf52786c7ce0b04577bb476cef327d42d8db9cc9dd35c9738bf7769e2b33d51c0a2d9aa01e85da0507ddb4e875a2b5bdfd1",
+      "source": "gateway",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "0717c38e3243e823ad430e03ca4b4820ff6d309aeb6e5f0ac7cdc803b12058f1",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "black-forest-labs/FLUX.2-klein-4B",
+      "nonce": "009bee167ad57960df389c461129a3106d412944e7b815b2888704c41fdc5d1e",
+      "nonce_ours": true,
+      "ohttp_key_config": "01002099bfe5250146477ef94740a5c292f8a3cc678c22070fd094129825381eeaf57c00080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "a1e78d590dc861938b47b17578a2eecdd1b1a0ba6b2e0776fdd6f1593d69bc0c",
+      "raw_ref": "data/blobs/28/2855993fa3879f9b4acb60be9752334e950c8d26e45acb5ad6ebb3763cd22262.json.gz",
+      "served_model": "black-forest-labs/FLUX.2-klein-4B",
+      "signing_address": "0x98a43dfc25d22e12e774c218cc2051f2e480a803",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "2ecfccdbd465105862d3b8d2ed446236d0835db7b39337f323e19016e421af57256b61500808c9983afe82b5bb9b468c6315c48c8cbbab8e427b00598fe0a70f",
+      "source": "direct:flux2-klein-i0.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "bc6ecfa5139b1b57881080527bb9fa37f148533548b7d4f601ac86141550ce32",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "z-ai/glm-5.3-flash",
+      "nonce": "624406e70db88982ffe9536592faef73f5115fc4839eecd1aeffa8965b5dd8b4",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020da8c5a2429c23ca13bc29fbbcf6f665bfc43fb7190b4141aeac79ebcae746d1400080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "473a12898502cdc8314dbaf4445fc9ab0c51cff8861e5b001edc7bd1572fa136",
+      "raw_ref": "data/blobs/8d/8d2b12b538e96b07d1f2bea2aceb9c124a1f88f4605deb8df3a2bb4587e3d6a9.json.gz",
+      "served_model": "z-ai/glm-5.3-flash",
+      "signing_address": "0x3b753b4406613c5e70ae640508632b600424fa0c",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "42d42e51842e50841e08b096b62cdaf52786c7ce0b04577bb476cef327d42d8db9cc9dd35c9738bf7769e2b33d51c0a2d9aa01e85da0507ddb4e875a2b5bdfd1",
+      "source": "direct:glm-5-3-flash-i1.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "34767342065c3d5f1c61edbf4ef588b8180132b68a62fd6c69d4a53af2fe77e1",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "openai/privacy-filter",
+      "nonce": "80a14bb924b5a64fef12cf4c9fa7040a97fccc54c66e08d4a0cca4b050db48b3",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020ddbe3c30fb181f605c7c6dd10beef9632072c7a8deb3ddcaae1560c117848a7900080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "3ac3e44578c571977422c6116780a83397ed2cb101558dbcbf4a034f2ab93fe4",
+      "raw_ref": "data/blobs/d9/d96bfa84b729ffef2ac6a41e2da376f4174f172b60f7211e914e91fa7b25bf64.json.gz",
+      "served_model": "openai/privacy-filter",
+      "signing_address": "0x17ce5f31b1d911a7416245230a09bad34b04b7cf",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "6f3bfc9b1ce9c2e48a51766e92fc61d245920ed2992399ec532208669cdb4072ab8cca486778f98c341e10ad9729cc2b9803b87cbeb46484dae54a7777399519",
+      "source": "direct:privacy-filter-i0.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "a9126ebe4424268f1028aebf6d938c3eb5bd40d6bd427d6effd739938e65abdc",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "nonce": "dbcb3afbff6dbd19abe871551dd340831d0f64a27660b280061c199c693e2b6a",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100209952f70411906bda19c396b7cf08371a6b94207628438c0df7c1a68daae27e5400080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "0f87cadd0c98919a708aa99db39996afd6fbf8e77ac20459398f6bbcfe26a150",
+      "raw_ref": "data/blobs/48/48a7f688d963b381d548fe1c08db5cc975dfe4112fe2af8deca5073ac4dbd168.json.gz",
+      "served_model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "signing_address": "0xfdbd7952498b333206f360d71d97a1e0961e8ddf",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "6da5019dcc34e836adcf1d542cceee52f223fcd2359425f3b4b7c29bf31f2ecab8c4534912b038b75b0066816adb7680641f931dd67bbaef7a1e510a8e72510d",
+      "source": "direct:qwen3-6-35b-i0.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "2dd6b788c754316ca2243430e2b4d990445341c8900c1906b7e632ab9f777707",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3.8-27B-abliterated",
+      "nonce": "5d392274c6537f773d2f4467a53a2e45e097512d06e3535fd7995c30b68f58c9",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100200abac6de96028a0eab337991f6348616cf6c64bd26feb7b27686758df3f2bb0300080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "831230ec6aae0bbdc9cb932aa15593231dc8af043f5b39015e24305e7f47f020",
+      "raw_ref": "data/blobs/a1/a153f62f22fcacce7831f709d63a290c89568f03d9fad13418512a059fad0ab3.json.gz",
+      "served_model": "Qwen/Qwen3.8-27B-abliterated",
+      "signing_address": "0x979121f480a3c974b80cb37b81423ddc37093474",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "f8a8862e95dbdfb1affeed35354275e92e11d9a6d6eeb0a4104eb45570b0813aa22c9aa43229ffb88b8bf043c272f444b01a03ffd6e63725d31f5f652d315507",
+      "source": "direct:qwen3-8-27b-abliterated-i0.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "5b0a272cab0065c14c5e491266ce72784fbe1a80521c46abfd88d56b46ce4500",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3.8-27B",
+      "nonce": "e757e5ffba30ebcbcf6199f0c253b9bdd397dd2bbf37819024f6e95c94c352d4",
+      "nonce_ours": true,
+      "ohttp_key_config": "01002090058c10392d01f8ab34b923a16eb8f6b00a85fa54056d838770a1b8bdee2c4c00080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "4d6cd506342b8d4d31d5139b05dea0a7e51b73a2f1f149319cf85a8038dcb6e6",
+      "raw_ref": "data/blobs/ee/ee7271404882a0e291ad8ece2addaf377152468b210b81476f22f51b321c0d23.json.gz",
+      "served_model": "Qwen/Qwen3.8-27B",
+      "signing_address": "0x835ab53d20294ef795906dff21ae4c045336aa26",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "db10f54ceab867043a1528a1958f69602499a5518a5dc3f2252259d738322c407b1b9990c7dea6073f7380242ac574b7540a9ae224f51057de8aa2766ecf372a",
+      "source": "direct:qwen3-8-27b-i0.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "91595221fbd9a549af3060d5033e093ee66fc30cd83dfad02b05b8962ddf3c3a",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "nonce": "205171d50851681293a60d1b044ce2562cc12ea53f637ff99f5e8f72783d8fa5",
+      "nonce_ours": true,
+      "ohttp_key_config": "010020a74bc254f894ebf69507bfa3d06ee89331f211414a97fa01a654bb12c877785100080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "1c247e8b7ae3eb6f09a2319e4bf2249f6565d9b59ac0adf66bcaebaa79773a52",
+      "raw_ref": "data/blobs/6d/6dfe66590b5ece0f8232883e539b44fc9d8e87f523e30cba9bcf1a26e004f650.json.gz",
+      "served_model": "Qwen/Qwen3-Embedding-0.6B",
+      "signing_address": "0x4addeec6d001cf44501557594c6e8da005fc9fcf",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "08d1246b04ff3d851eabf4ee9fe80536c16cc5525cc8608e329f7521eaedab070b96eccf71d12370f73a6bcbed156f87818df710c218d9ac83527448a763c8e4",
+      "source": "direct:qwen3-embedding-i0.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "307a2b5b721f035f28acde8a0a3fcd71f3dd94fcb5e6c00174a9385e128f186e",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "nonce": "90a459ea2dc274f4c1888f5b8fe57cd424d88c2a104bf43250c025417d4a4ceb",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100207d9e5c13418510e26083aa24d070abde826d12ba02f477f5650e49e5c31e4b7d00080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "0ac5162f6c5244f9fa49276165e011647bacfd60087ff28b67e654c8af9e3764",
+      "raw_ref": "data/blobs/2f/2fa24605ee4b7f9c00a03da031f563d52b6b7a1a8ba1fe751e16580f4c7a3f76.json.gz",
+      "served_model": "Qwen/Qwen3-Reranker-0.6B",
+      "signing_address": "0x37a30b098e12ad6de49608c05c479aec5814bda2",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "00eba86ddb6480a764fe3a7b2ecf36d943aeeab2fdfa883eb1ba491605a682e2c7c3c99ca5dd6236f4a8204c1a903e3b74334cfa39e5b406511a0bbb7c4566e0",
+      "source": "direct:qwen3-reranker-i0.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "bc6b87a8b2f6778b2c3210c5c2b0d43b21927f5ca4d1e0c951e27c51d3c3d128",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "nonce": "5a16a9ed720d72875b4e664b25398dc76c3ab3f20e7a3ff2b73e52adcaa60e3e",
+      "nonce_ours": true,
+      "ohttp_key_config": "01002087abaee9db9b6bdd394130be6daa773b0035dff11169130a14fd39484c0c2e1d00080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "fcd21209ed5519632dc6728680ea9eb3166ebefdd8b0cf6fd41587d2d487e3b2",
+      "raw_ref": "data/blobs/31/318c59f82efe413aaae52cb3b200d609d77ae249c5cd9b36bcedb4528386b30c.json.gz",
+      "served_model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "signing_address": "0x2665cce942fa427ef30d87f4b0bff67fb7645462",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "c1f246a31892b6c642f6dec8d42243c552a907b2f942c4343c44f1c19d86b2bf21666f39d08a2ba815ef8c2cd14a907aef0df8ebfb7e71d5de93966b4d7629b3",
+      "source": "direct:qwen3-vl-30b-i0.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "f68804c6e77a34ac1f4edf8d4faf5b6db172f6c869b69cdc5538936c37ff0793",
+          "9ac59c24b18f614800f1a1cf105fdb6195671a5debca1a329b599709bc83e463",
+          "7a54ad359fd623489d6d86502cc63e74aff3a97194f0d24fdf3daba95579021c",
+          "18d66f1e16434a8fb752e6388aabce80c4c8ff744df5083e75a2e7d334bbfc25",
+          "d68356ee24e1a0e0ac792ee73ed83f6da7269ccd5a98e41f99c036a4dda7296b",
+          "272a871711c0b0ffd4a3183b33e881ecf5c46c667694019a55740074c477a271",
+          "4b8cd887ac6d2b2bfb0e5c1e9b42e2d406729c61910c90ee157045175f51e3e9",
+          "51fee8acdf0d0992b2d6fc5eb71728cfa53314aea692742c2e84189fbea1c8e6",
+          "d38d05d9e59df96389a8a5e8fd69abfdc8cf8446d309bea479f05a18af4ca476",
+          "b0e3c2e716ac0282503de7dba136becee0d38c3262ebfe335e56b9f99cdd0435",
+          "dbe277279f822dd8eac9158384b1cbd1610d019f8539cc4e9ae11746e8d4442c",
+          "62796675ef290242844235306783e5f16eb00e1db56d950e75febb61f9afe9aa",
+          "94058db74669b49768456c8b14ad80ef00972326042313a5b69f24f7a26cf8a0",
+          "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979"
+        ],
+        "actions_hash": "da0977e70e46a1004abc0c4d5f16cf0e1d9c18ac5db77ba1e694dbcf7cb02c3a",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "46c57cf9c113d7b5fed98bedaaca3a58b717c6a00d07a55cc50347f245c4c3a8",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "2115f30ae8fa7e5e79f7e37c2ee8467c2db5e2827b2fd498c0fbeea800a3f80f",
+            "services": [
+              "proxy-qwen36-35b-a3b",
+              "proxy-qwen38-27b",
+              "proxy-glm53",
+              "proxy-flux2-klein-4b",
+              "proxy-qwen3vl-30b-a3b",
+              "proxy-qwen3-embedding-0.6b",
+              "proxy-qwen3-reranker-0.6b",
+              "proxy-whisper-large-v3",
+              "proxy-privacy-filter",
+              "nginx",
+              "nginx-qwen38"
+            ],
+            "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e"
+          },
+          {
+            "commit": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b",
+            "services": [
+              "model-vllm-glm53-a-prefill0",
+              "model-vllm-glm53-a-decode0",
+              "pd-router-glm53-a",
+              "otelcol-contrib"
+            ],
+            "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f"
+          },
+          {
+            "commit": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
+            "file": "prod/pack-small-models.yaml",
+            "file_sha256": "a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111",
+            "services": [
+              "sage",
+              "sage-dstack",
+              "dcgm-shared-gpu3",
+              "model-sg-flux2-klein-4b-tp1",
+              "model-vllm-whisper-large-v3-tp1"
+            ],
+            "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu13",
+        "mrconfigid": "01e4b83d924284eece9b972d8e18bd88dac4dd529031b00311ef5044eaa60ba8d9000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "d5970872501b2684001d4724208d2acce09603e43014fa8bd0984ba70b53685d69ee3c2b78345d510720b31c8a1f8167",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "openai/whisper-large-v3",
+      "nonce": "6a6e3d84db745499173d7ebf89bc726ec8d825dee3e2d31b930666e777fbd191",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100207a1232b8052bda71cb8992db40d66285203a230d2cf95b254337c510552c867c00080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "7b6b8d3e3a80129cfdd85cffc36c1d06beeb6fe5749645bb479b51d1f4fe4c7f",
+      "raw_ref": "data/blobs/bd/bd970fb963d693bf8a4cc7146429f99b6c81a0efef883193662f2e88365bbcb7.json.gz",
+      "served_model": "openai/whisper-large-v3",
+      "signing_address": "0x2f50de86d99f04190d952f878d86093bf0f67e4c",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "f344214ad3de1b4949c504de6743a79717c4d36cde955b1a3f68de1c19c9995ebd791ac75d568c276f8ae80b4ebf64ee9cc38f017e2c1b1263afc0f4cd65f784",
+      "source": "direct:whisper-large-v3-i0.completions.near.ai",
+      "tls_cert_fingerprint": "ab3148d8a8a16146922a31375a299fd4b91167bc74ca4f53d98cad017653258d"
+    }
+  ],
+  "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
+  "kind": "live",
+  "label": "gpu13",
+  "machine_facts": {
+    "sha256": "adf6109ebc49e9ded88cd30c6f86795ca35dde28f09d7fb04989fde993f92954"
+  },
+  "run_id": "20261211T063612.602802Z-966a3d7a9e55"
+}
