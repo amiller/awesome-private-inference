@@ -2440,6 +2440,41 @@
    },
    "svn": 2
   },
+  "730a97edae7d9192d70571e239f3b05a836243ab7b7e7c7fc4b8013518b4abd1651ef8b9908c2f5bb9ab6a226541e56c": {
+   "bucket_created": "2026-12-10T18:23:41.213Z",
+   "checks": {
+    "cert_valid_at_endorsement": "ok",
+    "cert_valid_now": "ok",
+    "chain_to_root": "ok",
+    "firmware_object": "ok",
+    "name_mrtd": "ok",
+    "provenance": "ok",
+    "root_bundle_match": "ok",
+    "signature": "ok"
+   },
+   "cl_spec": 1038478049,
+   "commit_hex": null,
+   "firmware_sha384": "867ee19c4bb08abca4919e6c8020ab949e565dd294904f691ab4735d974c852de062d99e6a398b25dc2d88a9345ae2cd",
+   "first_seen": "2026-12-11T14:01:07+00:00",
+   "golden_timestamp": "2026-12-07T23:04:00+00:00",
+   "measurements": [
+    {
+     "early_accept": false,
+     "mrtd": "730a97edae7d9192d70571e239f3b05a836243ab7b7e7c7fc4b8013518b4abd1651ef8b9908c2f5bb9ab6a226541e56c",
+     "ram_gib": null
+    }
+   ],
+   "result": "verified",
+   "sev_snp_present": true,
+   "signer": {
+    "issuer": "2.5.4.5=1,CN=GCE-cc-tcb-root,OU=Engineering,O=Google,L=Kirkland,ST=WA,C=USA",
+    "not_after": "2031-12-01T20:01:44+00:00",
+    "not_before": "2026-12-01T20:01:44+00:00",
+    "sha256": "54aec730941bcd018bbd95ee055c3691a30726530569ea9fe309c281312335f2",
+    "subject": "2.5.4.5=37,CN=GCE-uefi-signer,OU=Engineering,O=Google,L=Kirkland,ST=WA,C=USA"
+   },
+   "svn": 2
+  },
   "75a0d99a260dadb89b304679e9dd06862c96445c507c149cf68be8555fe41eccfa62410a87513e697117e23e36bcd6d8": {
    "bucket_created": "2024-07-01T23:27:25.558Z",
    "checks": {
@@ -5982,6 +6017,10 @@
    "bucket_created": "2025-10-31T23:07:53.383Z",
    "first_seen": "2026-11-05T19:46:05+00:00"
   },
+  "867ee19c4bb08abca4919e6c8020ab949e565dd294904f691ab4735d974c852de062d99e6a398b25dc2d88a9345ae2cd": {
+   "bucket_created": "2026-12-10T18:23:43.911Z",
+   "first_seen": "2026-12-11T14:01:07+00:00"
+  },
   "880e2055f00f7d0258797e06c3beda9288f779b908d3824965b213094144c4d2f2dbf52aa2e2af532f67aac31011143e": {
    "bucket_created": "2025-03-28T19:24:43.122Z",
    "first_seen": "2026-11-05T19:46:05+00:00"
@@ -6066,8 +6105,8 @@
  "intel_rims": {
   "intel_rims/confidential-space-rim-prod.textproto": {
    "first_seen": "2026-11-05T19:46:05+00:00",
-   "generation": "1796905618022314",
-   "md5": "Ns9IY/FMUD9dtJIXGrT1Iw==",
+   "generation": "1796992069802710",
+   "md5": "WcCow0H6xJqZIjTnxzfFag==",
    "retained_versions": [
     {
      "at": "2026-11-05T20:31:04+00:00",
@@ -6302,14 +6341,23 @@
      "path": "gce-tcb-intel-rims/confidential-space-rim-prod/36cf4863f14c503f5db492171ab4f523.textproto",
      "size": 82263,
      "updated": "2026-12-10T12:26:58.175Z"
+    },
+    {
+     "at": "2026-12-11T14:01:07+00:00",
+     "from_md5": "Ns9IY/FMUD9dtJIXGrT1Iw==",
+     "generation": "1796992069802710",
+     "md5": "59c0a8c341fac49a992234e7c737c56a",
+     "path": "gce-tcb-intel-rims/confidential-space-rim-prod/59c0a8c341fac49a992234e7c737c56a.textproto",
+     "size": 86398,
+     "updated": "2026-12-11T12:27:49.912Z"
     }
    ],
-   "updated": "2026-12-10T12:26:58.175Z"
+   "updated": "2026-12-11T12:27:49.912Z"
   },
   "intel_rims/intel-tdx-rim-prod.textproto": {
    "first_seen": "2026-11-05T19:46:05+00:00",
-   "generation": "1796905618398699",
-   "md5": "Qawj9u8NrTLIz2QdPsqedA==",
+   "generation": "1796992069582149",
+   "md5": "fRVjeUpYgVkML4hTIRtA7A==",
    "retained_versions": [
     {
      "at": "2026-11-05T20:31:04+00:00",
@@ -6544,9 +6592,18 @@
      "path": "gce-tcb-intel-rims/intel-tdx-rim-prod/41ac23f6ef0dad32c8cf641d3eca9e74.textproto",
      "size": 24480,
      "updated": "2026-12-10T12:26:58.504Z"
+    },
+    {
+     "at": "2026-12-11T14:01:07+00:00",
+     "from_md5": "Qawj9u8NrTLIz2QdPsqedA==",
+     "generation": "1796992069582149",
+     "md5": "7d1563794a5881590c2f8853211b40ec",
+     "path": "gce-tcb-intel-rims/intel-tdx-rim-prod/7d1563794a5881590c2f8853211b40ec.textproto",
+     "size": 24480,
+     "updated": "2026-12-11T12:27:49.691Z"
     }
    ],
-   "updated": "2026-12-10T12:26:58.504Z"
+   "updated": "2026-12-11T12:27:49.691Z"
   }
  },
  "schema": "gce-tcb-endorsements/2"
