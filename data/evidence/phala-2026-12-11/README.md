@@ -52,23 +52,17 @@ The `pap` cell (custody only with two flags, receipt checked after the reply
 is printed) is still accurate for `pap` 0.14.0; see the gaps below.
 
 This repository's daily adapter has rejected all three stable hosts since
-2026-12-08: `os image 4597735f… has no pinned derivation`. `verifiers/dstack_boot_registers.json`
-(policy `2026-11-15.1`) has no `dstack-0.5.15` entry. For the maintainer's own
-derivation:
+2026-12-08 with `os image 4597735f… has no pinned derivation`, because
+`verifiers/dstack_boot_registers.json` (policy `2026-11-15.1`) has no
+`dstack-0.5.15` entry. A second commit on this branch proposes one.
 
-- The published image is `mr_4597735f….tar.gz` at `download.dstack.org` or
-  `dstack-0.5.15.tar.gz` in meta-dstack release `v0.5.15`.
-- The VM shape is in each attestation's `vm_config`: 16 vCPU, 32 GiB,
-  qemu 8.2.2, `pre202505` OVMF, no GPUs, hotplug on.
-- `release/gateway-stable-2026-12-07.measurements.json` is our published
-  MRTD and RTMR0-2. The live quotes match it (`gateway-attestation-extracts.txt`).
-- RTMR0 `d6118f0e…` equals the RTMR0 already pinned for the same shape under
-  `dstack 0.5.12`.
-
-These are our published values. We do not propose adding them to the policy.
-If it helps, Phala can share its `dstack-mr` derivation of dstack-0.5.15 from
-the published release, the same rebuild that reproduced MRTD, RTMR1 and RTMR2
-for teep.
+- **Derivation:** MRTD (both page orders), RTMR0 for the gateway's shape,
+  RTMR1 and RTMR2, computed with `dstack-mr` from dstack `v0.5.15` on the
+  checksum-verified `dstack-0.5.15.tar.gz`. All four equal the live quotes and
+  our `release/gateway-stable-2026-12-07.measurements.json`. Recipe and
+  outputs are in `dstack-mr-0.5.15/`.
+- **Status:** the entry is a proposal by the operator. Re-deriving it and
+  merging it are the maintainer's decisions.
 
 ## What is still open
 

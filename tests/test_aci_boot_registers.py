@@ -192,3 +192,40 @@ def test_every_host_is_tee_only_unless_allowed():
     assert not aci._is_tee_only(policy, "api.redpill.ai")
     unset = yaml.safe_dump({"configs": {"gateway-config": {"content": json.dumps({"middleware": {}})}}})
     assert aci._is_tee_only(aci._tee_only_policy(unset), "api.redpill.ai")
+
+
+PHALA_0_5_15 = pathlib.Path("data/evidence/phala-2026-12-11")
+
+
+def test_policy_pins_the_dstack_0_5_15_derivation():
+    derived = json.loads((PHALA_0_5_15 / "dstack-mr-0.5.15" / "derived-gateway-shape.json").read_text())
+    single = json.loads((PHALA_0_5_15 / "dstack-mr-0.5.15" / "dstack-mr-cli-two-pass-false.json").read_text())
+    entry = _entry("4597735f")
+    assert entry["mrtd_two_pass"] == derived["mrtd"] and entry["mrtd_single_pass"] == single["mrtd"]
+    assert (derived["mrtd"], derived["rtmr0"]) in {(s["mrtd"], s["rtmr0"]) for s in entry["vm_shapes"]}
+    assert (derived["rtmr1"], derived["rtmr2"]) == (entry["rtmr1"], entry["rtmr2"])
+
+
+def _gateway_0_5_15_quote():
+    evidence = json.loads((PHALA_0_5_15 / "attestation" / "tee.redpill.ai.json").read_text())
+    evidence = evidence["attestation"]["evidence"]
+    return evidence["quote"], json.loads(evidence["vm_config"])["os_image_hash"]
+
+
+def test_dstack_0_5_15_gateway_quote_passes_boot_registers():
+    from verifiers import dstack_tdx
+    quote, os_hash = _gateway_0_5_15_quote()
+    result = dstack_boot_registers.check_boot_registers(os_hash, dstack_tdx.parse_quote(quote))
+    assert (result["boot_config"], result["hardware_config"]) == (True, True)
+
+
+@pytest.mark.parametrize("register", list(OFFSETS))
+def test_dstack_0_5_15_tampered_register_is_rejected(register):
+    from verifiers import dstack_tdx
+    quote, os_hash = _gateway_0_5_15_quote()
+    raw = bytearray(bytes.fromhex(quote))
+    raw[OFFSETS[register]] ^= 0x01
+    result = dstack_boot_registers.check_boot_registers(os_hash, dstack_tdx.parse_quote(raw.hex()))
+    assert (result["boot_config"], result["hardware_config"]) == {
+        "mrtd": (False, False), "rtmr0": (True, False),
+        "rtmr1": (False, True), "rtmr2": (False, True)}[register]

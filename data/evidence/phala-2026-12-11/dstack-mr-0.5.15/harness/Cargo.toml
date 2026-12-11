@@ -1,0 +1,16 @@
+[package]
+name = "dstack-0-5-15-mr-harness"
+version = "0.1.0"
+edition = "2021"
+
+# Path dependencies on a checkout of Dstack-TEE/dstack at tag v0.5.15
+# (95f2351ad6cb9419569c7f59ffac02b7e6d2cbc5).
+[dependencies]
+dstack-mr = { path = "/tmp/dstack-v0.5.15/dstack-mr" }
+dstack-types = { path = "/tmp/dstack-v0.5.15/dstack-types" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+
+[workspace]
