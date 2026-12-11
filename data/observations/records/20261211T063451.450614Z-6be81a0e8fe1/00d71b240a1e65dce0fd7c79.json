@@ -1,0 +1,242 @@
+{
+  "captured_at": "2026-12-11T06:34:56Z",
+  "checks": {
+    "attested_serving_enforced": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "backend_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "catalog_nonempty": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "catalog_serves": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "client_nonce_supported": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "code_measurement_reproducible": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "compose_hash_committed": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "event_log_replayed": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gateway_reference_audited": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gpu_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "hardware_signature_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "hpke_pubkey_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "key_derives_to_address": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "measurement_matches_release": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "nonce_bound": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "os_image_archive_declares_production": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "prod_os_image": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "release_provenance_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "report_data_binds_key": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "runtime_config_fully_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "serving_code_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "sessions_publish_evidence_digests": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "tcb_current": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tdx_verified": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "tee_boot_config": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "tee_debug_disabled": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tee_hardware_config": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tls_pubkey_pinned": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    }
+  },
+  "evidence": {
+    "adapter_report": {
+      "attestation_type": "aci-gateway",
+      "details": {
+        "advisory_ids": [],
+        "allow_non_tee_domains": [],
+        "backend_evidence_verified": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 4597735f1a38ad8e\u2026 has no pinned derivation"
+          ]
+        },
+        "catalog_serving_tested": false,
+        "compose_hash": "86024c7ab23ad594a0dd03dbb89868e028b048f6819f6863c03c7f15acefacc1",
+        "event_payloads_bound": true,
+        "identity_continuity": "not available in deployed ACI draft",
+        "models": 36,
+        "os_archive_metadata_status": "checked",
+        "os_image": "dstack-0.5.15",
+        "os_image_event_bound": true,
+        "quote_report_data_bound": true,
+        "raw_evidence_completeness": "partial_sensitive_preimage_withheld",
+        "raw_evidence_ref": "observations/evidence/sha256/b78068163927bd813437fa7a48ab568772e3d24eb0cc0bcda32f4fb5f6dbd87c.json",
+        "raw_evidence_sha256": "b78068163927bd813437fa7a48ab568772e3d24eb0cc0bcda32f4fb5f6dbd87c",
+        "repo_commit": "be2eb4164b775d6e52e8a9badb02a1a9232442bf",
+        "sessions": "67/67 with evidence",
+        "tcb_status": "UpToDate",
+        "verification_reason": "failed: boot-register policy (os image 4597735f1a38ad8e\u2026 has no pinned derivation)",
+        "verification_status": "rejected",
+        "workload_identity_endorsed": null,
+        "workload_keyset_digest": "sha256:d9abe2187d6258e4a3e45bbcf3a39684bf015c5ca45af92d0f4a6452739eb14f"
+      },
+      "error": null,
+      "latency_s": 0.0,
+      "model": "api.redpill.ai",
+      "provider": "aci-gateway",
+      "scorecard": {
+        "attested_serving_enforced": true,
+        "backend_attested": null,
+        "catalog_nonempty": true,
+        "catalog_serves": null,
+        "client_nonce_supported": null,
+        "code_measurement_reproducible": null,
+        "compose_hash_committed": true,
+        "event_log_replayed": null,
+        "gateway_reference_audited": null,
+        "gpu_attested": null,
+        "hardware_signature_verified": null,
+        "hpke_pubkey_attested": null,
+        "key_derives_to_address": null,
+        "measurement_matches_release": null,
+        "nonce_bound": true,
+        "os_image_archive_declares_production": true,
+        "prod_os_image": false,
+        "release_provenance_verified": null,
+        "report_data_binds_key": true,
+        "runtime_config_fully_attested": null,
+        "serving_code_attested": null,
+        "sessions_publish_evidence_digests": true,
+        "tcb_current": null,
+        "tdx_verified": true,
+        "tee_boot_config": false,
+        "tee_debug_disabled": null,
+        "tee_hardware_config": null,
+        "tls_pubkey_pinned": null
+      },
+      "signing_address": "",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "",
+      "valid": false,
+      "verified_at": "2026-12-11T06:34:56Z"
+    },
+    "adapter_report_ref": null,
+    "adapter_report_sha256": "f3392a74aeb72d45ffab089ffb6df764b07fa0b4d4750768554d1bad3939afb6",
+    "raw_evidence_ref": "observations/evidence/sha256/b78068163927bd813437fa7a48ab568772e3d24eb0cc0bcda32f4fb5f6dbd87c.json",
+    "raw_evidence_sha256": "b78068163927bd813437fa7a48ab568772e3d24eb0cc0bcda32f4fb5f6dbd87c",
+    "raw_evidence_status": "stored_separately",
+    "stored_report_sha256": "9898941c88c060d064fcb047a441a75bce93747e42585652975df87e9bd2f2b7"
+  },
+  "identities": [
+    {
+      "component_id": "aci-gateway/shared-workload",
+      "kind": "compose_hash",
+      "model_scope": "*",
+      "value": "86024c7ab23ad594a0dd03dbb89868e028b048f6819f6863c03c7f15acefacc1"
+    },
+    {
+      "component_id": "aci-gateway/shared-workload",
+      "kind": "os_image",
+      "model_scope": "*",
+      "value": "dstack-0.5.15"
+    },
+    {
+      "component_id": "aci-gateway/shared-workload",
+      "kind": "repo_commit",
+      "model_scope": "*",
+      "value": "be2eb4164b775d6e52e8a9badb02a1a9232442bf"
+    },
+    {
+      "component_id": "aci-gateway/shared-workload",
+      "kind": "workload_keyset_digest",
+      "model_scope": "*",
+      "value": "sha256:d9abe2187d6258e4a3e45bbcf3a39684bf015c5ca45af92d0f4a6452739eb14f"
+    }
+  ],
+  "identity_trust": "untrusted_report",
+  "instance_id": null,
+  "legacy": false,
+  "model": "api.redpill.ai",
+  "observation_id": "20261211T063451.450614Z-6be81a0e8fe1/00d71b240a1e65dce0fd7c79",
+  "observer": "daily-probe",
+  "outcome": "rejected",
+  "policy_revision": "unknown",
+  "provider": "aci-gateway",
+  "reason": "unspecified",
+  "reason_detail": "failed: boot-register policy (os image 4597735f1a38ad8e\u2026 has no pinned derivation)",
+  "route_id": "aci-gateway/api.redpill.ai",
+  "run_id": "20261211T063451.450614Z-6be81a0e8fe1",
+  "schema_version": "1",
+  "source_snapshot": null,
+  "verification_scope": "current_adapter_result",
+  "verifier_revision": "b2847251b98a2d05c0dabd38f728fa40061ee595a503dab1c0d64f72ee745667"
+}
