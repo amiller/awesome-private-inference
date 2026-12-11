@@ -296,6 +296,49 @@
         "providers/confidential-ai.md",
         "research/review-2026-10-13/landscape.md"
       ]
+    },
+    {
+      "provider": "zerosignal",
+      "name": "ZeroSignal",
+      "route_ids": [
+        "zerosignal-attested",
+        "zerosignal-attested-tinfoil",
+        "zerosignal-default"
+      ],
+      "reviewed_at": "2026-12-01",
+      "implementations": [
+        {
+          "source": "verifiers/zerosignal.py",
+          "entrypoint": "verify(api_key, base_url, model, network='mainnet'); verify_bundle(bundle, details, *, box, deployment, base_url, operator_id, node_id, challenge, now)",
+          "status": "repository adapter; submitter-written, not in daily collection"
+        },
+        {
+          "source": "https://github.com/TxnLab/zerosignal/tree/7bd45fe0946fdd895c97d8164e38a69252271c60/go/zs/tee",
+          "entrypoint": null,
+          "status": "provider's Go payer-SDK verifier (TypeScript twin in sdk/src/tee); source-inspected by the submitter"
+        }
+      ],
+      "checks": [
+        "Registry: the escrow box n:<operator><node> contains the advertised Ed25519 signing key and the exact fetched base URL (containment, not a positional decode).",
+        "Recipient: ephemeral_sig_v2 verifies under that key for this node, operator and escrow deployment, inside a 40-minute window; report_data[0:32] binds that recipient and operator id.",
+        "Freshness and context: report_data[32:64] binds our nonce, the chain-keyed node id, the attested model list (H_app) and the forwarding posture (H_posture), including its upstream URL and upstream_attested bit.",
+        "Quote: Intel PCS appraisal through dcap-qvl with TCB status; TDATTRIBUTES debug byte clear; all four RTMRs replay through dstack_tdx; sha256(app_compose) equals the replayed compose-hash; MRTD/RTMR0-2 against dstack_boot_registers.",
+        "Arithmetic replayed against an excerpt of the provider's golden vectors (tests/fixtures/zerosignal/provider-vectors-7bd45fe0.json).",
+        "Upstream: when the bound posture sets upstream_attested and names an upstream this repository has an adapter for (inference.tinfoil.sh → tinfoil-router), the live path runs it; backend_attested is False on its rejection and True only when it verifies the hardware chain."
+      ],
+      "delegates": [
+        "Intel PCS collateral via dcap-qvl; a public Algorand node API for the registry box; the provider's release skeleton and image lists are not consulted."
+      ],
+      "unchecked": [
+        "No dstack-mr derivation for dstack-0.6.5, so tee_boot_config fails on policy; no OS archive build-type check; no rebuild of the measured zs-node image; release-skeleton template match; GPU evidence; an encrypted request and reply; the named upstream's handling; for upstream_attested, whether the node's pinned connection reaches the router instance this repository appraised, and the router's appraisal of the model enclave; the relay hop; whether the 0.6.5 image runs an SSH daemon."
+      ],
+      "evidence": [
+        "providers/zerosignal.md",
+        "verifiers/zerosignal.py",
+        "tests/test_zerosignal.py",
+        "tests/fixtures/zerosignal/attestation-1-3-20261130T231211Z.json",
+        "tests/fixtures/zerosignal/attestation-1-4-20261201T215633Z.json"
+      ]
     }
   ]
 }

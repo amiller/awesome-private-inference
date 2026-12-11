@@ -3458,6 +3458,294 @@
       },
       "reviewer": "codex-source-review (not independent audit approval)",
       "assessed": false
+    },
+    {
+      "id": "zerosignal-attested",
+      "label": "Attested node → xAI",
+      "architecture": "Intel TDX (dstack) → named API",
+      "reviewed_at": "2026-12-11",
+      "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
+      "sources": [
+        "providers/zerosignal.md",
+        "verifiers/zerosignal.py",
+        "tests/test_zerosignal.py",
+        "tests/fixtures/zerosignal/attestation-1-3-20261130T231211Z.json",
+        "tests/fixtures/zerosignal/attestation-1-3-20261202T054505Z.json",
+        "tests/fixtures/zerosignal/attestation-1-3-20261211T061634Z.json",
+        "data/routes.json"
+      ],
+      "axes": {
+        "hardware": {
+          "state": "partial",
+          "reason": "The submitter's 2026-11-30 capture of mainnet node 1/3 replays green for the quote, TCB and debug checks; its dstack-0.6.5 boot registers have no derivation in this repository.",
+          "label": "No 0.6.5 derivation",
+          "evidence": "tests/test_zerosignal.py replays the retained bundle with Intel collateral mocked: debug byte 0x00, all four RTMRs replay, storage-encrypted 1. A live dcap-qvl appraisal of the same quote on 2026-11-30 returned UpToDate. dstack_boot_registers has no entry for os image 4771a29e…, so tee_boot_config is False on policy. The CVM is CPU-only; no GPU evidence applies to this posture.",
+          "missing": "Derive MRTD/RTMR0-2 for dstack-0.6.5 with dstack-mr from the published archive, check the archive's build type, and retain a live run under the merged adapter.",
+          "limitation": "ours",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/27",
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "recipient": {
+          "state": "partial",
+          "reason": "The prompt is sealed to an age recipient that the node's on-chain key signs for this node and escrow deployment, and that report_data binds. Our adapter verifies those bindings on retained evidence but sends no prompt.",
+          "label": "Binding replayed; no request sent",
+          "evidence": "verifiers/zerosignal.py: registry box containment, ephemeral_sig_v2 under the registry key, report_data[0:32] = sha256(recipient || be64(operator_id)). Negative controls in tests/test_zerosignal.py reject a swapped recipient (in details and in the bundle), another key or URL in the registry record, another deployment, operator or node, and an expired window.",
+          "missing": "Seal a harmless prompt to the verified recipient through the SDK and show that a substituted recipient is refused before sending; the SDKs gate on this only with attested-only routing on.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "reply": {
+          "state": "partial",
+          "reason": "Freshness is bound: report_data[32:64] covers our nonce and the node id. The reply key mechanism (a response key wrapped to the payer's ephemeral, whose public half rides inside the sealed request) is source-described only.",
+          "label": "Nonce bound; reply untested",
+          "evidence": "tests/test_zerosignal.py: another caller's nonce, a sibling node, an edited model list or a rewritten posture each fail the upper-half binding. Reply mechanism: TxnLab/zerosignal SPEC.md §4 and the reply-to binding (402 reply_to_mismatch) at 7bd45fe0.",
+          "missing": "Exchange a protected request and reply; reject a substituted reply key and a replayed reply.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "code": {
+          "state": "partial",
+          "reason": "The measured compose names a zs-node release image by digest. Since 2026-12-02 those releases are built from public source (TxnLab/zs-node, FSL-1.1-ALv2) by a release workflow designed to rebuild byte for byte, and the submitter's rebuild of each captured release reproduced its digest. This repository has not repeated them, and the adapter does not check them.",
+          "label": "Our rebuild proof to do",
+          "evidence": "tests/test_zerosignal.py: the 2026-12-02, 2026-12-04 and 2026-12-11 captures of node 1/3 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355), @sha256:9d388f61… (v0.39.0, 55bd67cc) and @sha256:361b764c… (v0.42.0, 4ccd9617), the indexes the release workflow pushed. The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 and v0.42.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The 2026-11-30 capture's image, f5de8598…, was built before the source was published. The protocol, both payer SDKs, zs-proxy and zs-node are public.",
+          "missing": "Rebuild the measured release independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "operator": {
+          "state": "gap",
+          "reason": "Host-supplied values reach the CVM unmeasured: allowed_envs carries the upstream API keys and the signing-key source, and the measured Phala pre-launch script (v0.0.20 on 2026-11-30, v0.0.21 on 2026-12-02) appends /dstack/user_config SSH keys to root's authorized_keys. public_logs is on.",
+          "label": "Unmeasured host inputs",
+          "evidence": "Retained app_compose: allowed_envs [NODE_LLM_OPENAI_API_KEY, NODE_IMAGE_LLM_OPENAI_API_KEY, ZS_MNEMONIC_URLS] on both dates; pre_launch_script sha256 98218161… (v0.0.20, 2026-11-30) and c452d712… (v0.0.21, 2026-12-02); public_logs true. The root-shell env names are not declared, so only the user_config path remains. It has nothing to reach on a dstack-0.6.5 production image: dstack's build fails if that image contains sshd, login, getty, a debug shell or logind (os/mkosi/parity.json prod_forbidden_paths, enforced by os/mkosi/tests/check-parity.py:75-77 at mkosi-os-v0.6.5). This submission did not scan the image itself.",
+          "missing": "Scan the dstack-0.6.5 image for an SSH daemon, or remove the path from the compose; state what the node logs and where.",
+          "limitation": "reviewed_system",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "downstream": {
+          "state": "gap",
+          "reason": "Node 1/3 decrypts in the CVM and forwards plaintext over TLS to api.x.ai. The posture naming that upstream is bound into report_data, but the upstream presents no attestation.",
+          "label": "Plaintext to named API",
+          "evidence": "Retained bundle posture {plaintext_terminates: named_upstream, upstream_base_url: https://api.x.ai/v1, zero_retention: true}, bound by H_posture; tests/test_zerosignal.py rejects a rewritten URL. Zero retention is the node's own per-response check, not anything xAI attests.",
+          "missing": "An in_enclave posture with GPU evidence, or an attested upstream appraised end to end.",
+          "limitation": "architecture",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "updates": {
+          "state": "partial",
+          "reason": "The payer SDKs accept only compose skeletons, zs-node image digests, OS images and boot chains compiled into a TxnLab/zerosignal release, so TxnLab alone authorizes updates. The web client is served from zerosignal.ai or IPFS.",
+          "label": "Single release authority",
+          "evidence": "Source-inspected at TxnLab/zerosignal 7bd45fe0: SPEC.md §3e (release skeleton and image match, boot-chain pin, OS image list) and go/attest/bootchain.go. Not exercised by this repository's adapter.",
+          "missing": "Test the SDK's refusal of an unlisted image and a rolled-back release; identify how a client user learns the trust-list revision in force.",
+          "limitation": "mixed",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        }
+      },
+      "reviewer": "TxnLab (the submitter, which makes ZeroSignal) source review and evidence replay; not independent",
+      "assessed": false
+    },
+    {
+      "id": "zerosignal-attested-tinfoil",
+      "label": "Attested node → Tinfoil",
+      "architecture": "Intel TDX (dstack) → Tinfoil gateway (ciphertext) → Tinfoil model enclave",
+      "reviewed_at": "2026-12-11",
+      "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
+      "sources": [
+        "providers/zerosignal.md",
+        "verifiers/zerosignal.py",
+        "tests/test_zerosignal.py",
+        "tests/fixtures/zerosignal/attestation-1-4-20261201T215633Z.json",
+        "tests/fixtures/zerosignal/attestation-1-4-20261202T054508Z.json",
+        "tests/fixtures/zerosignal/attestation-1-4-20261211T061634Z.json",
+        "data/routes.json"
+      ],
+      "axes": {
+        "hardware": {
+          "state": "partial",
+          "reason": "The submitter's captures of mainnet node 1/4 replay green for the quote, TCB and debug checks, on the same dstack-0.6.5 image as node 1/3, which has no derivation here. Since 2026-12-11 the node appraises Tinfoil's model enclaves itself (see downstream); this repository does not appraise them, and its SEV-SNP parser does not accept the Turin reports three of them return.",
+          "label": "No 0.6.5 derivation",
+          "evidence": "tests/test_zerosignal.py replays the retained bundles with Intel collateral mocked: all four RTMRs replay, os image 4771a29e…, KMS root e8e325a4… in the measured key-provider. tee_boot_config is False on policy, as for node 1/3. Of the 15 model enclaves the 2026-12-11 bundle lists, 12 returned TDX quotes and 3 SEV-SNP reports from AMD Turin with current_tcb 0x7500000007030301 (microcode 0x75, SNP 7: the floor zs-node v0.42.0 pins), which verifiers/tinfoil_sev.parse rejects as reserved bits set.",
+          "missing": "Derive MRTD/RTMR0-2 for dstack-0.6.5; appraise the model enclaves the bundle lists under this repository's policy, which needs Turin report parsing and a Turin TCB minimum.",
+          "limitation": "mixed",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/27",
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "recipient": {
+          "state": "partial",
+          "reason": "As on node 1/3: the prompt is sealed to an age recipient the node's on-chain key signs for this node and escrow deployment, and report_data binds it. Our adapter verifies those bindings on retained evidence but sends no prompt.",
+          "label": "Binding replayed; no request sent",
+          "evidence": "verifiers/zerosignal.py on the node 1/4 capture: registry box names the advertised key and URL, ephemeral_sig_v2 verifies, report_data[0:32] binds the recipient and operator 1.",
+          "missing": "Seal a harmless prompt to the verified recipient through the SDK and show that a substituted recipient is refused before sending.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "reply": {
+          "state": "partial",
+          "reason": "Freshness is bound: report_data[32:64] covers our nonce, the node id, the model list and the posture. The reply path is source-described only.",
+          "label": "Nonce bound; reply untested",
+          "evidence": "tests/test_zerosignal.py: the node 1/4 capture binds our nonce; a posture with upstream_attested dropped, or with another upstream URL, fails the upper-half binding.",
+          "missing": "Exchange a protected request and reply through this node.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "code": {
+          "state": "partial",
+          "reason": "The measured compose names a zs-node release image by digest. Since 2026-12-02 those releases are built from public source, including the code that appraises Tinfoil's enclaves, by a release workflow designed to rebuild byte for byte, and the submitter's rebuild of each captured release reproduced its digest. This repository has not repeated them, and the adapter does not check them. Tinfoil's router and model enclave code is public.",
+          "label": "Our rebuild proof to do",
+          "evidence": "tests/test_zerosignal.py: the 2026-12-02, 2026-12-04 and 2026-12-11 captures of node 1/4 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355), @sha256:9d388f61… (v0.39.0, 55bd67cc) and @sha256:361b764c… (v0.42.0, 4ccd9617). The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 and v0.42.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The node's Tinfoil checks are in internal/upstreamattest at 4ccd9617. The 2026-12-01 capture's image, cad1953a…, was built before the source was published.",
+          "missing": "Rebuild the measured release independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "operator": {
+          "state": "gap",
+          "reason": "Host-supplied values reach the CVM unmeasured: allowed_envs carries the Tinfoil API key and the signing-key source, and the measured Phala pre-launch script v0.0.21 appends /dstack/user_config SSH keys to root's authorized_keys. public_logs is on.",
+          "label": "Unmeasured host inputs",
+          "evidence": "Retained app_compose: allowed_envs [NODE_LLM_OPENAI_API_KEY, NODE_IMAGE_LLM_OPENAI_API_KEY, ZS_MNEMONIC_URLS]; pre_launch_script sha256 c452d712…; public_logs true. As for node 1/3, dstack's 0.6.5 production build forbids an SSH daemon (os/mkosi/parity.json prod_forbidden_paths); this submission did not scan the image.",
+          "missing": "Scan the dstack-0.6.5 image for an SSH daemon, or remove the path from the compose; state what the node logs and where.",
+          "limitation": "reviewed_system",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "downstream": {
+          "state": "gap",
+          "reason": "Since 2026-12-11 the node forwards through Tinfoil's gateway (tinfoil-gateway/v1, named in the measured compose) instead of Tinfoil's router, which no longer handles prompts. The node appraises every model enclave the gateway lists for its models (hardware report, config signed by Tinfoil's config registry and logged in Rekor, runtime image, platform and containers against Tinfoil's signed releases) and seals each request body to the HPKE key of one that passed, so the gateway relays ciphertext. The bundle lists the admitted enclaves with their keyset digests, which a payer can re-fetch through the gateway with its own nonce. This repository has no adapter for the gateway or for model-enclave documents, so the node's appraisal is not repeated here, and the payer SDKs take the node's bound bit without fetching Tinfoil's evidence. Three of the fifteen admitted enclaves run on AMD Turin at zs-node's floor, below AMD's newest fixes.",
+          "label": "Model enclaves not appraised here",
+          "evidence": "2026-12-11 bundle: posture {plaintext_terminates: named_upstream, upstream_base_url: https://inference-gateway.tinfoil.sh/v1, upstream_attested: true}, bound by H_posture; the measured compose names protocol tinfoil-gateway/v1 and the four config-registry projects (tinfoil-inference/*). Its upstream_attestation block (unbound) lists 15 enclaves of the four models, and its keyset_digest recomputes from them as SPEC § 3e defines (tests/test_zerosignal.py). zerosignal.verify on 2026-12-11 → upstream_appraisal {host: inference-gateway.tinfoil.sh, status: not_checked}. TxnLab/zerosignal SPEC.md at e751103c: upstream_attested and § 3e upstream_attestation, enclaves. zs-node docs/tee.md at 4ccd9617: what the node checks per enclave. Before 2026-12-11 the node forwarded to Tinfoil's router, which this repository's tinfoil-router adapter rejected on TCB on 2026-12-01 and 2026-12-04 (snp 0x1b < 0x1d).",
+          "missing": "An adapter that appraises the enclaves a gateway bundle lists, re-fetched through the gateway with this repository's nonce; the enclave set or its digest bound into report_data, so that list is tied to the node's quote; a test that the node refuses an enclave its policy does not admit.",
+          "limitation": "mixed",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "updates": {
+          "state": "partial",
+          "reason": "TxnLab alone authorizes which zs-node releases payers accept. Which model enclaves the node accepts follows Tinfoil: configs endorsed by Tinfoil's config registry under a key the zs-node release pins, and runtime images and containers from Tinfoil's Sigstore-logged releases, with Sigstore's keys pinned in the zs-node release.",
+          "label": "Two release authorities",
+          "evidence": "Source-inspected at TxnLab/zerosignal e751103c (SPEC.md § 3e) and TxnLab/zs-node 4ccd9617 (docs/tee.md). Not exercised by this repository's adapter.",
+          "missing": "Test the SDK's refusal of an unlisted node image, and the node's refusal of an unendorsed or unlogged enclave config.",
+          "limitation": "mixed",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        }
+      },
+      "reviewer": "TxnLab (the submitter, which makes ZeroSignal) source review and evidence replay; not independent",
+      "assessed": false
+    },
+    {
+      "id": "zerosignal-default",
+      "label": "Default routing",
+      "architecture": "Operator-run nodes",
+      "reviewed_at": "2026-11-30",
+      "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
+      "sources": [
+        "providers/zerosignal.md",
+        "data/routes.json"
+      ],
+      "axes": {
+        "hardware": {
+          "state": "gap",
+          "reason": "Default routing admits standard nodes, which present no hardware evidence. On 2026-11-30, 7 of 8 registered mainnet nodes advertised none.",
+          "label": "No evidence by default",
+          "evidence": "Registry census of escrow app 3628061142 on 2026-11-30 with the provider's discovery example: one node attested, seven advertising no TEE.",
+          "missing": "Not applicable to standard nodes; use the attested route.",
+          "limitation": "architecture",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "recipient": {
+          "state": "gap",
+          "reason": "The prompt is sealed to the node's signed ephemeral key, so relays cannot read it. The node handles it in plaintext, so its operator could read or keep it, and nothing a client can check rules that out.",
+          "label": "Operator could read prompt",
+          "evidence": "TxnLab/zerosignal SPEC.md §3c ephemeral recipient; docs.zerosignal.ai/for-users/privacy.",
+          "missing": "Not closable without hardware evidence.",
+          "limitation": "architecture",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "reply": {
+          "state": "unknown",
+          "reason": "Not tested on this route.",
+          "label": "Reply untested",
+          "evidence": "No retained exchange.",
+          "missing": "Exchange a protected request and reply.",
+          "limitation": "evidence",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "code": {
+          "state": "gap",
+          "reason": "Nothing measures what a standard node runs.",
+          "label": "Unmeasured",
+          "evidence": "Standard nodes publish no attestation.",
+          "missing": "Not applicable to standard nodes.",
+          "limitation": "architecture",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "operator": {
+          "state": "gap",
+          "reason": "The node and any hosted provider it forwards to handle the prompt in plaintext, so their operators could read or keep it; retention badges are the operator's declaration.",
+          "label": "Operator-declared retention",
+          "evidence": "docs.zerosignal.ai/for-users/privacy.",
+          "missing": "Not applicable to standard nodes.",
+          "limitation": "architecture",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "downstream": {
+          "state": "gap",
+          "reason": "A standard node may forward to a hosted provider of its operator's choosing.",
+          "label": "Operator-chosen provider",
+          "evidence": "docs.zerosignal.ai/for-users/privacy.",
+          "missing": "Not applicable to standard nodes.",
+          "limitation": "architecture",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        },
+        "updates": {
+          "state": "na",
+          "reason": "No accepted code identity exists to update on this route.",
+          "label": "No code identity",
+          "evidence": "Standard nodes publish no measurement.",
+          "missing": "Not applicable.",
+          "limitation": "architecture",
+          "issue_urls": [
+            "https://github.com/amiller/awesome-private-inference/issues/30"
+          ]
+        }
+      },
+      "reviewer": "TxnLab (the submitter, which makes ZeroSignal) source review; not independent",
+      "assessed": false
     }
   ]
 }

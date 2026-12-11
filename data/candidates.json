@@ -50,6 +50,13 @@
       "reason": "Determine which attestation and release facts external relying parties can inspect before attempting a route verdict.",
       "public_sources": ["https://blog.google/innovation-and-ai/products/google-private-ai-compute/"],
       "next_review": "2026-11-03"
+    },
+    {
+      "id": "zerosignal", "name": "ZeroSignal", "category": "open operator network, crypto-paid", "priority": "medium", "decision": "include_as_unverified_candidate",
+      "reason": "Submitted by TxnLab, which makes ZeroSignal; needs independent review. Payer software picks a node from an Algorand escrow registry and seals each prompt to the node's ephemeral age key, sent through a relay run by a different operator. A dstack TDX node's quote binds that key, a caller nonce, the node id, its model list and its forwarding posture. On 2026-12-01, 2 of 9 registered mainnet nodes were attested, both run by TxnLab: node 1/3 forwards plaintext to api.x.ai, and node 1/4 forwarded to Tinfoil's router after appraising it (since 2026-12-11 it appraises Tinfoil's model enclaves itself and seals to them through Tinfoil's gateway). The other 7 present no hardware evidence.",
+      "public_sources": ["https://github.com/TxnLab/zerosignal/blob/e751103c1386439e3e7124d844fbc5364d66da12/SPEC.md", "https://github.com/TxnLab/zs-proxy", "https://github.com/TxnLab/zs-node", "https://docs.zerosignal.ai/for-users/privacy", "https://docs.zerosignal.ai/concepts/verifying-attestation", "https://docs.zerosignal.ai/concepts/confidential-compute"],
+      "current_blocker": "both attested nodes run zs-node releases built from public source, but only the submitter has rebuilt the measured image; this repository has no dstack-mr derivation for the nodes' dstack-0.6.5 image; node 1/3's route ends at a non-attested upstream API, and node 1/4's at Tinfoil model enclaves the node appraises but this repository does not.",
+      "next_review": "2026-12-07"
     }
   ]
 }
