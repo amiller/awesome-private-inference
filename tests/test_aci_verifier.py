@@ -42,7 +42,10 @@ configs:
         "middleware": { "tee_only_domains": ["tee.example.com"] }
       }
 """
-    assert aci._tee_only_domains(compose) == ["tee.example.com"]
+    policy = aci._tee_only_policy(compose)
+    assert policy == {"tee_only_domains": ["tee.example.com"]}
+    assert aci._is_tee_only(policy, "tee.example.com")
+    assert not aci._is_tee_only(policy, "api.example.com")
 
 
 def test_attested_serving_is_required_by_the_shape():
