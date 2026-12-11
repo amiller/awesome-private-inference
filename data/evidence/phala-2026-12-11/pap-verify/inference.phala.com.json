@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "id": "id-1",
+      "section": "9.1(1)",
+      "title": "hardware quote verifies to TEE vendor root and binds report_data (dstack tdx policy)",
+      "status": "pass",
+      "detail": "TCB status UpToDate. tdx quote verified and binds report_data. Collateral from https://pccs.phala.network"
+    },
+    {
+      "id": "id-2",
+      "section": "9.1(2)",
+      "title": "binding chain: keyset JCS -> digest -> statement for our nonce -> report_data",
+      "status": "pass",
+      "detail": "keyset digest sha256:d9abe2187d6258e4a3e45bbcf3a39684bf015c5ca45af92d0f4a6452739eb14f; statement digest for nonce \"9888f1d1e9a41ff49c206cbe01de68c6f3d0e77815f770fbe76a952a876b5fa7\" matches report_data"
+    },
+    {
+      "id": "id-3",
+      "section": "9.1(3)",
+      "title": "keyset not expired (now < not_after)",
+      "status": "pass",
+      "detail": "now 1797015219 < not_after 1799306181"
+    },
+    {
+      "id": "id-4",
+      "section": "9.1(4)",
+      "title": "source provenance connects workload to public code (dstack compose policy)",
+      "status": "pass",
+      "detail": "compose-hash=86024c7ab23ad594a0dd03dbb89868e028b048f6819f6863c03c7f15acefacc1 measured into RTMR3; repo=https://github.com/Dstack-TEE/private-ai-gateway.git commit=be2eb4164b775d6e52e8a9badb02a1a9232442bf (published, not rebuilt)"
+    },
+    {
+      "id": "id-5",
+      "section": "9.1(5)",
+      "title": "private-key custody and subject per policy",
+      "status": "pass",
+      "detail": "receipt key held under the dstack KMS chain; measured app-id 0x89c51ab856bee41efe78c40309a4deb277a02a0f accepted"
+    },
+    {
+      "id": "id-6",
+      "section": "9.1(6)",
+      "title": "the channel actually used is bound to the attested keyset (TLS SPKI or E2EE key)",
+      "status": "pass",
+      "detail": "observed SPKI 506c4c558fb9e1c9555c773777838196f04ccdaab012709306eddeee85e17775 for https://inference.phala.com is an attested entry clients pin"
+    }
+  ],
+  "verdict": {
+    "verified": true,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "workload_keyset_digest": "sha256:d9abe2187d6258e4a3e45bbcf3a39684bf015c5ca45af92d0f4a6452739eb14f"
+  }
+}

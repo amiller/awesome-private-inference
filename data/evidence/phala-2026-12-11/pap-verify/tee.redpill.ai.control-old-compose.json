@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "id": "id-1",
+      "section": "9.1(1)",
+      "title": "hardware quote verifies to TEE vendor root and binds report_data (dstack tdx policy)",
+      "status": "pass",
+      "detail": "TCB status UpToDate. tdx quote verified and binds report_data. Collateral from https://pccs.phala.network"
+    },
+    {
+      "id": "id-2",
+      "section": "9.1(2)",
+      "title": "binding chain: keyset JCS -> digest -> statement for our nonce -> report_data",
+      "status": "pass",
+      "detail": "keyset digest sha256:d9abe2187d6258e4a3e45bbcf3a39684bf015c5ca45af92d0f4a6452739eb14f; statement digest for nonce \"2d1092c3b4ee25befdf040bd46491a6e790836bf1675133c06d27e15ec7fe644\" matches report_data"
+    },
+    {
+      "id": "id-3",
+      "section": "9.1(3)",
+      "title": "keyset not expired (now < not_after)",
+      "status": "pass",
+      "detail": "now 1797015229 < not_after 1799306181"
+    },
+    {
+      "id": "id-4",
+      "section": "9.1(4)",
+      "title": "source provenance connects workload to public code (dstack compose policy)",
+      "status": "fail",
+      "detail": "measured compose-hash=86024c7ab23ad594a0dd03dbb89868e028b048f6819f6863c03c7f15acefacc1 is not in the accepted list"
+    },
+    {
+      "id": "id-5",
+      "section": "9.1(5)",
+      "title": "private-key custody and subject per policy",
+      "status": "pass",
+      "detail": "receipt key held under the dstack KMS chain; measured app-id 0x89c51ab856bee41efe78c40309a4deb277a02a0f accepted"
+    },
+    {
+      "id": "id-6",
+      "section": "9.1(6)",
+      "title": "the channel actually used is bound to the attested keyset (TLS SPKI or E2EE key)",
+      "status": "pass",
+      "detail": "observed SPKI dd7451eed78f36e8e230047e0e1e91955810f802fea052996fa83add370a00ce for https://tee.redpill.ai is an attested entry clients pin"
+    }
+  ],
+  "verdict": {
+    "verified": false,
+    "passed": 5,
+    "failed": 1,
+    "skipped": 0,
+    "workload_keyset_digest": "sha256:d9abe2187d6258e4a3e45bbcf3a39684bf015c5ca45af92d0f4a6452739eb14f"
+  }
+}

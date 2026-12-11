@@ -1,0 +1,12 @@
+# ovisocr3 weights manifest, end to end, 2026-12-11 ~19:30 UTC
+# session 555076a6e2940d9bc40248b3986e836a622dda99a48f0cb2367f239f52ed176f https://ovisocr3.usw10-61.phala.com (GET https://tee.redpill.ai/v1/aci/sessions/<id>)
+identity {"app_id": "12af0aa4f9c0a4ec8564cdbca7479cbf04c5ea97", "app_name": "", "compose_hash": "74a670b5fdc7916fcaa459d0797569e12997d6469761fe96fe7e16240b382ed8", "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "instance_id": "2348ea19bb5e08f6b28fcff36c3a6528520231d4", "os_image_hash": "e6cd2f2dad00b90830f6e4b647d98056e580590adbf70b3449830c6e69de7ca5"}
+checks (this repo's probes/phala_machines.check: evidence digest, sha256(app_compose), event log replayed to the quote) {"app_compose_hashes_to_compose_hash": true, "digest_matches_list": true, "digest_matches_session": true, "event_log_app_id_matches": true, "event_log_compose_hash_matches": true, "event_log_replays_to_quote": true}
+measured app_compose byte-identical to release qwen4-35b-a3b-cohost/2026-12-09 app-compose.12af0aa4….json: True
+sha256(release weights.ovisocr3.sha256): 9d4b5bcee22086e4638d6871d627078d98967f1bad0836bcfa0941e37a8ffa64
+measured compose config 'weights-ovisocr3': equals release manifest: True; same entry set: True; entries: 37
+gateway session claim model_weights_provenance: {"status": "unknown"}
+# the full evidence (474,884 bytes) is GET https://tee.redpill.ai/v1/aci/sessions/555076a6e2940d9bc40248b3986e836a622dda99a48f0cb2367f239f52ed176f; probes/phala_machines.py archives this machine (app 12af0aa4…) daily
+measured service vllm-ovisocr3 image vllm/vllm-openai:v0.34.0@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+measured config weights-check (check.sh) sha256 64c7582c0747962d36f08fa65dc62a4e93324ac6a3987c5a5f2520c374494304
+measured service vllm-ovisocr3 entrypoint ["sh", "-ec", "sh /etc/weights/check.sh /etc/weights/ovisocr3.sha256 /hub/models--ATH-MaaS--OvisOCR3/snapshots/5b252386ba615bd464a5a26597560eaba87dae5c && exec vllm serve \"$$@\"", "vllm-ovisocr3"]
