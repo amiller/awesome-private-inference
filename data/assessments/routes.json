@@ -3463,7 +3463,7 @@
       "id": "zerosignal-attested",
       "label": "Attested node → xAI",
       "architecture": "Intel TDX (dstack) → named API",
-      "reviewed_at": "2026-12-04",
+      "reviewed_at": "2026-12-11",
       "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
       "sources": [
         "providers/zerosignal.md",
@@ -3471,6 +3471,7 @@
         "tests/test_zerosignal.py",
         "tests/fixtures/zerosignal/attestation-1-3-20261130T231211Z.json",
         "tests/fixtures/zerosignal/attestation-1-3-20261202T054505Z.json",
+        "tests/fixtures/zerosignal/attestation-1-3-20261211T061634Z.json",
         "data/routes.json"
       ],
       "axes": {
@@ -3512,7 +3513,7 @@
           "state": "partial",
           "reason": "The measured compose names a zs-node release image by digest. Since 2026-12-02 those releases are built from public source (TxnLab/zs-node, FSL-1.1-ALv2) by a release workflow designed to rebuild byte for byte, and the submitter's rebuild of each captured release reproduced its digest. This repository has not repeated them, and the adapter does not check them.",
           "label": "Our rebuild proof to do",
-          "evidence": "tests/test_zerosignal.py: the 2026-12-02 and 2026-12-04 captures of node 1/3 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355) and @sha256:9d388f61… (v0.39.0, 55bd67cc), the indexes the release workflow pushed. The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The 2026-11-30 capture's image, f5de8598…, was built before the source was published. The protocol, both payer SDKs, zs-proxy and zs-node are public.",
+          "evidence": "tests/test_zerosignal.py: the 2026-12-02, 2026-12-04 and 2026-12-11 captures of node 1/3 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355), @sha256:9d388f61… (v0.39.0, 55bd67cc) and @sha256:361b764c… (v0.42.0, 4ccd9617), the indexes the release workflow pushed. The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 and v0.42.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The 2026-11-30 capture's image, f5de8598…, was built before the source was published. The protocol, both payer SDKs, zs-proxy and zs-node are public.",
           "missing": "Rebuild the measured release independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
           "limitation": "evidence",
           "issue_urls": [
@@ -3559,8 +3560,8 @@
     {
       "id": "zerosignal-attested-tinfoil",
       "label": "Attested node → Tinfoil",
-      "architecture": "Intel TDX (dstack) → Tinfoil router → Tinfoil model enclave",
-      "reviewed_at": "2026-12-04",
+      "architecture": "Intel TDX (dstack) → Tinfoil gateway (ciphertext) → Tinfoil model enclave",
+      "reviewed_at": "2026-12-11",
       "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
       "sources": [
         "providers/zerosignal.md",
@@ -3568,15 +3569,16 @@
         "tests/test_zerosignal.py",
         "tests/fixtures/zerosignal/attestation-1-4-20261201T215633Z.json",
         "tests/fixtures/zerosignal/attestation-1-4-20261202T054508Z.json",
+        "tests/fixtures/zerosignal/attestation-1-4-20261211T061634Z.json",
         "data/routes.json"
       ],
       "axes": {
         "hardware": {
           "state": "partial",
-          "reason": "The submitter's 2026-12-01 capture of mainnet node 1/4 replays green for the quote, TCB and debug checks, on the same dstack-0.6.5 image as node 1/3, which has no derivation here. Tinfoil's router is appraised by this repository's tinfoil-router adapter (see downstream); its model enclaves and GPUs are appraised by the router, not here.",
+          "reason": "The submitter's captures of mainnet node 1/4 replay green for the quote, TCB and debug checks, on the same dstack-0.6.5 image as node 1/3, which has no derivation here. Since 2026-12-11 the node appraises Tinfoil's model enclaves itself (see downstream); this repository does not appraise them, and its SEV-SNP parser does not accept the Turin reports three of them return.",
           "label": "No 0.6.5 derivation",
-          "evidence": "tests/test_zerosignal.py replays the retained bundle with Intel collateral mocked: all four RTMRs replay, os image 4771a29e…, KMS root e8e325a4… in the measured key-provider. tee_boot_config is False on policy, as for node 1/3. Tinfoil's router runs AMD firmware below the AMD-SB-3037/3038 minimum (providers/tinfoil.md), and ZeroSignal's operator docs say the node's floor matches the router's.",
-          "missing": "Derive MRTD/RTMR0-2 for dstack-0.6.5; appraise Tinfoil's router under this repository's tinfoil-router policy in the same run.",
+          "evidence": "tests/test_zerosignal.py replays the retained bundles with Intel collateral mocked: all four RTMRs replay, os image 4771a29e…, KMS root e8e325a4… in the measured key-provider. tee_boot_config is False on policy, as for node 1/3. Of the 15 model enclaves the 2026-12-11 bundle lists, 12 returned TDX quotes and 3 SEV-SNP reports from AMD Turin with current_tcb 0x7500000007030301 (microcode 0x75, SNP 7: the floor zs-node v0.42.0 pins), which verifiers/tinfoil_sev.parse rejects as reserved bits set.",
+          "missing": "Derive MRTD/RTMR0-2 for dstack-0.6.5; appraise the model enclaves the bundle lists under this repository's policy, which needs Turin report parsing and a Turin TCB minimum.",
           "limitation": "mixed",
           "issue_urls": [
             "https://github.com/amiller/awesome-private-inference/issues/27",
@@ -3607,9 +3609,9 @@
         },
         "code": {
           "state": "partial",
-          "reason": "The measured compose names a zs-node release image by digest. Since 2026-12-02 those releases are built from public source, including the code that appraises Tinfoil's router, by a release workflow designed to rebuild byte for byte, and the submitter's rebuild of each captured release reproduced its digest. This repository has not repeated them, and the adapter does not check them. Tinfoil's router and model enclave code is public.",
+          "reason": "The measured compose names a zs-node release image by digest. Since 2026-12-02 those releases are built from public source, including the code that appraises Tinfoil's enclaves, by a release workflow designed to rebuild byte for byte, and the submitter's rebuild of each captured release reproduced its digest. This repository has not repeated them, and the adapter does not check them. Tinfoil's router and model enclave code is public.",
           "label": "Our rebuild proof to do",
-          "evidence": "tests/test_zerosignal.py: the 2026-12-02 and 2026-12-04 captures of node 1/4 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355) and @sha256:9d388f61… (v0.39.0, 55bd67cc). The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The node's Tinfoil checks are in internal/upstreamattest at 55bd67cc. The 2026-12-01 capture's image, cad1953a…, was built before the source was published.",
+          "evidence": "tests/test_zerosignal.py: the 2026-12-02, 2026-12-04 and 2026-12-11 captures of node 1/4 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355), @sha256:9d388f61… (v0.39.0, 55bd67cc) and @sha256:361b764c… (v0.42.0, 4ccd9617). The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 and v0.42.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The node's Tinfoil checks are in internal/upstreamattest at 4ccd9617. The 2026-12-01 capture's image, cad1953a…, was built before the source was published.",
           "missing": "Rebuild the measured release independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
           "limitation": "evidence",
           "issue_urls": [
@@ -3629,10 +3631,10 @@
         },
         "downstream": {
           "state": "gap",
-          "reason": "The node's bound posture says it appraised Tinfoil's router and forwards to it over TLS pinned to the router's attested key. The adapter runs this repository's tinfoil-router adapter on that router, which rejected it on TCB on 2026-12-01. The router picks the model enclave and appraises it under Tinfoil's policy, which can be looser than the node's; most model enclaves' configs are now signed by Tinfoil's config registry, under a CA Tinfoil holds, rather than by a GitHub release workflow, and the signature is logged in Sigstore's public Rekor log. The payer SDKs take the node's bound bit and do not fetch Tinfoil's evidence.",
-          "label": "Router below AMD minimum",
-          "evidence": "Retained bundle posture {plaintext_terminates: named_upstream, upstream_base_url: https://inference.tinfoil.sh/v1, upstream_attested: true}, bound by H_posture; the bundle's upstream_attestation block (tinfoil/v3, verified 2026-12-01T21:53Z) is unbound. Live runs 2026-12-01 and 2026-12-04: zerosignal.verify → upstream_appraisal {route: tinfoil-router, status: rejected, reason: TCB below AMD-published minimum, snp 0x1b < 0x1d}, backend_attested false. TxnLab/zerosignal SPEC.md at 56ce592f: the upstream_attested tier and §3e upstream_attestation. The measured compose pins the four models' enclaves (require_model_repos): on v0.38.0 by GitHub repository (tinfoilsh/confidential-*), which by 2026-12-03 the router no longer verified model enclaves against, so those pins constrained nothing it checked; on v0.39.0 (2026-12-04 capture) by config-registry project (tinfoil-inference/*), which is what the router verifies them against (zs-node docs/tee.md at 55bd67cc).",
-          "missing": "A router at or above the AMD minimum; the appraised router key bound into report_data so this appraisal and the node's can be tied; a test that the node refuses to serve when its appraisal fails.",
+          "reason": "Since 2026-12-11 the node forwards through Tinfoil's gateway (tinfoil-gateway/v1, named in the measured compose) instead of Tinfoil's router, which no longer handles prompts. The node appraises every model enclave the gateway lists for its models (hardware report, config signed by Tinfoil's config registry and logged in Rekor, runtime image, platform and containers against Tinfoil's signed releases) and seals each request body to the HPKE key of one that passed, so the gateway relays ciphertext. The bundle lists the admitted enclaves with their keyset digests, which a payer can re-fetch through the gateway with its own nonce. This repository has no adapter for the gateway or for model-enclave documents, so the node's appraisal is not repeated here, and the payer SDKs take the node's bound bit without fetching Tinfoil's evidence. Three of the fifteen admitted enclaves run on AMD Turin at zs-node's floor, below AMD's newest fixes.",
+          "label": "Model enclaves not appraised here",
+          "evidence": "2026-12-11 bundle: posture {plaintext_terminates: named_upstream, upstream_base_url: https://inference-gateway.tinfoil.sh/v1, upstream_attested: true}, bound by H_posture; the measured compose names protocol tinfoil-gateway/v1 and the four config-registry projects (tinfoil-inference/*). Its upstream_attestation block (unbound) lists 15 enclaves of the four models, and its keyset_digest recomputes from them as SPEC § 3e defines (tests/test_zerosignal.py). zerosignal.verify on 2026-12-11 → upstream_appraisal {host: inference-gateway.tinfoil.sh, status: not_checked}. TxnLab/zerosignal SPEC.md at e751103c: upstream_attested and § 3e upstream_attestation, enclaves. zs-node docs/tee.md at 4ccd9617: what the node checks per enclave. Before 2026-12-11 the node forwarded to Tinfoil's router, which this repository's tinfoil-router adapter rejected on TCB on 2026-12-01 and 2026-12-04 (snp 0x1b < 0x1d).",
+          "missing": "An adapter that appraises the enclaves a gateway bundle lists, re-fetched through the gateway with this repository's nonce; the enclave set or its digest bound into report_data, so that list is tied to the node's quote; a test that the node refuses an enclave its policy does not admit.",
           "limitation": "mixed",
           "issue_urls": [
             "https://github.com/amiller/awesome-private-inference/issues/30"
@@ -3640,10 +3642,10 @@
         },
         "updates": {
           "state": "partial",
-          "reason": "TxnLab alone authorizes which zs-node releases payers accept. Which router releases the node accepts follows Tinfoil's Sigstore-logged releases, with Sigstore's keys pinned in the zs-node release.",
+          "reason": "TxnLab alone authorizes which zs-node releases payers accept. Which model enclaves the node accepts follows Tinfoil: configs endorsed by Tinfoil's config registry under a key the zs-node release pins, and runtime images and containers from Tinfoil's Sigstore-logged releases, with Sigstore's keys pinned in the zs-node release.",
           "label": "Two release authorities",
-          "evidence": "Source-inspected at TxnLab/zerosignal 56ce592f: SPEC.md §3e. ZeroSignal's operator docs describe the node's Sigstore pin. Not exercised by this repository's adapter.",
-          "missing": "Test the SDK's refusal of an unlisted node image, and the node's refusal of an unlogged router release.",
+          "evidence": "Source-inspected at TxnLab/zerosignal e751103c (SPEC.md § 3e) and TxnLab/zs-node 4ccd9617 (docs/tee.md). Not exercised by this repository's adapter.",
+          "missing": "Test the SDK's refusal of an unlisted node image, and the node's refusal of an unendorsed or unlogged enclave config.",
           "limitation": "mixed",
           "issue_urls": [
             "https://github.com/amiller/awesome-private-inference/issues/30"

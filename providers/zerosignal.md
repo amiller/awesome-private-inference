@@ -4,8 +4,8 @@
 route cards and assessment cells below were written by the submitter and need
 independent review. Nothing here is an observatory verdict. Evidence was
 captured on 2026-11-30 (node 1/3) and 2026-12-01 (node 1/4), and both nodes
-were captured again on 2026-12-02 (zs-node 0.38.0) and 2026-12-04 (zs-node
-0.39.0).
+were captured again on 2026-12-02 (zs-node 0.38.0), 2026-12-04 (zs-node
+0.39.0) and 2026-12-11 (zs-node 0.42.0).
 
 ## Claim
 
@@ -28,7 +28,7 @@ turns that on, which is off by default.
 | Route | Client mode | Plaintext holders |
 |---|---|---|
 | [`zerosignal-attested`](../data/routes.json) | zs-proxy with `zs.tee.require_for_models` or `X-Zs-Require-TEE`; web client with **Only use attested nodes** | The payer's client before sealing; zs-node inside the CVM; api.x.ai (node 1/3); built-in tool endpoints, only for tool types the caller lists |
-| [`zerosignal-attested-tinfoil`](../data/routes.json) | As above, with a model node 1/4 serves | The payer's client before sealing; zs-node inside the CVM; Tinfoil's router enclave; the Tinfoil model enclave it picks; built-in tool endpoints, only for tool types the caller lists |
+| [`zerosignal-attested-tinfoil`](../data/routes.json) | As above, with a model node 1/4 serves | The payer's client before sealing; zs-node inside the CVM; the Tinfoil model enclave Tinfoil's gateway picks among those the node admitted (the gateway relays ciphertext); built-in tool endpoints, only for tool types the caller lists |
 | [`zerosignal-default`](../data/routes.json) | Defaults | The payer's client; the selected node and its operator; any hosted provider that node forwards to |
 
 Which attested route a request takes depends on the model: attested-only routing
@@ -58,6 +58,12 @@ unauthenticated:
   workflow pushed. Node 1/4's config now pins Tinfoil's model enclaves by
   config-registry project (below). Same OS image, postures, model lists and
   operator inputs as on 2026-12-02.
+- 2026-12-11 (the two attested nodes only): both report zs-node
+  `0.42.0+4ccd961`, and both measured composes name
+  `ghcr.io/txnlab/zs-node@sha256:361b764c…`, the image the v0.42.0 release
+  workflow pushed. Node 1/4 now forwards through Tinfoil's gateway (below).
+  Same OS image, model lists and operator inputs as on 2026-12-04; node 1/3's
+  posture is unchanged.
 - Testnet (app 765860477), 2026-11-30: 2 registered nodes, neither reachable.
 
 Node 1/3's bound posture is `named_upstream` to `https://api.x.ai/v1` with
@@ -65,18 +71,30 @@ Node 1/3's bound posture is `named_upstream` to `https://api.x.ai/v1` with
 `grok-imagine-image-2.0` on 2026-11-30, and `grok-4.7` and
 `grok-imagine-image-2.0` on 2026-12-01.
 
-Node 1/4's bound posture is `named_upstream` to `https://inference.tinfoil.sh/v1`
-with `upstream_attested: true`: the node says it appraised Tinfoil's router (its
-front enclave) and pins its connection to it. It serves `kimi-k3-1-pro`,
-`deepseek-v4-1-flash`, `glm-5-3` and `gpt-oss-120b`, and its measured compose
-pins the Tinfoil model enclaves the router may send them to
-(`require_model_repos`). On zs-node 0.38.0 and earlier those pins were GitHub
-repositories (`tinfoilsh/confidential-*`), matched against the `repo` in the
-router's model map. By 2026-12-03 Tinfoil's router verified model enclaves
-against a config-registry `project` in that map instead, so the repository pins
-no longer constrained what it checked. From 0.39.0 (the 2026-12-04 capture) the
-node matches the project, and its config pins the four projects
-(`tinfoil-inference/*`).
+Node 1/4 serves `kimi-k3-1-pro`, `deepseek-v4-1-flash`, `glm-5-3` and
+`gpt-oss-120b` from Tinfoil, with `upstream_attested: true` in its bound
+posture, and its measured compose pins the Tinfoil model enclaves it may use
+(`require_model_repos`). Through 2026-12-04 the posture named
+`https://inference.tinfoil.sh/v1`: the node appraised Tinfoil's router (its
+front enclave), pinned its connection to it, and the router picked and
+appraised the model enclave. On zs-node 0.38.0 and earlier the pins were
+GitHub repositories (`tinfoilsh/confidential-*`), matched against the `repo`
+in the router's model map. By 2026-12-03 Tinfoil's router verified model
+enclaves against a config-registry `project` in that map instead, so the
+repository pins no longer constrained what it checked. From 0.39.0 (the
+2026-12-04 capture) the node matches the project, and its config pins the four
+projects (`tinfoil-inference/*`).
+
+On 2026-12-11 (zs-node 0.42.0) the posture names
+`https://inference-gateway.tinfoil.sh/v1` and the measured compose names
+`protocol: tinfoil-gateway/v1` with the same four projects. Under that
+protocol the node appraises every model enclave the gateway lists for its
+models and seals each request body to the HPKE key of one that passed
+(Tinfoil's Encrypted HTTP Body Protocol), so the gateway relays ciphertext and
+the router is off the path. The bundle's `upstream_attestation` block lists the
+15 enclaves it admitted, as `{model, host, keyset_digest}`; 12 returned TDX
+quotes and 3 SEV-SNP reports from AMD Turin when the submitter fetched them
+through the gateway the same day.
 
 All models on both nodes have `weights_state` 3 (unverifiable from the node).
 Both advertise the egress built-ins `zs_web_search` and `zs_web_read`. No node
@@ -91,8 +109,11 @@ observed ran a model inside its own enclave.
   the full dstack event log, the `app_compose` preimage, `posture`,
   `app_models`, the echoed nonce and Intel collateral. No API key is needed. A
   node with `upstream_attested` also returns an `upstream_attestation` block (the
-  protocol, router URL and time of its last appraisal). It is not in
-  `report_data`, so it is the node's statement, not evidence.
+  protocol, the upstream's report URL, keyset digest and time of its last
+  appraisal, and under `tinfoil-gateway/v1` the admitted enclaves). It is not in
+  `report_data`, so it is the node's statement, not evidence. Each listed
+  enclave's own document can be re-fetched with a fresh nonce at the report URL
+  with `&enclave=<host>`.
 - **Registry:** the escrow box `"n:" + be64(operator_id) + be64(node_id)` on
   any public Algorand node API.
 
@@ -129,7 +150,7 @@ That shows agreement with the provider's code, not that the design is sound.
 
 ### Result on the retained captures
 
-On both nodes, in all four captures: quote UpToDate, debug byte `0x00`, four RTMRs replay, compose
+On both nodes, in all six captures: quote UpToDate, debug byte `0x00`, four RTMRs replay, compose
 preimage hashes to the measured value, storage-encrypted `1`, registry match,
 recipient verified, nonce bound. Node 1/4's measured key provider is Phala's
 current KMS root (`e8e325a4…`). Both rows are **rejected on boot-register
@@ -146,7 +167,7 @@ Even with a derived row the verdict would be `not_checked`, never `verified`:
 - **Code.** Each node's measured compose names a zs-node release image by
   digest. Since 2026-12-02 those releases are built from public source at
   [TxnLab/zs-node](https://github.com/TxnLab/zs-node) (FSL-1.1-ALv2), including
-  node 1/4's appraisal of Tinfoil's router (`internal/upstreamattest`), by a
+  node 1/4's appraisal of Tinfoil's enclaves (`internal/upstreamattest`), by a
   release workflow designed to rebuild byte for byte. The submitter rebuilt each
   release seen in a capture and got its measured index digest; [Rebuild](#rebuild)
   says how and lists them. This repository has not repeated those rebuilds, and
@@ -158,29 +179,36 @@ Even with a derived row the verdict would be `not_checked`, never `verified`:
   which presents no attestation. The posture naming it is bound into
   `report_data`. The per-response zero-retention check is the node's own code,
   not anything xAI attests.
-- **Downstream, node 1/4.** The bound posture says the node appraised Tinfoil's
-  router and pins its connection to it. Per ZeroSignal's
-  [operator docs](https://docs.zerosignal.ai/concepts/confidential-compute), that
-  appraisal covers the router's AMD report, its Sigstore-logged release, its TLS
-  key, its model map and its prompt-cache config, at startup and on a timer, with
-  a firmware floor that matches the router's. This repository's Tinfoil
-  adapter rejects that router for TCB (SNP SPL `0x1B` below the `0x1D`
-  AMD-SB-3037/3038 minimum, checked 2026-12-01 and 2026-12-04; see [tinfoil.md](tinfoil.md)). The router then
-  picks the model enclave and appraises it under Tinfoil's policy, which
-  [SPEC.md](https://github.com/TxnLab/zerosignal/blob/56ce592f952fc50021fd89c3335e013a48fcc87f/SPEC.md)
-  says can be looser than the node's. Most model enclaves' configs are now
-  signed by Tinfoil's config registry, under a CA Tinfoil holds ("Tinfoil
-  config registry root"), rather than by a GitHub release workflow. The
-  signature is still logged in Sigstore's public Rekor log (a glm-5-3 enclave's
-  document, fetched through Tinfoil's gateway on 2026-12-04, logs it in
-  `log2025-1.rekor.sigstore.dev`), and its runtime, platform and container
-  provenance are still Sigstore-logged builds. ZeroSignal's docs say how the
-  router checks those enclaves has not been measured. The payer SDKs take the node's bound bit;
-  neither fetches Tinfoil's evidence itself. On the live path this adapter runs
-  the `tinfoil-router` adapter on the router the bound posture names, and
-  `backend_attested` carries that verdict: **False** on 2026-12-01 and
-  2026-12-04, for the TCB above. That appraisal is fetched separately; nothing in `report_data` ties the
-  node's pinned connection to the router instance it appraised.
+- **Downstream, node 1/4.** Since 2026-12-11 the node appraises Tinfoil's
+  model enclaves itself, and the measured compose names the protocol
+  (`tinfoil-gateway/v1`), so the two-party reading
+  [SPEC.md § 3e](https://github.com/TxnLab/zerosignal/blob/e751103c1386439e3e7124d844fbc5364d66da12/SPEC.md)
+  allows rests on bound evidence, not on the unsigned block. Per zs-node's
+  [`docs/tee.md`](https://github.com/TxnLab/zs-node/blob/4ccd9617417aa3b08f2c160b5716e59615309849/docs/tee.md)
+  and ZeroSignal's
+  [operator docs](https://docs.zerosignal.ai/concepts/confidential-compute#using-tinfoils-gateway),
+  at startup and on a timer the node checks, for every enclave the gateway
+  lists (up to 64 per model), with its own nonce: the TDX quote at an
+  up-to-date TCB, or the Turin SEV-SNP report at or above a pinned floor (SNP
+  7, microcode 0x75, below AMD's newest fixes); the config, endorsed by
+  Tinfoil's config registry under a key the release pins, logged in Rekor,
+  timestamped, approved within seven days, from a pinned project, and equal to
+  the quote's MRCONFIGID or the report's HOST_DATA; the runtime image,
+  platform and containers against Tinfoil's signed releases; and the HPKE key
+  the quote commits to. It seals each request to one admitted enclave, so an
+  enclave it did not admit cannot decrypt it. GPU evidence is not among the
+  node's checks; the enclaves check their GPUs at boot. The tests recompute
+  the block's `keyset_digest` from its enclave list as § 3e defines. This
+  repository does not appraise the enclaves: the adapter has no entry for the
+  gateway host (`upstream_appraisal` is `not_checked` and `backend_attested`
+  unknown on 2026-12-11), and `verifiers/tinfoil_sev.parse` rejects the Turin
+  reports' TCB layout. The enclave list is outside `report_data`, and the
+  per-request sealing is observable only by the node. The payer SDKs take the
+  node's bound bit; neither fetches Tinfoil's evidence itself. Before
+  2026-12-11 the node forwarded to Tinfoil's router, which this repository's
+  Tinfoil adapter rejected for TCB (SNP SPL `0x1B` below the `0x1D`
+  AMD-SB-3037/3038 minimum, checked 2026-12-01 and 2026-12-04; see
+  [tinfoil.md](tinfoil.md)).
 - **Operator inputs.** `allowed_envs` carries host-supplied values
   (`NODE_LLM_OPENAI_API_KEY`, `NODE_IMAGE_LLM_OPENAI_API_KEY`,
   `ZS_MNEMONIC_URLS`) on both nodes. The measured Phala pre-launch script
@@ -202,9 +230,10 @@ Even with a derived row the verdict would be `not_checked`, never `verified`:
 
 The SDKs accept only compose skeletons, zs-node image digests, OS images and boot
 chains compiled into a TxnLab/zerosignal release (SPEC.md §3e at 7bd45fe0), so
-TxnLab alone authorizes updates. On node 1/4, which Tinfoil router releases the
-node accepts follows Tinfoil's Sigstore-logged releases, with Sigstore's keys
-pinned in the zs-node release. The web client is served from zerosignal.ai or
+TxnLab alone authorizes updates. On node 1/4, which Tinfoil model enclaves the
+node accepts follows Tinfoil: configs its config registry endorses, under a key
+pinned in the zs-node release, and runtime images and containers from its
+Sigstore-logged releases, with Sigstore's keys pinned in the zs-node release. The web client is served from zerosignal.ai or
 its IPFS copy. `zs-proxy` and zs-node are built from public source.
 
 ## Rebuild
@@ -219,7 +248,7 @@ the release a node measures, take the version from its `/v1/zs/details` and
 repeat the workflow from a fresh clone:
 
 ```bash
-TAG=v0.39.0   # the release to rebuild
+TAG=v0.42.0   # the release to rebuild
 git clone https://github.com/TxnLab/zs-node && cd zs-node && git checkout "$TAG"
 # A fresh builder on the BuildKit image the tag's workflow pins
 # (v0.38.0 and earlier pin none; see below).
@@ -264,6 +293,7 @@ Rebuilds by the submitter, each from a fresh clone and a fresh builder:
 |---|---|---|---|---|---|---|
 | v0.38.0 | `c71db355` | 2026-12-02 | `buildx-stable-1` as linux/amd64 | `sha256:6a923b79…` | `1e9c65f1…` | `b3d542d3…` |
 | v0.39.0 | `55bd67cc` | 2026-12-04 | the pinned `v0.35.1`, native arm64 | `sha256:9d388f61…` | `2d7eebbb…` | `55dc0038…` |
+| v0.42.0 | `4ccd9617` | 2026-12-11 | the pinned `v0.35.1`, native arm64 | `sha256:361b764c…` | `760b7f82…` | `0a06783b…` |
 
 ## Reproduce
 

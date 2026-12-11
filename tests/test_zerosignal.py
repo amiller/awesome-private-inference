@@ -16,6 +16,7 @@ that the design is sound; the negative controls below are this repository's.
 """
 import base64
 import copy
+import hashlib
 import json
 import pathlib
 import re
@@ -66,6 +67,8 @@ V0_38_0 = {"version": "0.38.0+c71db35",
            "index": "sha256:6a923b79998b94d64b5c3ae7e4c3578c5c7b9590383c234cc7a6525c547019f1"}
 V0_39_0 = {"version": "0.39.0+55bd67c",
            "index": "sha256:9d388f61c5781ccd23fe51db8b8fcf695e15e65e33ac0cbc157f4b09bb879352"}
+V0_42_0 = {"version": "0.42.0+4ccd961",
+           "index": "sha256:361b764ca7b7b241f6dbcffa018d1c79b64ec306fe8619dda77b47cfe86868b9"}
 RECAPTURES = [
     {"node_id": 3, "model": "grok-4.7", "base_url": BASE_URL, "release": V0_38_0,
      "captured_at": 1796190305,  # 2026-12-02T05:45:05Z
@@ -83,7 +86,16 @@ RECAPTURES = [
      "captured_at": 1796343494,  # 2026-12-04T00:18:14Z
      "files": ("attestation-1-4-20261204T001814Z.json", "details-1-4-20261204T001814Z.json",
                "registry-box-1-4-20261204.json")},
+    {"node_id": 3, "model": "grok-4.7", "base_url": BASE_URL, "release": V0_42_0,
+     "captured_at": 1796969797,  # 2026-12-11T06:16:37Z
+     "files": ("attestation-1-3-20261211T061634Z.json", "details-1-3-20261211T061634Z.json",
+               "registry-box-1-3-20261211.json")},
+    {"node_id": 4, "model": "glm-5-3", "base_url": TINFOIL["base_url"], "release": V0_42_0,
+     "captured_at": 1796969800,  # 2026-12-11T06:16:40Z
+     "files": ("attestation-1-4-20261211T061634Z.json", "details-1-4-20261211T061634Z.json",
+               "registry-box-1-4-20261211.json")},
 ]
+GATEWAY_1_4 = RECAPTURES[-1]
 # Node 1/4's Tinfoil model pins. v0.38.0 matched them against the router map's
 # GitHub `repo`; by 2026-12-03 the router verified model enclaves against a
 # config-registry `project` instead, so those names no longer constrained it.
@@ -94,6 +106,7 @@ TINFOIL_PINS = {
     "0.39.0+55bd67c": {"tinfoil-inference/deepseek-v4-1-flash", "tinfoil-inference/glm-5-3",
                        "tinfoil-inference/gpt-oss-120b", "tinfoil-inference/kimi-k3-1-pro"},
 }
+TINFOIL_PINS["0.42.0+4ccd961"] = TINFOIL_PINS["0.39.0+55bd67c"]
 
 
 def _capture(files=XAI_FILES):
@@ -297,6 +310,33 @@ def test_recaptures_bind_and_measure_the_release_image(monkeypatch, cap):
     assert out["os_image_hash"].startswith("4771a29e")
     assert out["verification_status"] == "rejected"
     assert "no pinned derivation" in out["verification_reason"]
+
+
+def test_gateway_node_measures_its_protocol_and_lists_the_enclaves_it_seals_to():
+    # From v0.42.0 node 1/4 forwards through Tinfoil's gateway and appraises each
+    # model enclave itself. The bundle's upstream_attestation block is unsigned, so
+    # the protocol counts only because the measured compose names it.
+    bundle, _, _ = _capture(GATEWAY_1_4["files"])
+    compose = json.loads(bundle["app_compose"])["docker_compose_file"]
+    assert re.search(r"upstream_attestation:\n\s+protocol: tinfoil-gateway/v1\n", compose)
+    assert 'base_url: "https://inference-gateway.tinfoil.sh/v1"' in compose
+    assert bundle["posture"]["upstream_base_url"] == "https://inference-gateway.tinfoil.sh/v1"
+    block = bundle["upstream_attestation"]
+    assert block["protocol"] == "tinfoil-gateway/v1"
+    enclaves = block["enclaves"]
+    assert len(enclaves) == 15
+    assert {e["model"] for e in enclaves} == {"deepseek-v4-1-flash", "glm-5-3", "gpt-oss-120b", "kimi-k3-1-pro"}
+    # SPEC § 3e: the block's digest is over the sorted "<model> <host> <digest>\n" lines.
+    lines = "".join(f"{e['model']} {e['host']} {e['keyset_digest']}\n"
+                    for e in sorted(enclaves, key=lambda e: (e["model"], e["host"])))
+    assert block["keyset_digest"] == "sha256:" + hashlib.sha256(lines.encode()).hexdigest()
+
+
+def test_appraise_upstream_has_no_adapter_for_the_gateway():
+    bundle, _, _ = _capture(GATEWAY_1_4["files"])
+    out = zs.appraise_upstream(bundle["posture"])
+    assert out["host"] == "inference-gateway.tinfoil.sh"
+    assert out["status"] == "not_checked" and out["backend_attested"] is None
 
 
 @pytest.mark.parametrize("status,hw,expected", [
