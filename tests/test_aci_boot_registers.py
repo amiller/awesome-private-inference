@@ -194,38 +194,53 @@ def test_every_host_is_tee_only_unless_allowed():
     assert aci._is_tee_only(aci._tee_only_policy(unset), "api.redpill.ai")
 
 
-PHALA_0_5_15 = pathlib.Path("data/evidence/phala-2026-12-11")
+# Phala's proposed dstack-0.5.15 entry (data/evidence/phala-2026-12-11/dstack-mr-0.5.15/),
+# checked against a capture this repository retained on 2026-12-08 (api.redpill.ai,
+# dstack-0.5.15, compose e9d893dc). The capture withholds the compose preimage; the
+# fixture is the app_compose.json of release gateway-stable-2026-12-02-2, whose
+# SHA-256 is the capture's app_compose_sha256. The entry is not in the policy file.
+CAPTURE_0_5_15 = pathlib.Path("data/observations/evidence/sha256/"
+                              "274f5f6098aeff5cd0e3d5c7eba9c17f420540ff1a7fe40c2a1e63c9ae003d4f.json")
+COMPOSE_0_5_15 = pathlib.Path(__file__).parent / "fixtures" / "gateway-stable-2026-12-02-2.app_compose.json"
+PROPOSED_0_5_15 = pathlib.Path("data/evidence/phala-2026-12-11/dstack-mr-0.5.15/proposed-entry.json")
 
 
-def test_policy_pins_the_dstack_0_5_15_derivation():
-    derived = json.loads((PHALA_0_5_15 / "dstack-mr-0.5.15" / "derived-gateway-shape.json").read_text())
-    single = json.loads((PHALA_0_5_15 / "dstack-mr-0.5.15" / "dstack-mr-cli-two-pass-false.json").read_text())
-    entry = _entry("4597735f")
-    assert entry["mrtd_two_pass"] == derived["mrtd"] and entry["mrtd_single_pass"] == single["mrtd"]
-    assert (derived["mrtd"], derived["rtmr0"]) in {(s["mrtd"], s["rtmr0"]) for s in entry["vm_shapes"]}
-    assert (derived["rtmr1"], derived["rtmr2"]) == (entry["rtmr1"], entry["rtmr2"])
+def _capture_0_5_15():
+    evidence = _retained_evidence(CAPTURE_0_5_15)
+    compose = COMPOSE_0_5_15.read_text()
+    assert hashlib.sha256(compose.encode()).hexdigest() == evidence["app_compose_sha256"]
+    return {**evidence, "app_compose": compose}
 
 
-def _gateway_0_5_15_quote():
-    evidence = json.loads((PHALA_0_5_15 / "attestation" / "tee.redpill.ai.json").read_text())
-    evidence = evidence["attestation"]["evidence"]
-    return evidence["quote"], json.loads(evidence["vm_config"])["os_image_hash"]
+def _with_proposed_entry(monkeypatch):
+    policy = dstack_boot_registers._policy()
+    entry = json.loads(PROPOSED_0_5_15.read_text())
+    monkeypatch.setattr(dstack_boot_registers, "_policy", lambda: {
+        "revision": "proposed", "entries": {**policy["entries"], entry["os_image_hash"]: entry}})
 
 
-def test_dstack_0_5_15_gateway_quote_passes_boot_registers():
-    from verifiers import dstack_tdx
-    quote, os_hash = _gateway_0_5_15_quote()
-    result = dstack_boot_registers.check_boot_registers(os_hash, dstack_tdx.parse_quote(quote))
-    assert (result["boot_config"], result["hardware_config"]) == (True, True)
+def test_retained_0_5_15_capture_is_rejected_by_the_current_policy(monkeypatch):
+    report = _replay(monkeypatch, evidence=_capture_0_5_15(), host="api.redpill.ai", archive_prod=True)
+    assert report.details["verification_status"] == "rejected"
+    assert "no pinned derivation" in report.details["verification_reason"]
+
+
+def test_proposed_0_5_15_entry_accepts_the_retained_capture(monkeypatch):
+    _with_proposed_entry(monkeypatch)
+    report = _replay(monkeypatch, evidence=_capture_0_5_15(), host="api.redpill.ai", archive_prod=True)
+    assert report.details["verification_status"] == "verified"
+    assert (report.scorecard.tee_boot_config, report.scorecard.tee_hardware_config) == (True, True)
 
 
 @pytest.mark.parametrize("register", list(OFFSETS))
-def test_dstack_0_5_15_tampered_register_is_rejected(register):
-    from verifiers import dstack_tdx
-    quote, os_hash = _gateway_0_5_15_quote()
-    raw = bytearray(bytes.fromhex(quote))
+def test_proposed_0_5_15_entry_rejects_each_tampered_register(monkeypatch, register):
+    _with_proposed_entry(monkeypatch)
+    evidence = _capture_0_5_15()
+    raw = bytearray(bytes.fromhex(evidence["quote"]))
     raw[OFFSETS[register]] ^= 0x01
-    result = dstack_boot_registers.check_boot_registers(os_hash, dstack_tdx.parse_quote(raw.hex()))
-    assert (result["boot_config"], result["hardware_config"]) == {
+    report = _replay(monkeypatch, evidence={**evidence, "quote": raw.hex()},
+                     host="api.redpill.ai", archive_prod=True)
+    assert report.details["verification_status"] == "rejected"
+    assert (report.scorecard.tee_boot_config, report.scorecard.tee_hardware_config) == {
         "mrtd": (False, False), "rtmr0": (True, False),
         "rtmr1": (False, True), "rtmr2": (False, True)}[register]

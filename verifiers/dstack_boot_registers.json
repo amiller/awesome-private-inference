@@ -1,6 +1,6 @@
 {
   "schema": "dstack-boot-registers/1",
-  "policy_revision": "2026-12-11.1",
+  "policy_revision": "2026-11-15.1",
   "provenance": {
     "derived_at": "2026-11-05",
     "tool": "dstack-mr 0.6.3 (dstack-TEE/dstack commit d7e15dc, branch next), Machine::measure() — the full-image TDX path dstack's own verifier uses (dstack/verifier/src/verification.rs::compute_measurements)",
@@ -62,24 +62,6 @@
         }
       ],
       "observed_roles": "Venice aci/1 gateway workload"
-    },
-    {
-      "os_image_hash": "4597735f1a38ad8ec9f781356b88737fc052062deb7c9aaa4be89bf1b35643ca",
-      "os_image": "dstack-0.5.15 (ee82bd6a…)",
-      "mrtd_two_pass": "20038376b145055508e1a8538a864857e8180f989ea8aac4954d432c494872aa48e6946b381fe6bb28d8b9e703ed65d3",
-      "mrtd_single_pass": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
-      "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
-      "rtmr2": "255b32bf5ea23ac7f1d2b94926a500abb532d6f640d26dd5c07eff7011bac2f271420a433a4c0041cad889009296ffae",
-      "vm_shapes": [
-        {
-          "shape": {"cpu_count": 16, "memory_size": 34359738368, "qemu_version": "8.2.2", "num_gpus": 0, "hugepages": false, "hotplug_off": false, "num_nvswitches": 0, "host_share_mode": "9p", "pci_hole64_size": 0, "ovmf_variant": "pre202505"},
-          "mrtd": "20038376b145055508e1a8538a864857e8180f989ea8aac4954d432c494872aa48e6946b381fe6bb28d8b9e703ed65d3",
-          "rtmr0": "d6118f0eeb30e9d9178d2b9106dddd002d979b6fa79bdec415051afae2021384c29a32d2f6454fa369617598378ffb5e",
-          "derived": "dstack-mr from Dstack-TEE/dstack v0.5.15 on the published dstack-0.5.15.tar.gz, with the gateway's served vm_config; see data/evidence/phala-2026-12-11/dstack-mr-0.5.15/"
-        }
-      ],
-      "proposed_by": "Phala, the operator of this gateway, 2026-12-11. Derivation and outputs in data/evidence/phala-2026-12-11/dstack-mr-0.5.15/; the maintainer's own derivation and review decide acceptance.",
-      "observed_roles": "redpill ACI gateway (stable and rapid channels)"
     }
   ]
 }

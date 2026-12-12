@@ -1,92 +1,101 @@
 # dstack-0.5.15 boot registers, derived by Phala on 2026-12-11
 
-This derivation backs the proposed `4597735f…` entry in
-`verifiers/dstack_boot_registers.json`. It follows the method in
-`research/dstack-mr-derivation-2026-11-05/` and the dstack-0.5.15 recipe in
-teep (`13rac1/teep` commit `e8eb30d`, `docs/measurement_allowlists.md`). Phala
-operates the gateway being measured, so the maintainer's own derivation should
-decide acceptance.
+This repository's daily adapter rejects the RedPill/Phala gateway because
+`verifiers/dstack_boot_registers.json` has no entry for the gateway's OS image
+`4597735f…` (dstack-0.5.15). `proposed-entry.json` is the entry we propose, in
+that file's format. This pull request does not add it to the policy, so merging
+the pull request does not change what the adapter accepts. Adding it is the
+maintainer's decision.
 
 ## Inputs
 
-- **Image:** `dstack-0.5.15.tar.gz` from `Dstack-TEE/meta-dstack` release `v0.5.15`
-  (GitHub asset digest and local `sha256`
-  `6f74f48f6d7aaf6fd17b952cd556f6709a70a5eb5c36086e3478b9bafa723a52`).
-  - `sha256(sha256sum.txt)` = `4597735f1a38ad8ec9f781356b88737fc052062deb7c9aaa4be89bf1b35643ca`,
-    the `os-image-hash` the gateways log in RTMR3.
-  - `sha256sum -c` passes for `ovmf.fd`, `bzImage`, `initramfs.cpio.gz` and
-    `metadata.json`.
-  - `metadata.json`: version 0.5.15, `is_dev: false`, `ovmf_variant: pre202505`,
-    `git_revision` `ee82bd6a…`.
-  - Its `ovmf.fd` is byte-identical to the one in `mr_4597735f….tar.gz` on
-    download.dstack.org.
-- **Tool:** `dstack-mr` from `Dstack-TEE/dstack` tag `v0.5.15`
-  (`95f2351ad6cb9419569c7f59ffac02b7e6d2cbc5`), used two ways:
-  - The `dstack-mr measure` CLI.
-  - `harness/main.rs`, which calls `Machine::builder()` with the same inputs as
-    v0.5.15's verifier (`verifier/src/verification.rs`,
-    `compute_measurement_details`).
-
-  The CLI does not take `host_share_mode`, which RTMR0 depends on. The harness
-  takes it from `vm_config`, so RTMR0 comes from the harness.
-- **ACPI tables:** RTMR0 needs `dstack-acpi-tables`, dstack's patched QEMU.
-  `harness/dstack-acpi-tables.sh` runs it from
-  `dstacktee/dstack-verifier@sha256:06a20b777e59196c7f54b0cd02ffe567df6d05ae39a0b2fea9cb0642fb23c1fd`
-  (tag `0.5.11`). That image's builder uses the same `QEMU_REV` (`dbcec07c`) as
-  v0.5.15's `verifier/builder/Dockerfile`.
+- **Image:** `dstack-0.5.15.tar.gz` from `Dstack-TEE/meta-dstack` release `v0.5.15`.
+  - The GitHub asset digest and the local `sha256` are both `6f74f48f6d7aaf6fd17b952cd556f6709a70a5eb5c36086e3478b9bafa723a52`.
+  - `sha256(sha256sum.txt)` is `4597735f…`, the `os-image-hash` the gateways log
+    in RTMR3.
+  - `sha256sum -c` passes for `ovmf.fd`, `bzImage`, `initramfs.cpio.gz` and `metadata.json`.
+  - `metadata.json` reports version 0.5.15, `is_dev: false` and `ovmf_variant: pre202505`.
 - **VM shape:** `vm_config-tee.redpill.ai.json`, the `vm_config` served with the
-  2026-12-11 tee.redpill.ai attestation in `../attestation/`. It specifies
-  16 vCPU, 32 GiB, QEMU 8.2.2, no GPUs, no NVSwitches, hotplug on, 9p,
-  `pci_hole64_size` 0 and OVMF `pre202505`. The rapid gateway serves the same
-  shape. As in the existing entries, the served `vm_config` is derivation
-  input. The quote's RTMR0 is what authenticates it.
-
-## Commands
-
-```sh
-git clone https://github.com/Dstack-TEE/dstack && cd dstack && git checkout v0.5.15
-cargo build --release -p dstack-mr-cli
-gh release download v0.5.15 -R Dstack-TEE/meta-dstack -p dstack-0.5.15.tar.gz
-tar -xzf dstack-0.5.15.tar.gz
-(cd dstack-0.5.15 && sha256sum -c sha256sum.txt) && sha256sum dstack-0.5.15/sha256sum.txt
-# dstack-acpi-tables on PATH (harness/dstack-acpi-tables.sh)
-dstack-mr measure --cpu 16 --memory 34359738368 --qemu-version 8.2.2 --pci-hole64-size 0 \
-  --num-gpus 0 --num-nvswitches 0 --hotplug-off false --two-pass-add-pages true  --json dstack-0.5.15/metadata.json
-dstack-mr measure ... --two-pass-add-pages false --json dstack-0.5.15/metadata.json
-# harness: Cargo path dependencies on the v0.5.15 checkout
-harness dstack-0.5.15 vm_config-tee.redpill.ai.json
-```
+  2026-12-11 tee.redpill.ai attestation. It specifies 16 vCPU, 32 GiB, QEMU 8.2.2,
+  no GPUs, hotplug on, 9p and `pci_hole64_size` 0. The rapid gateway serves the
+  same shape. `vm_config-qemu-9.1.0-variant.json` changes only the QEMU version,
+  to obtain the single-pass MRTD.
 
 ## Results
 
-| Register | Derived | Live quotes 2026-12-11 (5 hosts) | `gateway-stable-2026-12-07` `measurements.json` |
+Two independent tools give the same values:
+
+| Register | This repository's harness (dstack-mr 0.6.3 at `d7e15dc`) | dstack-mr from dstack `v0.5.15` | Live quotes (5 hosts) and `gateway-stable-2026-12-07` `measurements.json` |
 |---|---|---|---|
-| MRTD, two-pass (QEMU 8.x) | `20038376…` (CLI and harness) | equal | equal |
-| MRTD, single-pass (QEMU 9.x) | `e107136c…` (CLI with `--two-pass-add-pages false`; harness with `qemu_version` 9.1.0) | n/a (gateways run QEMU 8.2.2) | n/a |
-| RTMR0, gateway shape | `d6118f0e…` (harness) | equal | equal |
-| RTMR1 | `786417fa…` (CLI and harness) | equal | equal |
-| RTMR2 | `255b32bf…` (CLI and harness) | equal | equal |
+| MRTD, two-pass (QEMU 8.x) | `20038376…` | `20038376…` | equal |
+| MRTD, single-pass (QEMU 9.x) | `e107136c…` | `e107136c…` | n/a |
+| RTMR0, gateway shape | `d6118f0e…` | `d6118f0e…` (harness; the CLI gives `31252b76…` because it has no `host_share_mode` input) | equal |
+| RTMR1 | `786417fa…` | `786417fa…` | equal |
+| RTMR2 | `255b32bf…` | `255b32bf…` | equal |
 
-The CLI's RTMR0, `31252b76…`, does not match the quote, because the CLI omits
-`host_share_mode: 9p`. The proposed entry does not use it.
+- **This repository's harness:** `research/dstack-mr-derivation-2026-11-05`,
+  unchanged except for the dependency paths. It needs no container.
+  Outputs: `repo-harness-d7e15dc-*.json`.
+- **The dstack v0.5.15 run:** follows the dstack-0.5.15 recipe in
+  [13rac1/teep#271](https://github.com/13rac1/teep/pull/271)
+  (`docs/measurement_allowlists.md` at `e8eb30d`). That pull request is
+  Phala's own and is still open. Outputs: `v0.5.15-*.json`.
+- **Independent check in teep:** teep's `main` branch (`3f3f951a`) already
+  lists the single-pass MRTD `e107136c…` for dstack-nvidia-0.5.15
+  (`internal/attestation/dstack_defaults.go`).
+- **RTMR0** `d6118f0e…` equals the RTMR0 already in the policy for the same
+  shape under dstack 0.5.12.
 
-RTMR0 `d6118f0e…` equals the RTMR0 already pinned for the same shape under
-dstack 0.5.12. RTMR0 depends on the VM shape and ACPI tables, not on the kernel
-or initrd.
+## Reproduce
 
-Outputs:
-- `derived-gateway-shape.json` and `derived-qemu-9.1.0-variant.json` (harness).
-- `dstack-mr-cli-two-pass-true.json` and `dstack-mr-cli-two-pass-false.json` (CLI).
+Use absolute paths: dstack-mr passes the firmware path to QEMU.
 
-## Adapter check
+```sh
+gh release download v0.5.15 -R Dstack-TEE/meta-dstack -p dstack-0.5.15.tar.gz
+echo "6f74f48f6d7aaf6fd17b952cd556f6709a70a5eb5c36086e3478b9bafa723a52  dstack-0.5.15.tar.gz" | sha256sum -c
+tar -xzf dstack-0.5.15.tar.gz && (cd dstack-0.5.15 && sha256sum -c sha256sum.txt) && sha256sum dstack-0.5.15/sha256sum.txt
+IMG=$PWD/dstack-0.5.15 EV=<this repository>/data/evidence/phala-2026-12-11/dstack-mr-0.5.15
 
-`verifiers.aci.verify` was called directly against the live hosts (nothing was
-written to `data/observations`).
+# 1. This repository's harness, dstack-mr 0.6.3 at d7e15dc (no container)
+git clone https://github.com/Dstack-TEE/dstack dstack && git -C dstack checkout d7e15dc
+mkdir -p repo-harness/src && cp <this repository>/research/dstack-mr-derivation-2026-11-05/main.rs repo-harness/src/
+sed "s#/data/amiller/api-lanes/cache/#$PWD/#" <this repository>/research/dstack-mr-derivation-2026-11-05/Cargo.toml > repo-harness/Cargo.toml
+(cd repo-harness && cargo build --release)
+repo-harness/target/release/glm-mr-harness "$IMG" $EV/vm_config-tee.redpill.ai.json
+repo-harness/target/release/glm-mr-harness "$IMG" $EV/vm_config-qemu-9.1.0-variant.json
 
-- **Before the entry** (2026-12-11T20:01Z, tee.redpill.ai): `rejected`,
-  `os image 4597735f… has no pinned derivation`.
-- **After the entry** (20:01Z, all three stable hosts): `verified`, with
-  `tee_boot_config` and `tee_hardware_config` true, policy `2026-12-11.1`.
+# 2. dstack v0.5.15; its RTMR0 path runs dstack-acpi-tables, provided by harness/dstack-acpi-tables (Docker)
+git clone --depth 1 --branch v0.5.15 https://github.com/Dstack-TEE/dstack dstack-v0.5.15
+(cd dstack-v0.5.15 && cargo build --release -p dstack-mr-cli)
+cp -r $EV/harness harness && (cd harness && cargo build --release)   # Cargo.toml expects ../dstack-v0.5.15
+export DSTACK_IMAGE_DIR=$IMG PATH=$PWD/harness:$PATH
+dstack-v0.5.15/target/release/dstack-mr measure --cpu 16 --memory 34359738368 --qemu-version 8.2.2 \
+  --pci-hole64-size 0 --num-gpus 0 --num-nvswitches 0 --hotplug-off false --two-pass-add-pages true --json "$IMG/metadata.json"
+# same with --two-pass-add-pages false for the single-pass MRTD
+harness/target/release/dstack-0-5-15-mr-harness "$IMG" $EV/vm_config-tee.redpill.ai.json
+```
 
-`tests/test_aci_boot_registers.py` adds a replay of the captured quote. It
-also has negative controls: flipping MRTD, RTMR0, RTMR1 or RTMR2 is rejected.
+Both recipes were run in a fresh directory on 2026-12-11.
+
+- **`harness/src/main.rs`** passes the same `Machine::builder()` inputs as
+  `compute_measurement_details` in v0.5.15's verifier.
+- **`harness/dstack-acpi-tables`** runs dstack's patched QEMU from
+  `dstacktee/dstack-verifier@sha256:06a20b77…` (tag 0.5.11). That image is
+  built with the same `QEMU_REV` (`dbcec07c`) as v0.5.15's verifier.
+
+## Checks against the adapter
+
+`tests/test_aci_boot_registers.py` replays capture `274f5f60…`, which this
+repository retained on 2026-12-08 (api.redpill.ai, dstack-0.5.15). The capture
+withholds the compose, so the test uses `gateway-stable-2026-12-02-2`'s
+`app_compose.json`, whose SHA-256 equals the capture's `app_compose_sha256`.
+
+- **Current policy:** the capture is rejected as `no pinned derivation`.
+- **With the proposed entry** (patched in for the test only): the capture is
+  verified, with boot config and hardware config both true.
+- **Negative controls:** flipping a bit in MRTD, RTMR0, RTMR1 or RTMR2 is
+  rejected.
+
+We also called `verifiers.aci.verify` against the live stable hosts on
+2026-12-11 at 20:01 UTC, with the entry temporarily added to a local copy of
+the policy. All three returned `verified`.
