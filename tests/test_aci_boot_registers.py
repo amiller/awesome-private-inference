@@ -192,3 +192,55 @@ def test_every_host_is_tee_only_unless_allowed():
     assert not aci._is_tee_only(policy, "api.redpill.ai")
     unset = yaml.safe_dump({"configs": {"gateway-config": {"content": json.dumps({"middleware": {}})}}})
     assert aci._is_tee_only(aci._tee_only_policy(unset), "api.redpill.ai")
+
+
+# Phala's proposed dstack-0.5.15 entry (data/evidence/phala-2026-12-11/dstack-mr-0.5.15/),
+# checked against a capture this repository retained on 2026-12-08 (api.redpill.ai,
+# dstack-0.5.15, compose e9d893dc). The capture withholds the compose preimage; the
+# fixture is the app_compose.json of release gateway-stable-2026-12-02-2, whose
+# SHA-256 is the capture's app_compose_sha256. The entry is not in the policy file.
+CAPTURE_0_5_15 = pathlib.Path("data/observations/evidence/sha256/"
+                              "274f5f6098aeff5cd0e3d5c7eba9c17f420540ff1a7fe40c2a1e63c9ae003d4f.json")
+COMPOSE_0_5_15 = pathlib.Path(__file__).parent / "fixtures" / "gateway-stable-2026-12-02-2.app_compose.json"
+PROPOSED_0_5_15 = pathlib.Path("data/evidence/phala-2026-12-11/dstack-mr-0.5.15/proposed-entry.json")
+
+
+def _capture_0_5_15():
+    evidence = _retained_evidence(CAPTURE_0_5_15)
+    compose = COMPOSE_0_5_15.read_text()
+    assert hashlib.sha256(compose.encode()).hexdigest() == evidence["app_compose_sha256"]
+    return {**evidence, "app_compose": compose}
+
+
+def _with_proposed_entry(monkeypatch):
+    policy = dstack_boot_registers._policy()
+    entry = json.loads(PROPOSED_0_5_15.read_text())
+    monkeypatch.setattr(dstack_boot_registers, "_policy", lambda: {
+        "revision": "proposed", "entries": {**policy["entries"], entry["os_image_hash"]: entry}})
+
+
+def test_retained_0_5_15_capture_is_rejected_by_the_current_policy(monkeypatch):
+    report = _replay(monkeypatch, evidence=_capture_0_5_15(), host="api.redpill.ai", archive_prod=True)
+    assert report.details["verification_status"] == "rejected"
+    assert "no pinned derivation" in report.details["verification_reason"]
+
+
+def test_proposed_0_5_15_entry_accepts_the_retained_capture(monkeypatch):
+    _with_proposed_entry(monkeypatch)
+    report = _replay(monkeypatch, evidence=_capture_0_5_15(), host="api.redpill.ai", archive_prod=True)
+    assert report.details["verification_status"] == "verified"
+    assert (report.scorecard.tee_boot_config, report.scorecard.tee_hardware_config) == (True, True)
+
+
+@pytest.mark.parametrize("register", list(OFFSETS))
+def test_proposed_0_5_15_entry_rejects_each_tampered_register(monkeypatch, register):
+    _with_proposed_entry(monkeypatch)
+    evidence = _capture_0_5_15()
+    raw = bytearray(bytes.fromhex(evidence["quote"]))
+    raw[OFFSETS[register]] ^= 0x01
+    report = _replay(monkeypatch, evidence={**evidence, "quote": raw.hex()},
+                     host="api.redpill.ai", archive_prod=True)
+    assert report.details["verification_status"] == "rejected"
+    assert (report.scorecard.tee_boot_config, report.scorecard.tee_hardware_config) == {
+        "mrtd": (False, False), "rtmr0": (True, False),
+        "rtmr1": (False, True), "rtmr2": (False, True)}[register]
