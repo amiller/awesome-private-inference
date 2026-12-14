@@ -1,0 +1,61 @@
+{
+  "app_compose": {
+    "allowed_envs": [
+      "CLOUDFLARE_API_TOKEN",
+      "CERTBOT_EMAIL",
+      "TOKEN"
+    ],
+    "builds_in_vm": [],
+    "compose_hash": "447f9a848562c2fde999c19bd0869e16039520225674f93cedbcddd004b4fe50",
+    "dstack_envs": [],
+    "gateway_enabled": true,
+    "images": {
+      "dstack-ingress": "ghcr.io/dstack-tee/dstack-ingress:2.8@sha256:60e682449534715a2f2e5b72326ca4229209c8e26c931c6f34d27e02200ac086",
+      "haproxy": "haproxy:3.4.9-alpine@sha256:ffa84b4c5b27c1d120340a90d2c1f4aa67c0fe4751903863d7253ef6249d4947",
+      "prepare-weights-minilm": "ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1@sha256:65757d88b73e0a897d63716e4069116e90789b3dd7524dab420133f175e3718f",
+      "tei-embedding": "ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1@sha256:65757d88b73e0a897d63716e4069116e90789b3dd7524dab420133f175e3718f",
+      "vllm-proxy": "ghcr.io/dstack-tee/vllm-proxy:v0.2.22@sha256:01770dcca4e6bee5c386bfe875ded111a81e38052298977e783710978f116b39"
+    },
+    "images_from_env": [],
+    "images_without_digest": [],
+    "kms_enabled": true,
+    "local_key_provider_enabled": false,
+    "no_instance_id": false,
+    "privileged": [
+      "vllm-proxy"
+    ],
+    "public_logs": false,
+    "public_sysinfo": true,
+    "script_sha256": {},
+    "socket_access": {
+      "dstack-ingress": [
+        "/run/dstack.sock",
+        "/run/tappd.sock"
+      ],
+      "vllm-proxy": [
+        "/run/dstack.sock"
+      ]
+    }
+  },
+  "os_image_hash": "e6cd2f2dad00b90830f6e4b647d98056e580590adbf70b3449830c6e69de7ca5",
+  "vm_config": {
+    "cpu_count": 4,
+    "host_share_mode": "9p",
+    "hotplug_off": true,
+    "hugepages": false,
+    "image": "dstack-0.6.7",
+    "memory_size": 8589934592,
+    "num_gpus": 0,
+    "num_nvswitches": 0,
+    "os_image_hash": "e6cd2f2dad00b90830f6e4b647d98056e580590adbf70b3449830c6e69de7ca5",
+    "ovmf_variant": "pre202505",
+    "pci_hole64_size": 1125899906842624,
+    "qemu_version": "9.2.1",
+    "spec_version": 1,
+    "tdx_attestation_variant": "lite",
+    "tdx_measurement": {
+      "checksum_file": "Y2E5ZjFhYzJmZjI1MDk2ZjAzNjNmODU0NTBkYzdkYjU4YzJkYzI3MGMyNzE5OGQ3OTBjMGUzMGVhYmQwMWM4YyAgb3ZtZi5mZAo3YWEyZThhOWUwNTFmZWVjMTczYTE0Y2QxNTQzYmY3NDRiMmQxYzMzM2QxZDcyNWExZDkzODE3ZDJjY2ZkODFlICBiekltYWdlCmRjNDJiNmM4MDkzYzViNTVhODk3NmUzZjAxMTBiNDgzYjdmNjlhNDIxMjQzZjE3NjVlYTc5YzdkZTcwOGJlYjggIGluaXRyYW1mcy5jcGlvLmd6CjAwOTQ2MjU4YmExZmY3NDkyZjQwNzg1ODVhMDhhOThmNDRjYzY1OWZmNWJkOTEzMzY3NTU1NGI1MTgxNDM0MjUgIG1ldGFkYXRhLmpzb24KM2FiYzc4ZTdlM2IxOWFkZDRiY2Q3MjM2Nzg1YWJhYzAyNGU2ODAzOTgxOGI0OGQ2YmUwYzJhYzVhOGU5OWFkNyAgbWVhc3VyZW1lbnQudGR4LmNib3IKMGFiMzdlOWFhNDQwNGI0OTAxOThiMTlkYzM5YzM4YzgwYmY2YjAyOTQ2NGFjZGRjOTNkZTA5NTY5ODUxNTJiOSAgbWVhc3VyZW1lbnQuc25wLmNib3IKZmVkODdkNjY0ZTNiZWNlNTUyNGE2MDA3NDJmOWMxM2RjM2U4YzQ2NjRmMzJiMDdiY2M1Zjc1ZTNiODYxYjE4MCAgbWVhc3VyZW1lbnQuZ2NwLmNib3IKMjU4ZmNjNDE2NDAxMzE0OGIxZmExMWEzZWNiY2NjZGFmMGMzMmE2Njk0OTE5YTc0MDA1MWRmMTJlYmNmMWViNyAgbWVhc3VyZW1lbnQuYXdzLmNib3IKZWNlNDA2YTFiYjBjNDQ0YWE5OTIyYjk5YTdmNWIyZGU5ZDhkNmM1NTM5NTNjYmE4NmE1NjllMDMyYmEyMjg2NCAgbWVhc3VyZW1lbnQuYXdzLnJlcGxheS5qc29uCg==",
+      "measurement": "o2d2ZXJzaW9uBGVpbWFnZaRnY21kbGluZXkBQ2NvbnNvbGU9dHR5UzAgaW5pdD0vaW5pdCBwYW5pYz0xIG5ldC5pZm5hbWVzPTAgYmlvc2Rldm5hbWU9MCBtY2U9b2ZmIG9vcHM9cGFuaWMgcGNpPW5vZWFybHkgcmFuZG9tLnRydXN0X2NwdT15IHJhbmRvbS50cnVzdF9ib290bG9hZGVyPW4gdHNjPXJlbGlhYmxlIG5vLWt2bWNsb2NrIHN5c3RlbWQuZ3B0X2F1dG89MCBzeXN0ZW1kLmltcG9ydF9jcmVkZW50aWFscz1ubyBkc3RhY2sucm9vdGZzX2hhc2g9MGFiMmFjNDEzY2Y1MDZlZjQyZTY1ZDI2MzBjMzBjZjEwOTIxYzMzOTlkOTYyNDc0ZTZlNGVlZjNkMmZjYmUxYSBkc3RhY2sucm9vdGZzX3NpemU9NjQzMjkzMTg0c2tlcm5lbF9hdXRoZW50aWNvZGVYMDcOOqEbv5yUm4xjo1iD1oDGUl8MWpfPrThFPSz64+IAG1h1Gc1QXTQowU24cR0FhHgYa2VybmVsX2hlYWRlcl9ub3JtYWxpemVk9W1pbml0cmRfc2hhMzg0WDAEx5DDQWPzUB697vVWukLPHOgbI9t0YDgoqEGyJRUY+TFqot6wGN5ifIVJIGTEZ4dkdGR2ZqNkb3ZtZmlwcmUyMDI1MDVkbXJ0ZKJrc2luZ2xlX3Bhc3NYMIO68ASgbIP2Nx1NnhnIux6tc0unaW5W1rUicQETlKbyTv7MJ687XB2kFZTb+nBul2h0d29fcGFzc1gwKmdDJ8UCGNuogAZrNJuNVZ10ntaNzjP9ZRwYSod9CEsHqeWDdnp61doT7ZHe7CtwZnRkX2hvYkyAEAkEAAYJAgsCEBA="
+    }
+  }
+}

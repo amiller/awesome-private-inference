@@ -1,8 +1,16 @@
 """The sampled Chutes instance remains identifiable and replayable offline."""
+import pytest
 import base64
 import hashlib
 
 from verifiers import chutes
+
+
+@pytest.fixture(autouse=True)
+def _blobs_in_tmp(monkeypatch, tmp_path):
+    """verify() stores the golden set in the blob store; keep test sets out of data/blobs."""
+    from probes import blobstore
+    monkeypatch.setattr(blobstore, "BLOBS", tmp_path / "blobs")
 
 
 def _run(monkeypatch, *, change_report_data=False, quote_valid=True, truncate_quote=False):
@@ -62,7 +70,7 @@ def test_sampled_instance_and_quote_are_retained(monkeypatch):
     raw = report.details["raw_evidence"]
     assert report.signing_address == raw["instance_id"] == "instance-1"
     assert raw["quote_b64"]
-    assert raw["golden_measurements"][0]["mrtd"] == "aa" * 48
+    assert chutes.golden_rows(raw)[0]["mrtd"] == "aa" * 48
     assert raw["golden_set_sha256"] == report.details["golden_set_sha256"]
     assert "test-token" not in str(raw)
     assert report.details["verification_status"] == "not_checked"

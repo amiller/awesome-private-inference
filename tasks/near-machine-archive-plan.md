@@ -21,7 +21,7 @@ Drafted 2026-11-24 from origin/main `1876d43`.
 
 - Once per run: `GET /v1/model/list`, stored raw. Select `attestationSupported && ownedBy == "nearai"` (12 today). Exclusions are an explicit list with reasons.
 - Per model: `GET /v1/attestation/report?model=…&nonce=<fresh 32 bytes>&signing_algo=ecdsa&include_tls_fingerprint=true`. One nonce per request, recorded. A compose-manager log counts as fresh only if `report_data == sha256(canonical actions) || our nonce` (`near_deployments.appraise` already checks).
-- Direct, until 2026-12-06: enumerate endpoints and backend counts, fetch each `-iN` report with its own nonce, record the presented leaf cert and compare to `tls_cert_fingerprint`. Only Direct gives the cert→instance binding, fleet totals and `all_attestations`. Remove the stage in an explicit commit on 12-06; until then a Direct failure fails the run.
+- Direct: enumerate endpoints and backend counts, fetch each `-iN` report with its own nonce, record the presented leaf cert and compare to `tls_cert_fingerprint`. Only Direct gives the cert→instance binding, fleet totals and `all_attestations`. Kept while completions.near.ai serves it (the 12-06 removal was dropped on 2026-12-04); a Direct failure fails the run.
 - GLM fix in `verifiers/near_ai.py`: appraise every entry; group by `instance_id`; accept duplicates only if MRTD, RTMR0–3, compose hash, signing key/address, TLS fingerprint and `actions_hash` agree, else reject "instance <id> listed with conflicting identities". Record `instance_entries`. Never drop a duplicate silently.
 - Split `near_ai.verify` into `fetch_report` (raises on non-200) and `appraise_report`. The collector archives raw first, then appraises; a policy rejection is an appraisal outcome, not a collection failure.
 - Widen `_public_attestation_fields` to keep the fields in §0.5 (also helps #35/#36).
@@ -68,7 +68,7 @@ Urgent: gpu02/gpu04 logs prune after 7 days; the 11-24 manual capture covers the
 1. `verifiers/near_ai.py`: split, duplicate rule, widen fields; tests 1 and 4.
 2. `probes/catalog.py`: DeepSeek lane.
 3. `probes/near_machines.py` (~200 lines); tests 2 and 3.
-4. Direct stage, dated removal 12-06.
+4. Direct stage (dated removal dropped 2026-12-04).
 5. Workflow job; commit `near-deployments-seen.json` (Q2).
 6. `probes/health.py` findings.
 7. Backfill (`--backfill <paths>`): the 15 repo evidence files, then souk captures tagged `source: backfill:<path>@sha256`; logs without a retained quote marked unauthenticated; dates without `vm_config` listed for #36.

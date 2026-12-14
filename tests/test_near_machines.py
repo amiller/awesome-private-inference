@@ -7,7 +7,7 @@ import copy
 import hashlib
 import json
 from types import SimpleNamespace
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 from probes import blobstore
@@ -26,7 +26,7 @@ def _setup(monkeypatch, tmp_path, fetch, nonce=None):
     monkeypatch.setattr(nm, "OUT", tmp_path / "near-machines")
     monkeypatch.setattr(nm, "EVIDENCE", tmp_path / "evidence")
     monkeypatch.setattr(nm, "ROOT", tmp_path)
-    monkeypatch.setattr(nm, "DIRECT_UNTIL", date(2000, 1, 1))
+    monkeypatch.setattr(nm, "DIRECT_STAGE", False)
     monkeypatch.setattr(blobstore, "BLOBS", tmp_path / "data" / "blobs")
     monkeypatch.setattr(nm.requests, "get", lambda url, timeout: SimpleNamespace(status_code=404, content=b""))
     models = ["z-ai/glm-5.3-flash", "Qwen/Qwen3.8-27B"]
@@ -140,3 +140,25 @@ def test_a_failed_compose_file_fetch_keeps_captures_and_actions(monkeypatch, tmp
     assert any(a["bound"] for a in _actions(tmp_path, iid))
     run = json.loads(next((tmp_path / "near-machines" / "runs").glob("*.json")).read_text())
     assert f"machine_facts:{iid}" in run["failed"] and "500" in run["machine_facts"][iid]["error"]
+
+
+def test_direct_domain_without_backends_is_recorded_and_others_still_count(monkeypatch, tmp_path):
+    """NEAR listed glm-5-3-flash-long with 'no backends registered' from 1 Dec; that 404 aborted every domain."""
+    _setup(monkeypatch, tmp_path, lambda *a: _capture())
+    monkeypatch.setattr(nm, "DIRECT_STAGE", True)
+    listing = nm.get_json("models")
+    monkeypatch.setattr(nm, "get_json", lambda url, **p: {"endpoints": [{"domain": d} for d in ("a", "empty", "broken")]}
+                        if url.endswith("/endpoints") else listing)
+    answers = {"a": (200, {"domain": "a", "total": 0}),
+               "empty": (404, {"domain": "empty", "error": "no backends registered for domain"}),
+               "broken": (500, {"error": "boom"})}
+    def get(url, timeout, params=None):
+        code, body = answers[params["domain"]] if params else (404, {})
+        return SimpleNamespace(status_code=code, content=json.dumps(body).encode(), json=lambda: body,
+                               raise_for_status=lambda: None if code < 400 else (_ for _ in ()).throw(
+                                   nm.requests.HTTPError(str(code))))
+    monkeypatch.setattr(nm.requests, "get", get)
+    assert nm.main([]) == 1
+    run = json.loads(next((tmp_path / "near-machines" / "runs").glob("*.json")).read_text())
+    assert run["direct"]["empty#count"]["status"] == "no_backends"
+    assert run["failed"] == ["broken#count"]

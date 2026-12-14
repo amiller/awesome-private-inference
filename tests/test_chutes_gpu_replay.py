@@ -16,6 +16,14 @@ import pytest
 from tests.nras_capture import JWKS, pin_clock
 from verifiers import chutes, nvidia_nras
 
+
+@pytest.fixture(autouse=True)
+def _blobs_in_tmp(monkeypatch, tmp_path):
+    """verify() stores the golden set in the blob store; keep test sets out of data/blobs."""
+    from probes import blobstore
+    monkeypatch.setattr(blobstore, "BLOBS", tmp_path / "blobs")
+
+
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 CAPTURE = json.loads((FIXTURES / "chutes_capture_sample.json").read_text())
 NRAS = json.loads((FIXTURES / "nras_attest_response.json").read_text())

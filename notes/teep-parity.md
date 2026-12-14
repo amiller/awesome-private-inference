@@ -1,29 +1,7 @@
-# teep parity
-
-A living table. It compares the checks in our daily probe with the factors in [teep](https://github.com/13rac1/teep) (`internal/attestation/report.go`). Last full rebuild: 2026-11-15, against teep `6548996` and branch `refresh/2026-11-15`. The previous rebuild was 2026-11-05.
-
-## What we check that teep doesn't
-
-| Factor | near-ai | aci | chutes | tinfoil | venice | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-| NEAR cloud every instance | n/a | ✓ | n/a | n/a | n/a | Every instance appraised; instance id bound to RTMR3; shared key required; cap 8 (teep c1f253a, da6cbcf). We bind the id on single-instance models too. |
-| tls_key_binding | n/a | ✗ | n/a | ✓ | ✓ | N: #29. |
-| e2ee_usable, aci_session / receipt | ✗ | ✗ | ✗ | ✗ | ✗ | Not in the daily probe. teep captures from zed are retained instead (`data/evidence/teep-2026-11-15/`, `/data/amiller/teep-refresh-20261115/run.sh`). |
-| measured_model_weights | ✗ | ✗ | ✗ | ✗ | ✗ | teep passes this only on Tinfoil direct (dm-verity), which teep disabled on 2026-11-12. |
-| cpu_gpu_chain, cpu_id_registry | ✗ | ✗ | ✗ | ✗ | ✗ | |
-
-## Where we check something teep doesn't
-
-- On-chain compose authorization for NEAR, checked at a recorded Base block.
-- The AMD-bulletin TCB minimum for Tinfoil.
-- Tinfoil's model → repo pin sweep.
-- The Chutes golden set, fetched live (teep pins a static copy).
-- A human audit ledger.
-- Observed reference values, exported daily as `docs/reference-values.json`. teep could diff these against its allowlists, for example NEAR's 2026-11-04 OS measurements (teep #233).
-
-## Pending
-
-The daily beat appends a dated line here whenever teep changes a factor or a gap doc. Each line names the factor and our matching check, if we have one. Pending lines are folded into the table at the next rebuild.
-
-- 2026-11-30: teep `5d5b98ef` (#246, mikeperry-tor) adds reproduced `dstack-nvidia-0.5.15` (NEAR model hosts) and `dstack-0.5.12` (NearCloud/ACI gateways) MRTD/RTMR values to the compiled allowlists, moves `FactorTEEMeasurement` into the NEAR default `allow_fail` set (`d77fc468` — unlisted NEAR model measurements are now reported but no longer block requests by default), parses NVIDIA EAT per-GPU nonces and NearCloud model auxiliary fields, and updates NEAR signer policy for OpenTelemetry's keyless Fulcio signing; edits `docs/attestation_gaps/dstack_integrity.md` and `docs/attestation_gaps/aci_gateway.md`. Our matching check: daily observed os-image/compose values in `docs/reference-values.json` and the machine archives; none of our lanes evaluates teep's new default `allow_fail` policy.
-- 2026-12-02: teep `b8661aed` (#252, merged `9bcbd377`) extends the Chutes MRSEAM allowlist with TDX module versions 2.0.12, 2.0.14 and 2.0.16 (Granite Rapids, from intel/confidential-computing README at `859989ac`) for Chutes instances including the Chutes sessions of phalacloud, and edits `docs/attestation_gaps/sek8s_integrity.md` to match. Our matching check: none — our Chutes adapter checks golden attestation sets and per-GPU appraisal, not MRSEAM module versions.
+- 2026-12-06/07: teep `934b9244` (#249, kkoci, merged 2026-12-06 20:09 UTC, code `f7423a6b` from Dec 1) folds the nil-SEV-certificate-getter fix into main: a nil SEV certificate getter is now reported as a provider evidence failure instead of the generic forged-report text (touches `internal/attestation/report.go`, `report_errors.go`, `sev.go`); companion `b8252c2e` (#266, kkoci, merged 2026-12-07 06:57 UTC, code `18bc3651`) fixes the nil TDX collateral getter in `internal/attestation/tdx.go` only. No factor set change, no gap-doc edit. Our matching check: none — our lanes carry no SEV-SNP session evidence and do not evaluate teep error classes.
+- 2026-12-07: teep `5783b75` (#270, mikeperry-tor, merged by 13rac1 Dec 7) is a gap-document refactor over all of `docs/attestation_gaps/`: 14 active gap reports moved to the reworked TEMPLATE (Problem/Impact/Remediation/Teep Status), upstream links pinned to commit hashes, the Chutes `attested_body` signature claim corrected, obsolete `tinfoil_model_endpoints.md` removed and resolved `tinfoil_nvswitch_json.md` deleted; no runtime behavior change. Our matching check: none needed — documentation only.
+- 2026-12-07: teep `4167e85c` (#274, ai-13rac1, merged 2026-12-07 23:26 UTC) accepts any JSON value in the ACI/1 `image_provenance` field (parser in `internal/provider/aci/`; the value is still not read) — closes the unmarshal failure that refused current gateway attestations since the Dec 2 rollout. Our matching check: none — our ACI lanes captured fresh Dec 8 02:58 but the adapter outcome is `rejected` with reason `unspecified`, and we do not execute teep.
+- 2026-12-07: teep `12905c99` (#238, ai-13rac1, merged 2026-12-07 23:29 UTC) gates SCT acceptance on CT-log state in `internal/tlsct/` (refuse retired/test/monitoring logs, out-of-range timestamps, null entries, malformed tiled logs). Our matching check: none — our verifiers do not evaluate CT-log state.
+- 2026-12-08: teep `ad453469` (#241, amiller, merged 2026-12-08 02:43 UTC) reports the Phala session-audit checks in `aci_session_verified` and pins the gateway compose hash via `gateway_compose_hash_allow` (touches `internal/attestation/report.go`, `measurement_policy.go`, `internal/config/`). Our matching check: none — our lanes do not consume teep's session-audit facts and no lane captures a `gateway_compose_hash_allow` policy.
+- 2026-12-09: teep `daac6ae1` (#243, amiller, merged 2026-12-09 01:38 UTC) replaces the pinned gateway compose hash with the `gateway_compose_template_allow` rule in `internal/attestation/gateway_template.go` (touches `internal/attestation/report.go`, `measurement_policy.go`, and `docs/attestation_gaps/aci_gateway.md`; its review's "points of discussion" were split into new issues #281–#287, including #283's factor proposal to fail when an attested dstack compose installs root SSH keys from the host). Our matching check: none — our lanes record the aci-gateway lane's compose hash history but do not evaluate a compose template rule.
+- 2026-12-10: teep `c8dd3017` (#290, h4x3rotab, merged 2026-12-10 03:49 UTC) adds the dstack-0.6.7 release image's RTMR1/RTMR2 to the Phala Cloud session-audit allowlist in `internal/provider/phalacloud/session_audit.go` (touches `docs/measurement_allowlists.md`, adds a 0.6.7 quote fixture; PR states 28 of 34 Phala model CVM sessions ran dstack-0.6.7 on Dec 9) — an acceptance-values expansion to the session audit authored by the provider whose fleet it judges. Our matching check: none — our lanes capture the ACI gateway (dstack-0.5.15) and do not execute the Phala session audit.

@@ -17,7 +17,7 @@ import os
 import re
 import secrets
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -35,8 +35,8 @@ OUT = ROOT / "data" / "near-machines"
 EVIDENCE = ROOT / "data" / "observations" / "evidence" / "sha256"
 GATEWAY = "https://cloud-api.near.ai"
 DIRECT = "https://completions.near.ai"
-# Direct is the only cert->instance binding and fleet count. Remove this stage in its own commit on 2026-12-06.
-DIRECT_UNTIL = date(2026, 12, 6)
+# Direct is the only cert->instance binding and fleet count; kept while completions.near.ai serves it.
+DIRECT_STAGE = True
 EXCLUDED: dict[str, str] = {}  # attested nearai-owned models deliberately not collected: model -> reason
 RETENTION = timedelta(days=6)
 LABEL_RE = re.compile(r"INSTANCE_LABEL=(\w+)")
@@ -225,7 +225,7 @@ class Run:
                                                       str(path.relative_to(ROOT)), now)
             if live:
                 self.record.setdefault("machine_facts", {})[iid] = mf
-        failed = [m for m, r in {**self.record["models"], **self.record["direct"]}.items() if r["status"] != "ok"]
+        failed = [m for m, r in {**self.record["models"], **self.record["direct"]}.items() if r["status"] not in ("ok", "no_backends")]
         failed += [f"machine_facts:{iid}" for iid, mf in self.record.get("machine_facts", {}).items() if "error" in mf]
         self.record.update(finished_at=utc_now(), status="failed" if failed else "ok", failed=failed)
         _write_new(OUT / "runs" / f"{run_id}.json", self.record)
@@ -302,13 +302,24 @@ def collect(api_key: str | None, now: datetime) -> dict:
                                            "error": f"{type(exc).__name__}: {exc}"}
             continue
         run.record["models"][model] = run.gateway_report(report, model, nonce, True, "gateway", utc_now(), True)
-    if now.date() < DIRECT_UNTIL:
+    if DIRECT_STAGE:
         try:
-            fleet = [(ep["domain"], get_json(f"{DIRECT}/backends/count", domain=ep["domain"]))
-                     for ep in get_json(f"{DIRECT}/endpoints")["endpoints"]]
+            domains = [ep["domain"] for ep in get_json(f"{DIRECT}/endpoints")["endpoints"]]
         except FETCH_ERRORS as exc:
             run.record["direct"]["endpoints"] = {"status": "fetch_failed", "error": f"{type(exc).__name__}: {exc}"}
-            fleet = []
+            domains = []
+        fleet = []
+        for domain in domains:
+            try:
+                r = requests.get(f"{DIRECT}/backends/count", params={"domain": domain}, timeout=30)
+                if r.status_code == 404 and r.json().get("error") == "no backends registered for domain":
+                    run.record["direct"][f"{domain}#count"] = {"status": "no_backends", "body": r.json()}
+                    continue
+                r.raise_for_status()
+                fleet.append((domain, r.json()))
+            except FETCH_ERRORS as exc:
+                run.record["direct"][f"{domain}#count"] = {"status": "fetch_failed",
+                                                          "error": f"{type(exc).__name__}: {exc}"}
         for domain, count in fleet:
             for i in range(count["total"]):
                 nonce, key = secrets.token_hex(32), f"{domain}#i{i}"

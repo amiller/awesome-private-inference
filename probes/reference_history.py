@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 
 from probes.observations import _identities, load_observations, digest
+from verifiers.chutes import golden_rows
 
 HEX = re.compile(r"(?:sha256:)?[a-fA-F0-9]{40,}")
 
@@ -108,6 +109,8 @@ def build(root: Path):
             raise ValueError("raw observation evidence hash mismatch")
         stamp = run_times.get(obs["run_id"], obs["captured_at"])
         evidence = "data/" + raw_ref
+        if "golden_measurements_blob" in raw:
+            raw = {**raw, "golden_measurements": golden_rows(raw)}
         for field, component, family in (("golden_measurements", "Chutes golden measurements", "published reference set"),
                                          ("anchor_policy", "NEAR client anchor", "client policy"),
                                          ("deployment_archive", "NEAR deployment archive", "client policy")):

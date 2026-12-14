@@ -1,0 +1,462 @@
+{
+  "captured_at": "2026-12-05T21:18:59.234669Z",
+  "entries": [
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
+              "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+              "file_sha256": "64034656a0c59a1787478a1810607debaf64b51a8caa1887f75fb13a8bc8c659",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "*"
+              ],
+              "tag": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e"
+            },
+            {
+              "aged": false,
+              "commit": "7096ece970ff9b3c76db478057b6d91a1070da72",
+              "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+              "file_sha256": "c979593ea19c2cde8e70421233f91aeeb5c31eb71e6a5e23d694205c4184a95b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-dsv41",
+                "proxy-dsv41-abliterated",
+                "nginx"
+              ],
+              "tag": "7096ece970ff9b3c76db478057b6d91a1070da72"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a7b85a92fee07c48dbfeadd0fb142753e58efc4a",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "c848d9def6c75edc356c13a54519cc1a31f9c743e334ac1c0c0398f07ed23a81",
+          "1292292170e79eb4b7e811b5da1fa475d9f5e40d702a163ae3aaf5ff24ca6974",
+          "9b8de869c2f9584af66e2c9457e6d6b38e29429802441f08cc73ff8e574fbe96",
+          "a9d0567f5843ec8625508d2365a19035f6a670a1d3645fef9032a1716dd98269",
+          "5fc4774f295a03bf4f611bf115f3778cb8b0ae1dfb9a5286e7a4b2a8d191e542",
+          "29ca2ecd0690099be96f86316b8acc06fce5b51c50b157495223ae77abdafa06",
+          "e97f2ee8edfb2f0a46d0aec5367fa1beca895c7de723b339d2caa913b90253a0",
+          "d7ec67ed3c557fd9c057acada0866362040fe4085f92b5d7f0b31a5281664f7d",
+          "74c7aba4fae0a6dc48d573cf77ad2d7975f661bab12a3b8dada86bf66cc50cc7",
+          "b2a0b21522d939fd1ac26665c37d54e6a40c2beb9e8a823c5c67dc4c290e4ce5",
+          "295a10464222e422140307afcbcaab9e14d6f396d2e8e8dbbce5122a4499bf11",
+          "de0334c411e43f35b013995de157b83e09bcf1ef28b0824f47741fbedd2765e4",
+          "66d3811a1d65bd691c2e1e5d56837bbd5d5149e0396b3db54a35cf5da8ca9bd1"
+        ],
+        "actions_hash": "75efe0a8177fb555daae7d0fc5e7be92a1260377e71b15d9083a3b62e745d943",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "4ddcc4ff0ca6a6a84649cc94c9065bed88cf95f406b1be1dd4ada8ecbba40569",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
+            "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+            "file_sha256": "64034656a0c59a1787478a1810607debaf64b51a8caa1887f75fb13a8bc8c659",
+            "services": [
+              "*"
+            ],
+            "tag": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e"
+          },
+          {
+            "commit": "7096ece970ff9b3c76db478057b6d91a1070da72",
+            "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+            "file_sha256": "c979593ea19c2cde8e70421233f91aeeb5c31eb71e6a5e23d694205c4184a95b",
+            "services": [
+              "proxy-dsv41",
+              "proxy-dsv41-abliterated",
+              "nginx"
+            ],
+            "tag": "7096ece970ff9b3c76db478057b6d91a1070da72"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu23",
+        "mrconfigid": "01b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "cea462bf8de9b87a8f119193186423e79194d31ba161ebdae506cb19007f61abe8df01076402f9e44d571109e875410d",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nonce": "451ae2be21043fd3d9d903c3d2a23669f4abc6d3ca85a07a5134edcf43cb3837",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100200a9ff8deadcda1dba447ea241b7c15487d096cf7d1afdee7bb3446c857929c2400080001000100010003",
+      "quote_sha256": "454f67ae8ec29969044b6db431bd0d12360efd45b8ddb7a94bee05ac648195a6",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/1b/1b57b322d6b2ac744d93097788ff06b8b770c2fc4653c0467058ea824fdea575.json.gz",
+      "served_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "signing_address": "0xfe0071895500a9755c18044948ab4f4e1a7f337e",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "0680b097f60f157c2f32904e5e194b905420182335a4e85a0b5270ee7744037fbbf39fd0903c941cb0f2b909d131682056db4b5529b83b048d1e04e7b81b8205",
+      "source": "gateway",
+      "tls_cert_fingerprint": "e8da6126199b2aeb6744a88967aa0eb96dc0c29381fec8c8c4fae84274fc05db"
+    },
+    {
+      "appraisal": {
+        "advisory_ids": [],
+        "boot_config": false,
+        "boot_registers": {
+          "boot_config": false,
+          "hardware_config": null,
+          "policy_revision": "2026-11-15.1",
+          "reasons": [
+            "os image 3bb7d262416f47db\u2026 has no pinned derivation"
+          ]
+        },
+        "chain_authorized": true,
+        "compose_hash_committed": false,
+        "debug_disabled": true,
+        "deployments": {
+          "checks": {
+            "actions_hash_recomputed": true,
+            "cm_quote_verified": true,
+            "cm_tcb_current": true,
+            "deployments_aged": false,
+            "deployments_public": true,
+            "report_data_binds_log_and_nonce": true,
+            "same_cvm_as_model": true
+          },
+          "deployments": [
+            {
+              "aged": false,
+              "commit": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
+              "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+              "file_sha256": "64034656a0c59a1787478a1810607debaf64b51a8caa1887f75fb13a8bc8c659",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "*"
+              ],
+              "tag": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e"
+            },
+            {
+              "aged": false,
+              "commit": "7096ece970ff9b3c76db478057b6d91a1070da72",
+              "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+              "file_sha256": "c979593ea19c2cde8e70421233f91aeeb5c31eb71e6a5e23d694205c4184a95b",
+              "first_seen": null,
+              "public_sha256_matches": true,
+              "services": [
+                "proxy-dsv41",
+                "proxy-dsv41-abliterated",
+                "nginx"
+              ],
+              "tag": "7096ece970ff9b3c76db478057b6d91a1070da72"
+            }
+          ],
+          "min_age_s": 86400,
+          "ok": false
+        },
+        "deployments_ok": false,
+        "error": null,
+        "event_log_replayed": true,
+        "gpu_attested": true,
+        "gpu_verdict": true,
+        "instance_id": "a7b85a92fee07c48dbfeadd0fb142753e58efc4a",
+        "instance_id_bound": true,
+        "key_derives_to_address": true,
+        "model_name_matches": true,
+        "nonce_bound": true,
+        "report_data_binds_key": true,
+        "tcb_current": true,
+        "tcb_status": "UpToDate",
+        "tdx_verified": true,
+        "verification_status": "rejected"
+      },
+      "compose_manager": {
+        "action_digests": [
+          "c848d9def6c75edc356c13a54519cc1a31f9c743e334ac1c0c0398f07ed23a81",
+          "1292292170e79eb4b7e811b5da1fa475d9f5e40d702a163ae3aaf5ff24ca6974",
+          "9b8de869c2f9584af66e2c9457e6d6b38e29429802441f08cc73ff8e574fbe96",
+          "a9d0567f5843ec8625508d2365a19035f6a670a1d3645fef9032a1716dd98269",
+          "5fc4774f295a03bf4f611bf115f3778cb8b0ae1dfb9a5286e7a4b2a8d191e542",
+          "29ca2ecd0690099be96f86316b8acc06fce5b51c50b157495223ae77abdafa06",
+          "e97f2ee8edfb2f0a46d0aec5367fa1beca895c7de723b339d2caa913b90253a0",
+          "d7ec67ed3c557fd9c057acada0866362040fe4085f92b5d7f0b31a5281664f7d",
+          "74c7aba4fae0a6dc48d573cf77ad2d7975f661bab12a3b8dada86bf66cc50cc7",
+          "b2a0b21522d939fd1ac26665c37d54e6a40c2beb9e8a823c5c67dc4c290e4ce5",
+          "295a10464222e422140307afcbcaab9e14d6f396d2e8e8dbbce5122a4499bf11",
+          "de0334c411e43f35b013995de157b83e09bcf1ef28b0824f47741fbedd2765e4",
+          "66d3811a1d65bd691c2e1e5d56837bbd5d5149e0396b3db54a35cf5da8ca9bd1"
+        ],
+        "actions_hash": "75efe0a8177fb555daae7d0fc5e7be92a1260377e71b15d9083a3b62e745d943",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "b12c340c38e5144b7941cd6bd829e7c72466d5199665de8fbd7ad13e467dcd3a",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
+            "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+            "file_sha256": "64034656a0c59a1787478a1810607debaf64b51a8caa1887f75fb13a8bc8c659",
+            "services": [
+              "*"
+            ],
+            "tag": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e"
+          },
+          {
+            "commit": "7096ece970ff9b3c76db478057b6d91a1070da72",
+            "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+            "file_sha256": "c979593ea19c2cde8e70421233f91aeeb5c31eb71e6a5e23d694205c4184a95b",
+            "services": [
+              "proxy-dsv41",
+              "proxy-dsv41-abliterated",
+              "nginx"
+            ],
+            "tag": "7096ece970ff9b3c76db478057b6d91a1070da72"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu23",
+        "mrconfigid": "01b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "cea462bf8de9b87a8f119193186423e79194d31ba161ebdae506cb19007f61abe8df01076402f9e44d571109e875410d",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated",
+      "nonce": "0f65cf34d2f35bcdd82050b99dd1af704b3ae3f426a0012857dd79b2f22d1c4a",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100200ecf2bd7e762601138f943ee44a07e34790e4d4d9c6a8b81f59bfb0209d8456300080001000100010003",
+      "quote_sha256": "737122fd96a50b190b7acff3eeecfaf75211de2b18c08a0f7fe9b5e8f97ca3de",
+      "raw_index": 0,
+      "raw_ref": "data/blobs/ed/ed336bd5ee9fa23c95c050c831ae4ffb5a27df7404798c415a896be8c9c50bd8.json.gz",
+      "served_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated",
+      "signing_address": "0xcc1a41717db31b871950559a41201561716d0c22",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "c43463cf4ef4e5e8e2822ae23e87616e84eb5e29f3f1e396e0cb11da7a5f3d6c3cd002bc4b93af53068495d4ce3c19cc43bf2ac30bc5984d3f4d762b9f0ab40e",
+      "source": "gateway",
+      "tls_cert_fingerprint": "e8da6126199b2aeb6744a88967aa0eb96dc0c29381fec8c8c4fae84274fc05db"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "c848d9def6c75edc356c13a54519cc1a31f9c743e334ac1c0c0398f07ed23a81",
+          "1292292170e79eb4b7e811b5da1fa475d9f5e40d702a163ae3aaf5ff24ca6974",
+          "9b8de869c2f9584af66e2c9457e6d6b38e29429802441f08cc73ff8e574fbe96",
+          "a9d0567f5843ec8625508d2365a19035f6a670a1d3645fef9032a1716dd98269",
+          "5fc4774f295a03bf4f611bf115f3778cb8b0ae1dfb9a5286e7a4b2a8d191e542",
+          "29ca2ecd0690099be96f86316b8acc06fce5b51c50b157495223ae77abdafa06",
+          "e97f2ee8edfb2f0a46d0aec5367fa1beca895c7de723b339d2caa913b90253a0",
+          "d7ec67ed3c557fd9c057acada0866362040fe4085f92b5d7f0b31a5281664f7d",
+          "74c7aba4fae0a6dc48d573cf77ad2d7975f661bab12a3b8dada86bf66cc50cc7",
+          "b2a0b21522d939fd1ac26665c37d54e6a40c2beb9e8a823c5c67dc4c290e4ce5",
+          "295a10464222e422140307afcbcaab9e14d6f396d2e8e8dbbce5122a4499bf11",
+          "de0334c411e43f35b013995de157b83e09bcf1ef28b0824f47741fbedd2765e4",
+          "66d3811a1d65bd691c2e1e5d56837bbd5d5149e0396b3db54a35cf5da8ca9bd1"
+        ],
+        "actions_hash": "75efe0a8177fb555daae7d0fc5e7be92a1260377e71b15d9083a3b62e745d943",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "ef237cc4a215cdc802e2016c0ec872d1559a26c2a9fd693163add3a3e60d9031",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
+            "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+            "file_sha256": "64034656a0c59a1787478a1810607debaf64b51a8caa1887f75fb13a8bc8c659",
+            "services": [
+              "*"
+            ],
+            "tag": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e"
+          },
+          {
+            "commit": "7096ece970ff9b3c76db478057b6d91a1070da72",
+            "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+            "file_sha256": "c979593ea19c2cde8e70421233f91aeeb5c31eb71e6a5e23d694205c4184a95b",
+            "services": [
+              "proxy-dsv41",
+              "proxy-dsv41-abliterated",
+              "nginx"
+            ],
+            "tag": "7096ece970ff9b3c76db478057b6d91a1070da72"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu23",
+        "mrconfigid": "01b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "cea462bf8de9b87a8f119193186423e79194d31ba161ebdae506cb19007f61abe8df01076402f9e44d571109e875410d",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated",
+      "nonce": "233593ebab782fb327b147cba028781a83131655cc352324271a46f96f3c7e32",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100200ecf2bd7e762601138f943ee44a07e34790e4d4d9c6a8b81f59bfb0209d8456300080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "beb37e15828baa03ba02d000f0b7a865e1a62d3f2aecbd90f8d5e290d3efdc60",
+      "raw_ref": "data/blobs/5e/5e1f56a3be58fff5cd823c78ae1a3c59c8d1e818f8950869303477965b9b233c.json.gz",
+      "served_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated",
+      "signing_address": "0xcc1a41717db31b871950559a41201561716d0c22",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "c43463cf4ef4e5e8e2822ae23e87616e84eb5e29f3f1e396e0cb11da7a5f3d6c3cd002bc4b93af53068495d4ce3c19cc43bf2ac30bc5984d3f4d762b9f0ab40e",
+      "source": "direct:deepseek-v4-1-flash-abliterated-i0.completions.near.ai",
+      "tls_cert_fingerprint": "e8da6126199b2aeb6744a88967aa0eb96dc0c29381fec8c8c4fae84274fc05db"
+    },
+    {
+      "compose_manager": {
+        "action_digests": [
+          "c848d9def6c75edc356c13a54519cc1a31f9c743e334ac1c0c0398f07ed23a81",
+          "1292292170e79eb4b7e811b5da1fa475d9f5e40d702a163ae3aaf5ff24ca6974",
+          "9b8de869c2f9584af66e2c9457e6d6b38e29429802441f08cc73ff8e574fbe96",
+          "a9d0567f5843ec8625508d2365a19035f6a670a1d3645fef9032a1716dd98269",
+          "5fc4774f295a03bf4f611bf115f3778cb8b0ae1dfb9a5286e7a4b2a8d191e542",
+          "29ca2ecd0690099be96f86316b8acc06fce5b51c50b157495223ae77abdafa06",
+          "e97f2ee8edfb2f0a46d0aec5367fa1beca895c7de723b339d2caa913b90253a0",
+          "d7ec67ed3c557fd9c057acada0866362040fe4085f92b5d7f0b31a5281664f7d",
+          "74c7aba4fae0a6dc48d573cf77ad2d7975f661bab12a3b8dada86bf66cc50cc7",
+          "b2a0b21522d939fd1ac26665c37d54e6a40c2beb9e8a823c5c67dc4c290e4ce5",
+          "295a10464222e422140307afcbcaab9e14d6f396d2e8e8dbbce5122a4499bf11",
+          "de0334c411e43f35b013995de157b83e09bcf1ef28b0824f47741fbedd2765e4",
+          "66d3811a1d65bd691c2e1e5d56837bbd5d5149e0396b3db54a35cf5da8ca9bd1"
+        ],
+        "actions_hash": "75efe0a8177fb555daae7d0fc5e7be92a1260377e71b15d9083a3b62e745d943",
+        "bound": true,
+        "nonce_source": "client",
+        "quote_sha256": "c1f185d6e6891acebbc9ee1bbf00c95afaf1dc9f4ba20aa60c9e8a2b3630118e",
+        "recomputed_ok": true,
+        "report_data_binds_nonce": true,
+        "running": [
+          {
+            "commit": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e",
+            "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+            "file_sha256": "64034656a0c59a1787478a1810607debaf64b51a8caa1887f75fb13a8bc8c659",
+            "services": [
+              "*"
+            ],
+            "tag": "417821fad853f27e771f9ec3506ed0f3dfaf8f5e"
+          },
+          {
+            "commit": "7096ece970ff9b3c76db478057b6d91a1070da72",
+            "file": "prod/deepseek-v4.1-flash-1017-vllm-pd4.yaml",
+            "file_sha256": "c979593ea19c2cde8e70421233f91aeeb5c31eb71e6a5e23d694205c4184a95b",
+            "services": [
+              "proxy-dsv41",
+              "proxy-dsv41-abliterated",
+              "nginx"
+            ],
+            "tag": "7096ece970ff9b3c76db478057b6d91a1070da72"
+          }
+        ],
+        "same_cvm_as_model": true
+      },
+      "identity": {
+        "app_compose_sha256": "b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e",
+        "app_id": "2c0a0c96cb6dbd659bf1446e2f3fce58172ff91b",
+        "compose_hash": "b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e",
+        "debug_disabled": true,
+        "device_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "label": "gpu23",
+        "mrconfigid": "01b18b8dbec2fa098184d765e756b9a6d3773e992694ac476dce3610ba4005121e000000000000000000000000000000",
+        "mrtd": "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+        "os_image_hash": "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+        "rtmr0": "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+        "rtmr1": "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+        "rtmr2": "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+        "rtmr3": "cea462bf8de9b87a8f119193186423e79194d31ba161ebdae506cb19007f61abe8df01076402f9e44d571109e875410d",
+        "vm_config": "{\"os_image_hash\":\"3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2\",\"cpu_count\":64,\"memory_size\":2199023255552,\"qemu_version\":\"9.2.1\",\"pci_hole64_size\":1125899906842624,\"hugepages\":false,\"num_gpus\":8,\"num_nvswitches\":4,\"hotplug_off\":true,\"image\":\"dstack-nvidia-0.5.15\",\"host_share_mode\":\"9p\",\"ovmf_variant\":\"pre202505\",\"spec_version\":1}"
+      },
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nonce": "b23be479faa66afdedd161e5e677bac5afcd71c4c0a64d9f7b03c1d5bc1c8a55",
+      "nonce_ours": true,
+      "ohttp_key_config": "0100200a9ff8deadcda1dba447ea241b7c15487d096cf7d1afdee7bb3446c857929c2400080001000100010003",
+      "presented_spki_matches": true,
+      "quote_sha256": "e10a260044402589b3fab7c386f783f639bea2816c38f51c67dc5e647c341729",
+      "raw_ref": "data/blobs/de/dee5fec297044865b891af838273442ff999bd58d7ad375bdf26a61ebebd22b3.json.gz",
+      "served_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "signing_address": "0xfe0071895500a9755c18044948ab4f4e1a7f337e",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "0680b097f60f157c2f32904e5e194b905420182335a4e85a0b5270ee7744037fbbf39fd0903c941cb0f2b909d131682056db4b5529b83b048d1e04e7b81b8205",
+      "source": "direct:deepseek-v4-1-flash-i0.completions.near.ai",
+      "tls_cert_fingerprint": "e8da6126199b2aeb6744a88967aa0eb96dc0c29381fec8c8c4fae84274fc05db"
+    }
+  ],
+  "instance_id": "a7b85a92fee07c48dbfeadd0fb142753e58efc4a",
+  "kind": "live",
+  "label": "gpu23",
+  "machine_facts": {
+    "sha256": "f897a190182674363f0005d8235137bbe15d199d88c129dffbcd2d4ebab4a1bc"
+  },
+  "run_id": "20261205T211859.234678Z-0e8c0a537927"
+}

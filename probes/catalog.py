@@ -6,7 +6,7 @@ matrix; keep to representatives of each attestation shape.
 
 MODELS: dict[str, list[str]] = {
     # One attested workload, three hostnames. They differ only in whether the
-    # measured tee_only_domains forces attested serving, which is the point.
+    # measured gateway config forcing TEE-only serving, which is the point.
     "aci-gateway": [
         "tee.redpill.ai",
         "inference.phala.com",

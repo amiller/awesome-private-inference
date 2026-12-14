@@ -113,9 +113,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshots/ data/latest.json data/quality.json data/observations/ data/continuity/ data/references/ docs/
+          git add data/snapshots/ data/latest.json data/quality.json data/observations/ data/blobs/ data/continuity/ data/references/ docs/
           if ! git diff --staged --quiet; then
             git commit -m "ci: refresh snapshot + dashboard [skip ci]"
+            git pull --rebase --autostash
             git push
           fi
 
@@ -166,6 +167,19 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: .venv/bin/python -m probes.phala_machines
 
+      - name: Census machines across listable providers
+        if: ${{ !cancelled() }}
+        env:
+          VENICE_API_KEY: ${{ secrets.VENICE_API_KEY }}
+          PYTHONUNBUFFERED: '1'
+        run: .venv/bin/python -m probes.machine_census
+
+      - name: Machines named by quotes on public chains
+        if: ${{ !cancelled() }}
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: .venv/bin/python -m probes.onchain_ppids
+
       - name: Commit machine archive
         if: always()
         run: |
@@ -173,7 +187,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           if ! git diff --staged --quiet; then
-            git commit -m "ci: NEAR and Phala machine archive [skip ci]"
+            git commit -m "ci: NEAR and Phala machine archive, machine census, on-chain PPIDs [skip ci]"
             git pull --rebase
             git push
           fi

@@ -1,8 +1,10 @@
 """ACI gateway verifier — Attested Confidential Inference (`spec/aci.md`).
 
 One workload serves several hostnames: the quote, the workload keyset and the
-measured Compose are shared, and `tee_only_domains` inside that Compose decides
-per host whether attested serving is enforced. That last layer is why each
+measured Compose are shared, and the gateway config inside that Compose decides
+per host whether attested serving is enforced: before gateway commit 2301976
+(2026-12-01) only hosts in `middleware.tee_only_domains` were TEE-only; since then
+every host is TEE-only unless the top-level `allow_non_tee_domains` lists it. That last layer is why each
 hostname is its own row — on 2026-08-18 `api.redpill.ai` shared everything else
 with `tee.redpill.ai` and served 42 models the TEE-only hosts refuse.
 
@@ -21,7 +23,7 @@ Layers proved here:
                            that image (verifiers/dstack_boot_registers.json)
   os_image_archive_declares_production  the RTMR3 os-image-hash resolves to an
                            archive whose metadata says `is_dev: false`
-  attested_serving_enforced  this hostname is in the measured tee_only_domains
+  attested_serving_enforced  the measured gateway config makes this hostname TEE-only
   sessions_publish_evidence_digests  list entries carry evidence digests
   catalog_nonempty         /v1/models lists at least one model
 
@@ -285,7 +287,7 @@ def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
 
     tcb = dstack_tdx.dcap_verify(evidence["quote"])
     app_compose = json.loads(evidence["app_compose"])
-    tee_only = _tee_only_domains(app_compose["docker_compose_file"])
+    tee_only_policy = _tee_only_policy(app_compose["docker_compose_file"])
 
     sessions_ok, sessions_note, sessions = _sessions_carry_evidence(base)
     catalog = requests.get(f"{base}/v1/models", timeout=60).json()
@@ -311,7 +313,7 @@ def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
         prod_os_image=(boot_ok if archive_prod is True
                        else None if archive_prod is None else False),
         os_image_archive_declares_production=archive_prod,
-        attested_serving_enforced=compose_bound and host in tee_only,
+        attested_serving_enforced=compose_bound and _is_tee_only(tee_only_policy, host),
         sessions_publish_evidence_digests=sessions_ok,
         catalog_nonempty=bool(catalog.get("data")),
     )
@@ -386,7 +388,7 @@ def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
                 else "partial_sensitive_preimage_withheld"),
             "os_archive_metadata_status": archive_status,
             "repo_commit": (attestation.get("source_provenance") or {}).get("repo_commit"),
-            "tee_only_domains": tee_only,
+            **tee_only_policy,
             "models": len(catalog.get("data") or []),
             "sessions": sessions_note,
             "tcb_status": tcb.status,
@@ -395,8 +397,16 @@ def verify(api_key: str, base_url: str, model: str) -> AttestationReport:
     )
 
 
-def _tee_only_domains(docker_compose_file: str) -> list:
-    """The hosts that force attested serving live in a compose `configs:` block, so
-    they are measured with the rest of the file rather than set at runtime."""
-    config = yaml.safe_load(docker_compose_file)["configs"]["gateway-config"]["content"]
-    return json.loads(config)["middleware"]["tee_only_domains"]
+def _tee_only_policy(docker_compose_file: str) -> dict:
+    """The TEE-only rule lives in a compose `configs:` block, so it is measured
+    with the rest of the file rather than set at runtime."""
+    config = json.loads(yaml.safe_load(docker_compose_file)["configs"]["gateway-config"]["content"])
+    if "tee_only_domains" in config.get("middleware", {}):
+        return {"tee_only_domains": config["middleware"]["tee_only_domains"]}
+    return {"allow_non_tee_domains": config.get("allow_non_tee_domains", [])}
+
+
+def _is_tee_only(policy: dict, host: str) -> bool:
+    if "tee_only_domains" in policy:
+        return host in policy["tee_only_domains"]
+    return host not in policy["allow_non_tee_domains"]

@@ -19,6 +19,13 @@ def test_new_collection_does_not_refresh_unobserved_route():
     assert [r["kind"] for r in check(data, now=NOW)] == ["stale_route"]
 
 
+def test_retired_route_is_not_stale_but_its_live_sibling_is():
+    old = {"freshness": {"last_attempt_at": "2026-10-12T12:00:00Z"}}
+    data = FRESH | {"attestations": {"near-ai": [{"model": "gone", "row_status": "retired", **old},
+                                                {"model": "live", **old}]}}
+    assert [r.get("route_id") for r in check(data, now=NOW)] == ["near-ai/live"]
+
+
 def test_invalid_and_future_timestamps_fail_closed():
     for value in ("bad", "2026-10-14T12:00:00", "2026-10-20T12:00:00Z"):
         assert check(FRESH | {"generated_at": value}, now=NOW)[0]["kind"] == "stale_collection"

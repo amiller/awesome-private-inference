@@ -31,6 +31,8 @@ def check(data, queue=None, *, references=None, near_machines=None, now=None, ma
         findings.append({"kind": "stale_collection", "last": data["generated_at"]})
     for provider, rows in data.get("attestations", {}).items():
         for row in rows:
+            if row.get("row_status") == "retired":  # removed from the catalog; no longer attempted
+                continue
             fresh = row.get("freshness") or {}
             attempted = fresh.get("last_attempt_at") or row.get("verified_at")
             if stale(attempted, max_age_hours):
