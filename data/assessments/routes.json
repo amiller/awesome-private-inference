@@ -3463,7 +3463,7 @@
       "id": "zerosignal-attested",
       "label": "Attested node → xAI",
       "architecture": "Intel TDX (dstack) → named API",
-      "reviewed_at": "2026-12-11",
+      "reviewed_at": "2026-12-14",
       "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
       "sources": [
         "providers/zerosignal.md",
@@ -3472,6 +3472,7 @@
         "tests/fixtures/zerosignal/attestation-1-3-20261130T231211Z.json",
         "tests/fixtures/zerosignal/attestation-1-3-20261202T054505Z.json",
         "tests/fixtures/zerosignal/attestation-1-3-20261211T061634Z.json",
+        "tests/fixtures/zerosignal/attestation-1-3-20261214T225852Z.json",
         "data/routes.json"
       ],
       "axes": {
@@ -3513,7 +3514,7 @@
           "state": "partial",
           "reason": "The measured compose names a zs-node release image by digest. Since 2026-12-02 those releases are built from public source (TxnLab/zs-node, FSL-1.1-ALv2) by a release workflow designed to rebuild byte for byte, and the submitter's rebuild of each captured release reproduced its digest. This repository has not repeated them, and the adapter does not check them.",
           "label": "Our rebuild proof to do",
-          "evidence": "tests/test_zerosignal.py: the 2026-12-02, 2026-12-04 and 2026-12-11 captures of node 1/3 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355), @sha256:9d388f61… (v0.39.0, 55bd67cc) and @sha256:361b764c… (v0.42.0, 4ccd9617), the indexes the release workflow pushed. The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 and v0.42.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The 2026-11-30 capture's image, f5de8598…, was built before the source was published. The protocol, both payer SDKs, zs-proxy and zs-node are public.",
+          "evidence": "tests/test_zerosignal.py: the 2026-12-02, 2026-12-04, 2026-12-11 and 2026-12-14 captures of node 1/3 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355), @sha256:9d388f61… (v0.39.0, 55bd67cc), @sha256:361b764c… (v0.42.0, 4ccd9617) and @sha256:cb14c37e… (v0.43.1, 13d3e9e5), the indexes the release workflow pushed. The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and the later three with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The 2026-11-30 capture's image, f5de8598…, was built before the source was published. The protocol, both payer SDKs, zs-proxy and zs-node are public.",
           "missing": "Rebuild the measured release independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
           "limitation": "evidence",
           "issue_urls": [
@@ -3561,7 +3562,7 @@
       "id": "zerosignal-attested-tinfoil",
       "label": "Attested node → Tinfoil",
       "architecture": "Intel TDX (dstack) → Tinfoil gateway (ciphertext) → Tinfoil model enclave",
-      "reviewed_at": "2026-12-11",
+      "reviewed_at": "2026-12-14",
       "source_revision": "ee08f4ab9807495acf10549af4ae541a5f7ef77d",
       "sources": [
         "providers/zerosignal.md",
@@ -3570,15 +3571,16 @@
         "tests/fixtures/zerosignal/attestation-1-4-20261201T215633Z.json",
         "tests/fixtures/zerosignal/attestation-1-4-20261202T054508Z.json",
         "tests/fixtures/zerosignal/attestation-1-4-20261211T061634Z.json",
+        "tests/fixtures/zerosignal/attestation-1-4-20261214T225852Z.json",
         "data/routes.json"
       ],
       "axes": {
         "hardware": {
           "state": "partial",
-          "reason": "The submitter's captures of mainnet node 1/4 replay green for the quote, TCB and debug checks, on the same dstack-0.6.5 image as node 1/3, which has no derivation here. Since 2026-12-11 the node appraises Tinfoil's model enclaves itself (see downstream); this repository does not appraise them, and its SEV-SNP parser does not accept the Turin reports three of them return.",
+          "reason": "The submitter's captures of mainnet node 1/4 replay green for the quote, TCB and debug checks, on the same dstack-0.6.5 image as node 1/3, which has no derivation here. Since 2026-12-11 the node appraises Tinfoil's model enclaves itself, and since 2026-12-14 their NVIDIA GPUs too (see downstream); this repository appraises neither, and its SEV-SNP parser does not accept the Turin reports three of them return.",
           "label": "No 0.6.5 derivation",
-          "evidence": "tests/test_zerosignal.py replays the retained bundles with Intel collateral mocked: all four RTMRs replay, os image 4771a29e…, KMS root e8e325a4… in the measured key-provider. tee_boot_config is False on policy, as for node 1/3. Of the 15 model enclaves the 2026-12-11 bundle lists, 12 returned TDX quotes and 3 SEV-SNP reports from AMD Turin with current_tcb 0x7500000007030301 (microcode 0x75, SNP 7: the floor zs-node v0.42.0 pins), which verifiers/tinfoil_sev.parse rejects as reserved bits set.",
-          "missing": "Derive MRTD/RTMR0-2 for dstack-0.6.5; appraise the model enclaves the bundle lists under this repository's policy, which needs Turin report parsing and a Turin TCB minimum.",
+          "evidence": "tests/test_zerosignal.py replays the retained bundles with Intel collateral mocked: all four RTMRs replay, os image 4771a29e…, KMS root e8e325a4… in the measured key-provider. tee_boot_config is False on policy, as for node 1/3. Of the 18 model enclaves the 2026-12-14 bundle lists (15 on 2026-12-11), 15 returned TDX quotes and 3 SEV-SNP reports from AMD Turin with current_tcb 0x7500000007030301 (microcode 0x75, SNP 7: the floor zs-node pins), which verifiers/tinfoil_sev.parse rejects as reserved bits set.",
+          "missing": "Derive MRTD/RTMR0-2 for dstack-0.6.5; appraise the model enclaves the bundle lists, and their GPU evidence, under this repository's policy, which needs Turin report parsing and a Turin TCB minimum.",
           "limitation": "mixed",
           "issue_urls": [
             "https://github.com/amiller/awesome-private-inference/issues/27",
@@ -3611,7 +3613,7 @@
           "state": "partial",
           "reason": "The measured compose names a zs-node release image by digest. Since 2026-12-02 those releases are built from public source, including the code that appraises Tinfoil's enclaves, by a release workflow designed to rebuild byte for byte, and the submitter's rebuild of each captured release reproduced its digest. This repository has not repeated them, and the adapter does not check them. Tinfoil's router and model enclave code is public.",
           "label": "Our rebuild proof to do",
-          "evidence": "tests/test_zerosignal.py: the 2026-12-02, 2026-12-04 and 2026-12-11 captures of node 1/4 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355), @sha256:9d388f61… (v0.39.0, 55bd67cc) and @sha256:361b764c… (v0.42.0, 4ccd9617). The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and v0.39.0 and v0.42.0 with BuildKit as arm64 (providers/zerosignal.md, Rebuild). The node's Tinfoil checks are in internal/upstreamattest at 4ccd9617. The 2026-12-01 capture's image, cad1953a…, was built before the source was published.",
+          "evidence": "tests/test_zerosignal.py: the 2026-12-02, 2026-12-04, 2026-12-11 and 2026-12-14 captures of node 1/4 bind, and their measured composes name ghcr.io/txnlab/zs-node@sha256:6a923b79… (v0.38.0, TxnLab/zs-node c71db355), @sha256:9d388f61… (v0.39.0, 55bd67cc), @sha256:361b764c… (v0.42.0, 4ccd9617) and @sha256:cb14c37e… (v0.43.1, 13d3e9e5). The submitter's rebuilds gave the same indexes, v0.38.0 with BuildKit as amd64 and the later three with BuildKit as arm64 (providers/zerosignal.md, Rebuild). From v0.43.1 the release workflow also logs signed build provenance for the index in Rekor. The node's Tinfoil checks are in internal/upstreamattest at 13d3e9e5. The 2026-12-01 capture's image, cad1953a…, was built before the source was published.",
           "missing": "Rebuild the measured release independently and check the measured image digest against that rebuild in the adapter; match the compose against the release skeleton.",
           "limitation": "evidence",
           "issue_urls": [
@@ -3631,10 +3633,10 @@
         },
         "downstream": {
           "state": "gap",
-          "reason": "Since 2026-12-11 the node forwards through Tinfoil's gateway (tinfoil-gateway/v1, named in the measured compose) instead of Tinfoil's router, which no longer handles prompts. The node appraises every model enclave the gateway lists for its models (hardware report, config signed by Tinfoil's config registry and logged in Rekor, runtime image, platform and containers against Tinfoil's signed releases) and seals each request body to the HPKE key of one that passed, so the gateway relays ciphertext. The bundle lists the admitted enclaves with their keyset digests, which a payer can re-fetch through the gateway with its own nonce. This repository has no adapter for the gateway or for model-enclave documents, so the node's appraisal is not repeated here, and the payer SDKs take the node's bound bit without fetching Tinfoil's evidence. Three of the fifteen admitted enclaves run on AMD Turin at zs-node's floor, below AMD's newest fixes.",
+          "reason": "Since 2026-12-11 the node forwards through Tinfoil's gateway (tinfoil-gateway/v1, named in the measured compose) instead of Tinfoil's router, which no longer handles prompts. The node appraises every model enclave the gateway lists for its models (hardware report, config signed by Tinfoil's config registry and logged in Rekor, runtime image, platform and containers against Tinfoil's signed releases, and since 2026-12-14 (v0.43.1) each NVIDIA GPU's SPDM measurement report for the node's nonce, against NVIDIA's pinned device root, NVIDIA's signed driver and VBIOS RIMs, OCSP, a per-branch driver floor and a multi-GPU mode rule) and seals each request body to the HPKE key of one that passed, so the gateway relays ciphertext. The GPU report is not bound to the CPU beside it, so the node relies on the appraised enclave code to collect it from its own GPUs, and NVIDIA's firmware is closed, so it is matched to NVIDIA's signed values rather than to source. The bundle lists the admitted enclaves with their keyset digests, which a payer can re-fetch through the gateway with its own nonce. This repository has no adapter for the gateway or for model-enclave documents, so the node's appraisal is not repeated here, and the payer SDKs take the node's bound bit without fetching Tinfoil's evidence. Three of the eighteen admitted enclaves run on AMD Turin at zs-node's floor, below AMD's newest fixes.",
           "label": "Model enclaves not appraised here",
-          "evidence": "2026-12-11 bundle: posture {plaintext_terminates: named_upstream, upstream_base_url: https://inference-gateway.tinfoil.sh/v1, upstream_attested: true}, bound by H_posture; the measured compose names protocol tinfoil-gateway/v1 and the four config-registry projects (tinfoil-inference/*). Its upstream_attestation block (unbound) lists 15 enclaves of the four models, and its keyset_digest recomputes from them as SPEC § 3e defines (tests/test_zerosignal.py). zerosignal.verify on 2026-12-11 → upstream_appraisal {host: inference-gateway.tinfoil.sh, status: not_checked}. TxnLab/zerosignal SPEC.md at e751103c: upstream_attested and § 3e upstream_attestation, enclaves. zs-node docs/tee.md at 4ccd9617: what the node checks per enclave. Before 2026-12-11 the node forwarded to Tinfoil's router, which this repository's tinfoil-router adapter rejected on TCB on 2026-12-01 and 2026-12-04 (snp 0x1b < 0x1d).",
-          "missing": "An adapter that appraises the enclaves a gateway bundle lists, re-fetched through the gateway with this repository's nonce; the enclave set or its digest bound into report_data, so that list is tied to the node's quote; a test that the node refuses an enclave its policy does not admit.",
+          "evidence": "2026-12-14 bundle (v0.43.1): posture {plaintext_terminates: named_upstream, upstream_base_url: https://inference-gateway.tinfoil.sh/v1, upstream_attested: true}, bound by H_posture; the measured compose names protocol tinfoil-gateway/v1 and the four config-registry projects (tinfoil-inference/*). Its upstream_attestation block (unbound) lists 18 enclaves of the four models (15 on 2026-12-11), and each block's keyset_digest recomputes from its list as SPEC § 3e defines (tests/test_zerosignal.py). zerosignal.verify on 2026-12-11 → upstream_appraisal {host: inference-gateway.tinfoil.sh, status: not_checked}. TxnLab/zerosignal SPEC.md at e751103c: upstream_attested and § 3e upstream_attestation, enclaves. zs-node docs/tee.md at 13d3e9e5: what the node checks per enclave and per GPU; the GPU check is TxnLab/zs-node#22. Before 2026-12-11 the node forwarded to Tinfoil's router, which this repository's tinfoil-router adapter rejected on TCB on 2026-12-01 and 2026-12-04 (snp 0x1b < 0x1d).",
+          "missing": "An adapter that appraises the enclaves a gateway bundle lists, and their GPU evidence, re-fetched through the gateway with this repository's nonce; the enclave set or its digest bound into report_data, so that list is tied to the node's quote; GPU evidence bound to the CPU it sits beside; a test that the node refuses an enclave its policy does not admit.",
           "limitation": "mixed",
           "issue_urls": [
             "https://github.com/amiller/awesome-private-inference/issues/30"
@@ -3642,9 +3644,9 @@
         },
         "updates": {
           "state": "partial",
-          "reason": "TxnLab alone authorizes which zs-node releases payers accept. Which model enclaves the node accepts follows Tinfoil: configs endorsed by Tinfoil's config registry under a key the zs-node release pins, and runtime images and containers from Tinfoil's Sigstore-logged releases, with Sigstore's keys pinned in the zs-node release.",
+          "reason": "TxnLab alone authorizes which zs-node releases payers accept. Which model enclaves the node accepts follows Tinfoil: configs endorsed by Tinfoil's config registry under a key the zs-node release pins, and runtime images and containers from Tinfoil's Sigstore-logged releases, with Sigstore's keys pinned in the zs-node release. Which GPU firmware it accepts follows NVIDIA's signed RIMs, under NVIDIA roots pinned in the release, above a driver floor the release sets.",
           "label": "Two release authorities",
-          "evidence": "Source-inspected at TxnLab/zerosignal e751103c (SPEC.md § 3e) and TxnLab/zs-node 4ccd9617 (docs/tee.md). Not exercised by this repository's adapter.",
+          "evidence": "Source-inspected at TxnLab/zerosignal e751103c (SPEC.md § 3e) and TxnLab/zs-node 13d3e9e5 (docs/tee.md). Not exercised by this repository's adapter.",
           "missing": "Test the SDK's refusal of an unlisted node image, and the node's refusal of an unendorsed or unlogged enclave config.",
           "limitation": "mixed",
           "issue_urls": [

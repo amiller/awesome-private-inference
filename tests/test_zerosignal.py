@@ -69,6 +69,8 @@ V0_39_0 = {"version": "0.39.0+55bd67c",
            "index": "sha256:9d388f61c5781ccd23fe51db8b8fcf695e15e65e33ac0cbc157f4b09bb879352"}
 V0_42_0 = {"version": "0.42.0+4ccd961",
            "index": "sha256:361b764ca7b7b241f6dbcffa018d1c79b64ec306fe8619dda77b47cfe86868b9"}
+V0_43_1 = {"version": "0.43.1+13d3e9e",
+           "index": "sha256:cb14c37e10d1879bfca3a3487466d6e6179601f9bc819f830889bb55a2963fd1"}
 RECAPTURES = [
     {"node_id": 3, "model": "grok-4.7", "base_url": BASE_URL, "release": V0_38_0,
      "captured_at": 1796190305,  # 2026-12-02T05:45:05Z
@@ -94,8 +96,17 @@ RECAPTURES = [
      "captured_at": 1796969800,  # 2026-12-11T06:16:40Z
      "files": ("attestation-1-4-20261211T061634Z.json", "details-1-4-20261211T061634Z.json",
                "registry-box-1-4-20261211.json")},
+    {"node_id": 3, "model": "grok-4.7", "base_url": BASE_URL, "release": V0_43_1,
+     "captured_at": 1797289134,  # 2026-12-14T22:58:54Z
+     "files": ("attestation-1-3-20261214T225852Z.json", "details-1-3-20261214T225852Z.json",
+               "registry-box-1-3-20261214.json")},
+    {"node_id": 4, "model": "glm-5-3", "base_url": TINFOIL["base_url"], "release": V0_43_1,
+     "captured_at": 1797289138,  # 2026-12-14T22:58:58Z
+     "files": ("attestation-1-4-20261214T225852Z.json", "details-1-4-20261214T225852Z.json",
+               "registry-box-1-4-20261214.json")},
 ]
-GATEWAY_1_4 = RECAPTURES[-1]
+# Node 1/4's gateway captures and how many model enclaves each lists.
+GATEWAY_1_4 = [(RECAPTURES[5], 15), (RECAPTURES[7], 18)]
 # Node 1/4's Tinfoil model pins. v0.38.0 matched them against the router map's
 # GitHub `repo`; by 2026-12-03 the router verified model enclaves against a
 # config-registry `project` instead, so those names no longer constrained it.
@@ -107,6 +118,7 @@ TINFOIL_PINS = {
                        "tinfoil-inference/gpt-oss-120b", "tinfoil-inference/kimi-k3-1-pro"},
 }
 TINFOIL_PINS["0.42.0+4ccd961"] = TINFOIL_PINS["0.39.0+55bd67c"]
+TINFOIL_PINS["0.43.1+13d3e9e"] = TINFOIL_PINS["0.39.0+55bd67c"]
 
 
 def _capture(files=XAI_FILES):
@@ -312,11 +324,13 @@ def test_recaptures_bind_and_measure_the_release_image(monkeypatch, cap):
     assert "no pinned derivation" in out["verification_reason"]
 
 
-def test_gateway_node_measures_its_protocol_and_lists_the_enclaves_it_seals_to():
+@pytest.mark.parametrize("cap,count", GATEWAY_1_4,
+                         ids=lambda v: v["release"]["version"].split("+")[0] if isinstance(v, dict) else str(v))
+def test_gateway_node_measures_its_protocol_and_lists_the_enclaves_it_seals_to(cap, count):
     # From v0.42.0 node 1/4 forwards through Tinfoil's gateway and appraises each
     # model enclave itself. The bundle's upstream_attestation block is unsigned, so
     # the protocol counts only because the measured compose names it.
-    bundle, _, _ = _capture(GATEWAY_1_4["files"])
+    bundle, _, _ = _capture(cap["files"])
     compose = json.loads(bundle["app_compose"])["docker_compose_file"]
     assert re.search(r"upstream_attestation:\n\s+protocol: tinfoil-gateway/v1\n", compose)
     assert 'base_url: "https://inference-gateway.tinfoil.sh/v1"' in compose
@@ -324,7 +338,7 @@ def test_gateway_node_measures_its_protocol_and_lists_the_enclaves_it_seals_to()
     block = bundle["upstream_attestation"]
     assert block["protocol"] == "tinfoil-gateway/v1"
     enclaves = block["enclaves"]
-    assert len(enclaves) == 15
+    assert len(enclaves) == count
     assert {e["model"] for e in enclaves} == {"deepseek-v4-1-flash", "glm-5-3", "gpt-oss-120b", "kimi-k3-1-pro"}
     # SPEC § 3e: the block's digest is over the sorted "<model> <host> <digest>\n" lines.
     lines = "".join(f"{e['model']} {e['host']} {e['keyset_digest']}\n"
@@ -333,7 +347,7 @@ def test_gateway_node_measures_its_protocol_and_lists_the_enclaves_it_seals_to()
 
 
 def test_appraise_upstream_has_no_adapter_for_the_gateway():
-    bundle, _, _ = _capture(GATEWAY_1_4["files"])
+    bundle, _, _ = _capture(GATEWAY_1_4[-1][0]["files"])
     out = zs.appraise_upstream(bundle["posture"])
     assert out["host"] == "inference-gateway.tinfoil.sh"
     assert out["status"] == "not_checked" and out["backend_attested"] is None

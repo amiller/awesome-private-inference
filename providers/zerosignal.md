@@ -5,7 +5,7 @@ route cards and assessment cells below were written by the submitter and need
 independent review. Nothing here is an observatory verdict. Evidence was
 captured on 2026-11-30 (node 1/3) and 2026-12-01 (node 1/4), and both nodes
 were captured again on 2026-12-02 (zs-node 0.38.0), 2026-12-04 (zs-node
-0.39.0) and 2026-12-11 (zs-node 0.42.0).
+0.39.0), 2026-12-11 (zs-node 0.42.0) and 2026-12-14 (zs-node 0.43.1).
 
 ## Claim
 
@@ -64,6 +64,12 @@ unauthenticated:
   workflow pushed. Node 1/4 now forwards through Tinfoil's gateway (below).
   Same OS image, model lists and operator inputs as on 2026-12-04; node 1/3's
   posture is unchanged.
+- 2026-12-14 (the two attested nodes only): both report zs-node
+  `0.43.1+13d3e9e`, and both measured composes name
+  `ghcr.io/txnlab/zs-node@sha256:cb14c37e…`, the image the v0.43.1 release
+  workflow pushed. Node 1/4 now also appraises each model enclave's NVIDIA
+  GPUs (below) and lists 18 admitted enclaves. Same OS image, postures,
+  model lists, pins and operator inputs as on 2026-12-11.
 - Testnet (app 765860477), 2026-11-30: 2 registered nodes, neither reachable.
 
 Node 1/3's bound posture is `named_upstream` to `https://api.x.ai/v1` with
@@ -94,7 +100,8 @@ models and seals each request body to the HPKE key of one that passed
 the router is off the path. The bundle's `upstream_attestation` block lists the
 15 enclaves it admitted, as `{model, host, keyset_digest}`; 12 returned TDX
 quotes and 3 SEV-SNP reports from AMD Turin when the submitter fetched them
-through the gateway the same day.
+through the gateway the same day. On 2026-12-14 (zs-node 0.43.1) it lists 18:
+15 TDX and the same 3 Turin enclaves.
 
 All models on both nodes have `weights_state` 3 (unverifiable from the node).
 Both advertise the egress built-ins `zs_web_search` and `zs_web_read`. No node
@@ -184,7 +191,7 @@ Even with a derived row the verdict would be `not_checked`, never `verified`:
   (`tinfoil-gateway/v1`), so the two-party reading
   [SPEC.md § 3e](https://github.com/TxnLab/zerosignal/blob/e751103c1386439e3e7124d844fbc5364d66da12/SPEC.md)
   allows rests on bound evidence, not on the unsigned block. Per zs-node's
-  [`docs/tee.md`](https://github.com/TxnLab/zs-node/blob/4ccd9617417aa3b08f2c160b5716e59615309849/docs/tee.md)
+  [`docs/tee.md`](https://github.com/TxnLab/zs-node/blob/13d3e9e5d36d869f0f679dce951465bd29473bbc/docs/tee.md)
   and ZeroSignal's
   [operator docs](https://docs.zerosignal.ai/concepts/confidential-compute#using-tinfoils-gateway),
   at startup and on a timer the node checks, for every enclave the gateway
@@ -195,13 +202,21 @@ Even with a derived row the verdict would be `not_checked`, never `verified`:
   timestamped, approved within seven days, from a pinned project, and equal to
   the quote's MRCONFIGID or the report's HOST_DATA; the runtime image,
   platform and containers against Tinfoil's signed releases; and the HPKE key
-  the quote commits to. It seals each request to one admitted enclave, so an
-  enclave it did not admit cannot decrypt it. GPU evidence is not among the
-  node's checks; the enclaves check their GPUs at boot. The tests recompute
+  the quote commits to. Since 0.43.1 it also checks each NVIDIA GPU's SPDM
+  measurement report, collected for the node's nonce and committed to by the
+  quote: signed by a key chaining to NVIDIA's pinned device root, every
+  measurement equal to NVIDIA's signed driver and VBIOS RIMs (under NVIDIA's
+  pinned RIM root), no certificate revoked (OCSP), the driver at or above a
+  per-branch floor from NVIDIA's December 2026 bulletin, and one Hopper GPU or
+  any number of Blackwell GPUs per enclave. The GPU report is not bound to the
+  CPU beside it, so the node relies on the appraised enclave code to collect it
+  from its own GPUs, and NVIDIA's firmware is closed, so it is matched to
+  NVIDIA's signed values rather than to source. It seals each request to one
+  admitted enclave, so an enclave it did not admit cannot decrypt it. The tests recompute
   the block's `keyset_digest` from its enclave list as § 3e defines. This
   repository does not appraise the enclaves: the adapter has no entry for the
   gateway host (`upstream_appraisal` is `not_checked` and `backend_attested`
-  unknown on 2026-12-11), and `verifiers/tinfoil_sev.parse` rejects the Turin
+  unknown on 2026-12-11 and 2026-12-14), and `verifiers/tinfoil_sev.parse` rejects the Turin
   reports' TCB layout. The enclave list is outside `report_data`, and the
   per-request sealing is observable only by the node. The payer SDKs take the
   node's bound bit; neither fetches Tinfoil's evidence itself. Before
@@ -223,8 +238,9 @@ Even with a derived row the verdict would be `not_checked`, never `verified`:
   This submission did not scan the image itself. `public_logs` is on. On
   2026-12-02 node 1/3 also runs pre-launch script v0.0.21.
 - **Not exercised:** the SDK's release-skeleton and image match, an encrypted
-  request and reply, the relay hop, and GPU evidence (no node observed ran a
-  local model).
+  request and reply, the relay hop, and GPU evidence from a node's own CVM (no
+  node observed ran a local model). Tinfoil's GPU evidence is checked by node
+  1/4, not by this adapter.
 
 ## Who changes what the client accepts
 
@@ -233,7 +249,9 @@ chains compiled into a TxnLab/zerosignal release (SPEC.md §3e at 7bd45fe0), so
 TxnLab alone authorizes updates. On node 1/4, which Tinfoil model enclaves the
 node accepts follows Tinfoil: configs its config registry endorses, under a key
 pinned in the zs-node release, and runtime images and containers from its
-Sigstore-logged releases, with Sigstore's keys pinned in the zs-node release. The web client is served from zerosignal.ai or
+Sigstore-logged releases, with Sigstore's keys pinned in the zs-node release.
+Which GPU firmware it accepts follows NVIDIA's signed reference values, under
+NVIDIA roots pinned in the release, above a driver floor the release sets. The web client is served from zerosignal.ai or
 its IPFS copy. `zs-proxy` and zs-node are built from public source.
 
 ## Rebuild
@@ -242,13 +260,15 @@ zs-node's release workflow
 ([`release-docker.yml`](https://github.com/TxnLab/zs-node/blob/main/.github/workflows/release-docker.yml))
 sets `SOURCE_DATE_EPOCH` to the tagged commit's time, exports with
 `rewrite-timestamp=true` and turns provenance off; from v0.39.0 it also pins
-the BuildKit image by digest. The Dockerfile pins its Go base image (and from
+the BuildKit image by digest. From v0.43.1 a separate job logs signed SLSA
+build provenance for the pushed index in Rekor, kept beside the image so it
+cannot move the digest. The Dockerfile pins its Go base image (and from
 v0.39.0 its syntax frontend) by digest and builds `FROM scratch`. To rebuild
 the release a node measures, take the version from its `/v1/zs/details` and
 repeat the workflow from a fresh clone:
 
 ```bash
-TAG=v0.42.0   # the release to rebuild
+TAG=v0.43.1   # the release to rebuild
 git clone https://github.com/TxnLab/zs-node && cd zs-node && git checkout "$TAG"
 # A fresh builder on the BuildKit image the tag's workflow pins
 # (v0.38.0 and earlier pin none; see below).
@@ -294,6 +314,7 @@ Rebuilds by the submitter, each from a fresh clone and a fresh builder:
 | v0.38.0 | `c71db355` | 2026-12-02 | `buildx-stable-1` as linux/amd64 | `sha256:6a923b79…` | `1e9c65f1…` | `b3d542d3…` |
 | v0.39.0 | `55bd67cc` | 2026-12-04 | the pinned `v0.35.1`, native arm64 | `sha256:9d388f61…` | `2d7eebbb…` | `55dc0038…` |
 | v0.42.0 | `4ccd9617` | 2026-12-11 | the pinned `v0.35.1`, native arm64 | `sha256:361b764c…` | `760b7f82…` | `0a06783b…` |
+| v0.43.1 | `13d3e9e5` | 2026-12-14 | the pinned `v0.35.1`, native arm64 | `sha256:cb14c37e…` | `d87218c2…` | `b5ef9d35…` |
 
 ## Reproduce
 
