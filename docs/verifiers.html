@@ -1156,6 +1156,72 @@
           <td>no</td>
         </tr>
 
+        <tr id="trustedrouter">
+          <th><a class="underline" href="https://github.com/Lore-Hex/quill-cloud-proxy">TrustedRouter (confidential tier, Python/JS SDK with gateway_policy)</a>
+            <small>d25b71a0 · <a class="underline" href="https://github.com/amiller/awesome-private-inference/blob/main/research/router-review-2026-12-15/trustedrouter.md">review</a></small>
+            <small>fails_closed describes the SDK on confidential requests only. Also routes to Maple (any PCR0 in Maple&#39;s signed GitHub history; GPU worker unchecked), Confidential.ai (operator-signed transitions accepted) and a Phala embedding route (compiled pins).</small></th>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="grade grade-partial">partial</span><br>Gateway checks Tinfoil&#39;s router only, accepting whatever release Tinfoil reports as latest; no nonce, no GPU check.</td>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="grade grade-partial">partial</span><br>Compiled VM pins with TDX UpToDate and NRAS; the model container is not bound and Chutes picks the instance.</td>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="grade grade-partial">partial</span><br>Manifest compiled into the gateway, enforced by Edgeless&#39;s proxy; receipts carry no upstream proof.</td>
+
+
+            <td><span class="grade grade-partial">partial</span><br>SDK checks the Google-signed Confidential Space token, a caller-pinned image digest and the TLS exporter on the request socket. The pin helper reads an unsigned trust page; a plain OpenAI client with min_privacy checks nothing.</td>
+
+          <td>n/a</td>
+          <td>yes</td>
+        </tr>
+
+        <tr id="zerosignal">
+          <th><a class="underline" href="https://github.com/TxnLab/zerosignal">ZeroSignal (zs-proxy, Go and TS payer SDKs)</a>
+            <small>12307e9d · <a class="underline" href="https://github.com/amiller/awesome-private-inference/blob/main/research/router-review-2026-12-15/zerosignal.md">review</a></small>
+            <small>Require-TEE admits any attested node, including one whose bound posture forwards plaintext to xAI. On a receipt body_hash mismatch the SDK posts the first 1800 bytes of the reply on Algorand.</small></th>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="grade grade-partial">partial</span><br>Attested zs-node appraises each Tinfoil model enclave and its GPUs with its own nonce and seals to the enclave key; the payer sees only a bound &#39;upstream appraised&#39; flag, not which enclaves.</td>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="text-slate-400">—</span></td>
+
+
+            <td><span class="grade grade-partial">partial</span><br>With Require-TEE, checks the node&#39;s dstack TDX quote: UpToDate, pinned boot registers, published zs-node release, sealing key and posture in report_data. Off by default; operator config and user_config SSH keys are outside the check.</td>
+
+          <td>yes</td>
+          <td>no</td>
+        </tr>
+
       </tbody>
     </table>
   </div>

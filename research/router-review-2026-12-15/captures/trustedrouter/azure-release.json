@@ -1,0 +1,66 @@
+{
+  "accepted_hostdata": [
+    "0b57c7ba8c688bc8dd8444935037d7ac14e41b14d59e9ee14504a36b4f8964b9",
+    "e5462823968d908183bfe7b858489d017dacb7cb244551bbd1157f9454a48ac2"
+  ],
+  "api_base_url": "https://api-azure.trustedrouter.com/v1",
+  "attestation_format": "microsoft-azure-attestation-jwt",
+  "attestation_issuers": [
+    "https://trquilluaen.uaen.attest.azure.net",
+    "https://trquillsyd.eau.attest.azure.net"
+  ],
+  "attestation_type": "sevsnpvm",
+  "data_policy": {
+    "client_telemetry_content_free": true,
+    "client_telemetry_disclosure": "https://trustedrouter.com/docs/telemetry",
+    "control_plane_prompt_access": false,
+    "prompt_output_storage": false
+  },
+  "evidence_note": "MAA re-attests the SEV-SNP report; verifiers see Microsoft's assertion, not the raw hardware report or the AMD certificate chain.",
+  "hostdata": "0b57c7ba8c688bc8dd8444935037d7ac14e41b14d59e9ee14504a36b4f8964b9",
+  "measurement_type": "sev-snp-hostdata-sha256",
+  "platform": "azure-confidential-containers-sev-snp",
+  "regions": [
+    {
+      "attestation_issuer": "https://trquilluaen.uaen.attest.azure.net",
+      "attestation_url": "https://api-azure.trustedrouter.com/attestation",
+      "bundle_version": "8d45fbfbca0f456fb125360b5ce0d820",
+      "compliance_status": "azure-compliant-uvm",
+      "hostdata": "0b57c7ba8c688bc8dd8444935037d7ac14e41b14d59e9ee14504a36b4f8964b9",
+      "image_build_commit": "538427c8b451591d54e6ace7a450b2a05647597d",
+      "image_digest": "sha256:8b035387484d20b5136950239ca9fbfd26aa12a4c8c4c34e50b813cb19bc4474",
+      "launch_measurement": "dc3f5a934489232a9b1818f12a0a88d2324ced00f8ab370f40451a76b7880bc3e211849a0739642d3d6c3b2b4bfb9866",
+      "origin_hostname": "quill-enclave-uaenorth.uaenorth.azurecontainer.io",
+      "source_commit": "538427c8b451591d54e6ace7a450b2a05647597d"
+    },
+    {
+      "attestation_issuer": "https://trquillsyd.eau.attest.azure.net",
+      "attestation_url": "https://api-azure-syd.trustedrouter.com/attestation",
+      "bundle_version": "8d45fbfbca0f456fb125360b5ce0d820",
+      "compliance_status": "azure-compliant-uvm",
+      "hostdata": "e5462823968d908183bfe7b858489d017dacb7cb244551bbd1157f9454a48ac2",
+      "image_build_commit": "538427c8b451591d54e6ace7a450b2a05647597d",
+      "image_digest": "sha256:8b035387484d20b5136950239ca9fbfd26aa12a4c8c4c34e50b813cb19bc4474",
+      "launch_measurement": "dc3f5a934489232a9b1818f12a0a88d2324ced00f8ab370f40451a76b7880bc3e211849a0739642d3d6c3b2b4bfb9866",
+      "origin_hostname": "quill-enclave-australiaeast.australiaeast.azurecontainer.io",
+      "source_commit": "538427c8b451591d54e6ace7a450b2a05647597d"
+    }
+  ],
+  "release_state": "multi-region",
+  "source_commit": "538427c8b451591d54e6ace7a450b2a05647597d",
+  "source_commit_provenance": "operator-asserted",
+  "source_repo": "https://github.com/Lore-Hex/quill-cloud-proxy",
+  "tls": {
+    "hostname": "api-azure.trustedrouter.com",
+    "mode": "acme-inside-confidential-container"
+  },
+  "transparency": {
+    "bundle": "azure-release.json.bundle",
+    "certificate_identity": "https://github.com/Lore-Hex/quill-cloud-proxy/.github/workflows/publish-trust-azure.yml@refs/heads/main",
+    "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+    "newest_check": "The signature proves who wrote this record and when, not that it is the newest one. Search the transparency log for the identity above; the log is append-only, so a newer entry cannot be hidden from you. The bundle carries a Signed Entry Timestamp but no inclusion proof, so confirming log membership requires querying Rekor.",
+    "running_check": "Neither the signature nor the log says this measurement is still what is RUNNING \u2014 an unchanged deployment should carry an old signature, so age is not drift. Fetch a live attestation from api_base_url and compare it against the accepted set in this record.",
+    "transparency_log": "https://rekor.sigstore.dev",
+    "verify": "cosign verify-blob --bundle azure-release.json.bundle --certificate-identity https://github.com/Lore-Hex/quill-cloud-proxy/.github/workflows/publish-trust-azure.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com azure-release.json"
+  }
+}

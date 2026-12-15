@@ -976,6 +976,58 @@
           "cell": "Nitro gateway enclave that decrypts the prompt: nonce, E2EE to the attested key, authenticated replies, blocks on failure. Accepts any PCR0 OpenSecret has signed; GPU host checked only by the enclave."
         }
       }
+    },
+    {
+      "id": "trustedrouter",
+      "name": "TrustedRouter (confidential tier, Python/JS SDK with gateway_policy)",
+      "repo": "https://github.com/Lore-Hex/quill-cloud-proxy",
+      "commit": "d25b71a0",
+      "kind": "gateway",
+      "review": "research/router-review-2026-12-15/trustedrouter.md",
+      "event_log_hashed": null,
+      "fails_closed": true,
+      "cites_prior_work": true,
+      "providers": {
+        "own": {
+          "grade": "partial",
+          "cell": "SDK checks the Google-signed Confidential Space token, a caller-pinned image digest and the TLS exporter on the request socket. The pin helper reads an unsigned trust page; a plain OpenAI client with min_privacy checks nothing."
+        },
+        "tinfoil": {
+          "grade": "partial",
+          "cell": "Gateway checks Tinfoil's router only, accepting whatever release Tinfoil reports as latest; no nonce, no GPU check."
+        },
+        "chutes": {
+          "grade": "partial",
+          "cell": "Compiled VM pins with TDX UpToDate and NRAS; the model container is not bound and Chutes picks the instance."
+        },
+        "privatemode": {
+          "grade": "partial",
+          "cell": "Manifest compiled into the gateway, enforced by Edgeless's proxy; receipts carry no upstream proof."
+        }
+      },
+      "notes": "fails_closed describes the SDK on confidential requests only. Also routes to Maple (any PCR0 in Maple's signed GitHub history; GPU worker unchecked), Confidential.ai (operator-signed transitions accepted) and a Phala embedding route (compiled pins)."
+    },
+    {
+      "id": "zerosignal",
+      "name": "ZeroSignal (zs-proxy, Go and TS payer SDKs)",
+      "repo": "https://github.com/TxnLab/zerosignal",
+      "commit": "12307e9d",
+      "kind": "gateway",
+      "review": "research/router-review-2026-12-15/zerosignal.md",
+      "event_log_hashed": true,
+      "fails_closed": false,
+      "cites_prior_work": true,
+      "providers": {
+        "own": {
+          "grade": "partial",
+          "cell": "With Require-TEE, checks the node's dstack TDX quote: UpToDate, pinned boot registers, published zs-node release, sealing key and posture in report_data. Off by default; operator config and user_config SSH keys are outside the check."
+        },
+        "tinfoil": {
+          "grade": "partial",
+          "cell": "Attested zs-node appraises each Tinfoil model enclave and its GPUs with its own nonce and seals to the enclave key; the payer sees only a bound 'upstream appraised' flag, not which enclaves."
+        }
+      },
+      "notes": "Require-TEE admits any attested node, including one whose bound posture forwards plaintext to xAI. On a receipt body_hash mismatch the SDK posts the first 1800 bytes of the reply on Algorand."
     }
   ],
   "out_of_scope": [
