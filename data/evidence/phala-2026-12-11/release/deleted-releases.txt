@@ -1,0 +1,58 @@
+# Gateway releases that were published and later deleted, 2026-12-12 (Phala)
+#
+# Seven releases (plus their tags) were deleted from Dstack-TEE/private-ai-gateway.
+# gateway-prod-2026-11-28's release was deleted too, but its tag remains.
+# The remote now has 20 gateway-* tags: the 19 releases in
+# gateway-release-compose-digests.txt, plus gateway-prod-2026-11-28 (a tag with no release).
+#
+# Phala's explanation: some releases were tagged for a planned rollout and then
+# superseded before launch because more commits had to go in. We deleted the old
+# release and its tag and tagged a new release. Releases published while
+# immutable releases were off were not protected against this.
+#
+# Sources:
+#   beat:      this repository's watch/beat digests (date:line)
+#   changelog: https://docs.redpill.ai/changelog.md, Phala's public changelog
+#              (copy: docs.redpill.ai-changelog.md, sha256 b1ac2a3e5ed125db0eaa07379a6a3f2f53d7ca9fef3bdcd69abe08daa8a18c8c,
+#              fetched 2026-12-11T23:59Z)
+#   observed:  first capture of the compose in this repository's continuity events
+#   on-chain:  allowedComposeHashes on both Base app contracts, block 69216399 (2026-12-12T00:00Z);
+#              see ../chain/allowed-compose-hashes.txt
+#
+# release | published (UTC) | compose | did it run? | allowed on-chain now (stable/rapid)
+
+gateway-prod-2026-11-09 | 2026-11-05 00:25 (changelog, 2026-11-04 entry: "replaces the gateway-prod-2026-11-09 notice published at 16:25 PST"; not in the beat) | 3dcf9d462955a01d6f188a3dd495573d63a7dee20a0396daa25bbbf31f046a32 (changelog: gateway-prod-2026-11-04 replaced it "with the same values") | the same compose ran as gateway-prod-2026-11-04; observed from 2026-11-05T20:39Z | false/false
+
+gateway-prod-2026-11-15 | 2026-11-12 12:02 (beat 2026-11-12:23) | 04d79a230db9bb467ced4b3a0822042c5751c32d89a2b1c6801368e648356085 (beat; changelog: replaced by gateway-prod-2026-11-16 with "values unchanged" after its window "passed without a rollout") | not under this name; the same compose ran as gateway-prod-2026-11-16, observed from 2026-11-17T21:45Z | false/false
+
+gateway-prod-2026-11-20 | 2026-11-17 13:17 (beat 2026-11-17:25) | 261760d004c92eab0b6bed59a55cf3214c65d2cb543a1bed6dff371cd2650a7a (beat; changelog: replaced by gateway-prod-2026-11-21, window "passed without a rollout; the values are unchanged") | not under this name; the same compose ran as gateway-prod-2026-11-21, observed from 2026-11-22T20:20Z | false/false
+
+gateway-prod-2026-11-28 (release deleted, tag kept) | 2026-11-25 18:01 (beat 2026-11-26:20) | 4ce92f8712ffe9070c583035bd09d6c36fc4658a92001bd0a172bc165e06e2d6 (changelog) | yes, briefly. The changelog says it served from 07:09 to 07:29 PST on 2026-11-29 and was then withdrawn. This repository did not observe it (daily captures). A DCAP-verified quote from that deployment is public: tests/fixtures/gateway-attestation-live.json, added to Dstack-TEE/private-ai-gateway in commit bfce5eaf (2026-11-29) and removed in b07671a5. Checked 2026-12-12 with verifiers/dstack_tdx: TCB UpToDate, the event log replays to the quote, app-id 89c51ab8…, compose-hash 4ce92f87…, os-image-hash 4771a29e… (dstack-0.6.5), MRTD 2a674327… | false/false
+
+gateway-prod-2026-11-29 | 2026-11-26 18:40 (beat 2026-11-27:16) | not recovered from public sources | no: replaced the same day by gateway-prod-2026-11-29-2, before its window ("the window is unchanged"), not observed | cannot check without the hash
+
+gateway-prod-2026-11-29-2 | 2026-11-26 21:41 (beat 2026-11-27:16) | 6129af5d7c7fd1df6dc2e320632726212ab42313ab861b9d93c89fec70a46340 (changelog) | no: withdrawn on 2026-11-29 before its window (changelog), not observed | false/false
+
+gateway-prod-2026-12-02 | 2026-11-29 15:43 (beat 2026-11-30:19) | 9f3e68e45ebd09a008ca8325a66bc4b67c3df3bd85e9dbddbf9e211706da645c (changelog) | no: withdrawn before its window and replaced by gateway-stable-2026-12-02 (changelog), not observed | false/false
+
+gateway-stable-2026-12-02 | 2026-12-01 12:06 (changelog: "published on December 1 at 04:06 PST"; beat 2026-12-01:20) | not recovered from public sources | no: replaced at 14:10 by gateway-stable-2026-12-01, whose compose e5b009c0… then rolled out (changelog), not observed | cannot check without the hash
+
+# Immutable releases and these deletions (gateway-release-immutability.txt):
+# - GitHub applies immutability when a release is published, and only to releases
+#   published after the setting is enabled. Immutability prevents changing or
+#   deleting a release's assets, and moving or deleting its tag while the release
+#   exists. It does not prevent deleting the release. After deletion the tag can
+#   be deleted, but its name cannot be reused. Release titles and notes stay
+#   editable.
+# - Every gateway release published since 2026-12-01 12:37 UTC
+#   (gateway-rapid-2026-12-01-2) is immutable. gateway-rapid-2026-12-01,
+#   published at 11:40 UTC the same day, is not. gateway-prod-2026-11-23
+#   (published 2026-11-20 07:15) is immutable, but gateway-prod-2026-11-21
+#   (published 2026-11-22 06:08) is not. So the setting was not on continuously
+#   before 2026-12-01 [inferred from release data].
+# - Seven of the eight deleted releases were published before 2026-12-01 11:40 UTC.
+#   gateway-stable-2026-12-02 was published at 12:06 UTC, between the last
+#   non-immutable release (11:40) and the first release of the continuous run
+#   (12:37), so the release data cannot show whether it was immutable.
+# - Immutable releases make a deleted release's name unusable for different
+#   content. They do not stop a release from being deleted.

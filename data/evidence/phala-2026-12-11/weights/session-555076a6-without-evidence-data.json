@@ -1,0 +1,98 @@
+{
+ "api_version": "aci/1",
+ "channel_binding": [
+  {
+   "origin": "https://ovisocr3.usw10-61.phala.com",
+   "spki_sha256": "dadf1895035c06fb6fd61eacd16f423d5030b36aac4c6f429392dd4cb105ae27",
+   "type": "tls_spki_sha256"
+  }
+ ],
+ "claims": {
+  "extra": {
+   "app_id": "12af0aa4f9c0a4ec8564cdbca7479cbf04c5ea97",
+   "attestation_version": 2,
+   "canonical_model_id": "ath-maas/ovisocr3",
+   "compose_hash": "74a670b5fdc7916fcaa459d0797569e12997d6469761fe96fe7e16240b382ed8",
+   "compose_hash_verified": true,
+   "evidence_scope": "model_instance",
+   "gpu_boot_attestation": {
+    "cc_mode": "on",
+    "dbgstat": "disabled",
+    "devices": 1,
+    "devtools": false,
+    "evidence_sha256": "5f451b285edbedc6650248a65b4a55fa482f2c8c07d7511d1c46b173f3ad4a3f",
+    "secboot": true
+   },
+   "hotplug_off": true,
+   "kms_root_ca_public_key": "3059301306072a8648ce3d020106082a8648ce3d03010703420004ea1c6e8bc884ba04d64ca8ffe6ceb7d9e23d8e85fb261f31e31dd60bde7a28181ce327c6989d3263a2ca9abbe81dfa218dd7027df22eab479176396b0f4c637e",
+   "num_gpus": 1,
+   "num_nvswitches": 0,
+   "os_image_hash": "e6cd2f2dad00b90830f6e4b647d98056e580590adbf70b3449830c6e69de7ca5",
+   "os_image_is_dev": false,
+   "os_image_version": "0.6.7",
+   "production_os_image": true,
+   "report_data_nonce_matched": true,
+   "session_material_version": "phala-direct/1",
+   "signing_address": "0xd4c0f66f5aa359a8e18629f7245fbd29d883b065",
+   "tcb_status": "UpToDate",
+   "tdx_debug_mode": false,
+   "tdx_report": {
+    "mr_config_id": "0331790fe5d9658df13a332f5cc7ea7b7f4dd457b0222a2f69b0378a81301f1d7c000000000000000000000000000000",
+    "mr_owner": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "mr_owner_config": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "mr_seam": "eddfa0c1750b39ba6c9b039c579a5039baea307f8290fc5e3636d70e6001749dc95a368b9d8a9c50c84d1c22b5642d3c",
+    "mr_signer_seam": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "mr_td": "83baf004a06c83f6371d4d9e19c8bb1ead734ba7696e56d6b52271011394a6f24efecc27af3b5c1da41594dbfa706e97",
+    "report_format": "td10",
+    "rt_mr0": "a45647438ded59076290efd959f846920fdde4e6a671eab8f207f7b54a0dd2a788fb9eb2f0fa0a23311b6a55543ab8d8",
+    "rt_mr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
+    "rt_mr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
+    "rt_mr3": "a09fbcaf388e6fa69fe26854e7edd5c1a975e6437aa53e0a4911328e59f60ee50174e3619a869743cb2e53a6b9adc391",
+    "seam_attributes": "0000000000000000",
+    "td_attributes": "0000001000000000",
+    "tee_tcb_svn": "09030800000000000000000000000000",
+    "xfam": "e702060000000000"
+   },
+   "tdx_report_sha256": "sha256:0f274a21dfb108ef289f2bab5544ca67bd6b2f40bc90274a6da03e91a032db4d",
+   "tls_spki_from_report_data": true,
+   "trust_boundary": "phala-dstack-cvm"
+  },
+  "model_weights_provenance": {
+   "status": "unknown"
+  },
+  "no_unattested_accelerators": {
+   "reason": "dstack OS attested all 1 NVIDIA GPU(s) at boot in confidential-computing mode, measured into RTMR3 before system-ready; the attested boot configuration has num_nvswitches 0 and hotplug off",
+   "source": "hardware_proven",
+   "status": "asserted"
+  },
+  "os_known_good": {
+   "reason": "attested OS image resolves to a known production image",
+   "source": "verifier_derived",
+   "status": "asserted"
+  },
+  "serving_software_known_good": {
+   "status": "unknown"
+  },
+  "tcb_up_to_date": {
+   "reason": "platform TCB status UpToDate",
+   "source": "hardware_proven",
+   "status": "asserted"
+  },
+  "tee_attested": {
+   "reason": "private-ai-verifier/phala-direct/v1 verified the TEE quote and bound the request channel",
+   "source": "hardware_proven",
+   "status": "asserted"
+  }
+ },
+ "endpoint": "https://ovisocr3.usw10-61.phala.com",
+ "established_at": 1797011847,
+ "evidence": {
+  "digest": "sha256:4bd8cd219e343289f84083fc2fb336d4a8bb447bc256cae536fa280bc804dd47"
+ },
+ "expires_at": 1797015447,
+ "identity": {
+  "signing_address": "0xd4c0f66f5aa359a8e18629f7245fbd29d883b065"
+ },
+ "upstream_name": "phala-421",
+ "verifier_id": "private-ai-verifier/phala-direct/v1"
+}

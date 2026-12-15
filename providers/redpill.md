@@ -1,5 +1,12 @@
 # RedPill
 
+> **2026-12-11, provided by Phala (the operator):** several facts below have changed
+> since they were written: the legacy endpoint for unlisted models, logging,
+> root-key input, OS image, `api.redpill.ai` serving policy and reproduce commands.
+> Phala's dated evidence and list of affected statements are in
+> [data/evidence/phala-2026-12-11/](../data/evidence/phala-2026-12-11/README.md).
+> This page has not been re-assessed; its verdict is the maintainer's.
+
 ## Scope
 
 RedPill's public inference surface is the Attested Confidential Inference (ACI)
