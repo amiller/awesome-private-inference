@@ -143,11 +143,10 @@ BAR_NOTES: Dict[str, Dict[str, object]] = {
         "backend_attested is required. It is False on a named_upstream posture without "
         "upstream_attested: the node forwards plaintext over TLS to the named API, which "
         "presents no attestation. With upstream_attested, the node says in report_data that "
-        "it appraised the upstream's front enclave (Tinfoil's router on the observed node) "
-        "and pins its connection to it. The adapter then runs this repository's own adapter "
-        "for that upstream (tinfoil-router) and the layer carries its verdict: False when it "
-        "rejects, True only when it verifies the hardware chain. That appraisal is fetched "
-        "separately and does not show the node's connection reaches the same router. "
+        "it appraised the upstream itself (Tinfoil's model enclaves through Tinfoil's gateway "
+        "on the observed node). That remains the node's claim: an appraisal this repository "
+        "fetched separately would not be tied to the node's connection, so the adapter runs "
+        "none and the layer is unknown. "
         "code_measurement_reproducible is unknown: the adapter does not rebuild the measured "
         "zs-node image. runtime_config_fully_attested is False while allowed_envs carries host-supplied "
         "values or the measured pre-launch script appends /dstack/user_config SSH keys. "
@@ -189,7 +188,7 @@ LAYER_GAPS: Dict[str, Dict[str, Dict[str, object]]] = {
         "code_measurement_reproducible": {"kind": "impl", "reason":
             "this adapter does not rebuild the measured zs-node image from its public source; providers/zerosignal.md records the submitter's rebuild of each captured release"},
         "backend_attested": {"kind": "prov", "reason":
-            "an in_enclave posture, or an attested upstream this repository has no adapter for or could not reach, has no downstream evidence this adapter appraises"},
+            "an in_enclave posture, or an upstream the node says it appraised itself, has no downstream evidence this adapter appraises; the node's upstream appraisal is not repeated here"},
     },
     "venice": {
         "prod_os_image": {"kind": "prov", "issue": 11, "reason":

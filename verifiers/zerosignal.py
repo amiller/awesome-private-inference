@@ -39,10 +39,10 @@ providers/zerosignal.md records the submitter's rebuild); the release-skeleton t
 upstream's handling of the forwarded prompt; the relay hop. The verdict is
 therefore never `verified`.
 
-When the bound posture claims an attested upstream that this repository has its
-own adapter for (Tinfoil's router), the live path runs that adapter and the
-backend layer carries its verdict. It cannot show that the node's pinned
-connection reaches the router instance it appraised.
+A bound posture may claim that the node appraised its upstream itself
+(`upstream_attested`). The claim is bound, but this adapter does not appraise
+that upstream: an appraisal fetched separately would not show what the node's
+own connection reaches. The backend layer is then unknown, never a pass.
 """
 from __future__ import annotations
 
@@ -123,10 +123,14 @@ def node_box_key(operator_id: int, node_id: int) -> bytes:
 
 
 def fetch_node_box(network: str, operator_id: int, node_id: int, timeout: int = 30) -> bytes:
+    """The node's registry record; empty when the registry has none, which the
+    appraisal refuses rather than reporting as an outage."""
     n = NETWORKS[network]
     name = urlquote(base64.b64encode(node_box_key(operator_id, node_id)).decode())
     response = requests.get(f"{n['algod']}/v2/applications/{n['app_id']}/box?name=b64:{name}",
                             timeout=timeout)
+    if response.status_code == 404:
+        return b""
     response.raise_for_status()
     return base64.b64decode(response.json()["value"])
 
@@ -283,6 +287,8 @@ def report_data_lower(recipient: str, operator_id: int) -> bytes:
 
 def h_app(entries: Optional[List[Any]]) -> bytes:
     rows = []
+    if entries is not None and not isinstance(entries, list):  # node-supplied: 5, true, an object
+        raise BindingError("malformed_model_entry")
     for entry in entries or []:
         if not isinstance(entry, dict):
             raise BindingError("malformed_model_entry")
@@ -409,47 +415,20 @@ def _compose_facts(app_compose: str) -> Dict[str, Any]:
     }
 
 
-# Upstreams this repository can appraise on its own, keyed by the host a bound
-# posture names: (route id, how to run that route's adapter).
-def _tinfoil_router():
-    from . import tinfoil
-    return tinfoil.verify("", "", "router")
-
-
-UPSTREAM_ADAPTERS = {"inference.tinfoil.sh": ("tinfoil-router", _tinfoil_router)}
-
-
 def appraise_upstream(posture: Any) -> Optional[Dict[str, Any]]:
-    """Run this repository's own adapter on the upstream a posture claims to
-    have appraised. None when the posture claims no attested upstream.
+    """Record the upstream a posture claims the node appraised. None when the
+    posture claims no attested upstream.
 
-    The appraisal is ours, fetched separately: it does not show that the
-    node's pinned connection reaches the same router instance or key."""
+    Never appraised here: an appraisal this repository fetched on its own would
+    not be tied to the node's connection, so it could not stand for the hop
+    the prompt takes."""
     if not isinstance(posture, dict) or posture.get("upstream_attested") is not True:
         return None
     url = posture.get("upstream_base_url")
     host = urlparse(url).hostname if isinstance(url, str) else None
-    if host not in UPSTREAM_ADAPTERS:
-        return {"route": None, "host": host, "status": "not_checked",
-                "reason": "this repository has no adapter for this upstream", "backend_attested": None}
-    route, run = UPSTREAM_ADAPTERS[host]
-    try:
-        report = run()
-    except Exception as exc:  # the upstream's own fetch or parse failed
-        return {"route": route, "host": host, "status": "unavailable",
-                "reason": f"{type(exc).__name__}: {exc}", "backend_attested": None}
-    status = report.details.get("verification_status")
-    # Rejected under this repository's policy for that route, or as far as its
-    # adapter goes with the hardware chain verified. Anything else is unknown.
-    if status == "rejected":
-        verdict: Optional[bool] = False
-    elif status == "not_checked" and report.scorecard.hardware_signature_verified is True:
-        verdict = True
-    else:
-        verdict = None
-    return {"route": route, "host": host, "status": status,
-            "reason": report.details.get("verification_reason") or report.error,
-            "backend_attested": verdict}
+    return {"host": host, "status": "not_checked",
+            "reason": "the node's own appraisal of this upstream is not repeated here",
+            "backend_attested": None}
 
 
 def verify_bundle(bundle: Dict[str, Any], details: Dict[str, Any], *, box: bytes,
@@ -467,7 +446,9 @@ def verify_bundle(bundle: Dict[str, Any], details: Dict[str, Any], *, box: bytes
         reasons.append(f"signing_addr: {exc}")
     registry = registry_match(box, signing_pub, base_url)
     registry_ok = all(registry.values())
-    if not registry_ok:
+    if not box:
+        reasons.append(f"no registry record for node {operator_id}/{node_id} (escrow box lookup returned 404)")
+    elif not registry_ok:
         reasons.append("registry record does not name this signing key and base URL")
     ephemeral, ephemeral_reason = check_ephemeral(details, signing_pub, now, operator_id,
                                                   node_id, deployment)
@@ -489,6 +470,8 @@ def verify_bundle(bundle: Dict[str, Any], details: Dict[str, Any], *, box: bytes
         appraisal = dstack_tdx.dcap_verify(quote_hex)
         tdx_verified, tcb_status = True, appraisal.status
         advisories = list(getattr(appraisal, "advisory_ids", []) or [])
+        if tcb_status not in dstack_tdx.TCB_CURRENT_STATUSES:
+            reasons.append(f"TCB status {tcb_status} is not current")
     except Exception as exc:  # appraisal failure is not a measurement claim
         tdx_verified, tcb_status, advisories = False, None, []
         reasons.append(f"Intel PCS appraisal failed: {type(exc).__name__}")
@@ -497,7 +480,7 @@ def verify_bundle(bundle: Dict[str, Any], details: Dict[str, Any], *, box: bytes
     try:
         measured = dstack_tdx.attestation_measurements(quote_hex, json.loads(bundle.get("event_log") or "[]"))
         replay_ok, replay_error = True, None
-    except (dstack_tdx.EventLogError, ValueError) as exc:
+    except (dstack_tdx.EventLogError, ValueError, TypeError) as exc:  # node-supplied shape
         measured, replay_ok, replay_error = None, False, str(exc)
         reasons.append(f"event log: {exc}")
 
@@ -532,17 +515,20 @@ def verify_bundle(bundle: Dict[str, Any], details: Dict[str, Any], *, box: bytes
     posture = bundle.get("posture") if isinstance(bundle.get("posture"), dict) else None
     terminates = (posture or {}).get("plaintext_terminates")
     # upstream_attested is bound in report_data: the node says it appraised the
-    # upstream's front enclave. The backend layer then carries this repository's
-    # own appraisal of that upstream, when one was run, and is unknown otherwise.
-    # An upstream with no evidence at all is False.
+    # upstream itself. That stays the node's claim (appraise_upstream), so the
+    # backend layer is unknown. An upstream with no evidence at all is False.
     upstream_attested = (posture or {}).get("upstream_attested") is True
     if not upstream_attested:
         backend: Optional[bool] = False if terminates == "named_upstream" else None
     else:
         backend = (upstream or {}).get("backend_attested")
     allowed_envs = facts.get("allowed_envs") or []
-    attested_models = sorted(e.get("model_id") for e in (bundle.get("app_models") or [])
-                             if isinstance(e, dict))
+    app_models = bundle.get("app_models")
+    attested_models = sorted(e["model_id"] for e in (app_models if isinstance(app_models, list) else [])
+                             if isinstance(e, dict) and isinstance(e.get("model_id"), str))
+    model_ok = not model or model in attested_models
+    if not model_ok:
+        reasons.append(f"model {model} is not in the node's attested catalog")
     scorecard = ScoreCard(
         tdx_verified=tdx_verified,
         tcb_current=(tcb_status in dstack_tdx.TCB_CURRENT_STATUSES) if tdx_verified else None,
@@ -562,8 +548,8 @@ def verify_bundle(bundle: Dict[str, Any], details: Dict[str, Any], *, box: bytes
         backend_attested=backend,
     )
     binding_ok = all(getattr(scorecard, f) is True for f in (
-        "tdx_verified", "tee_debug_disabled", "event_log_replayed", "compose_hash_committed",
-        "report_data_binds_key", "nonce_bound")) and registry_ok
+        "tdx_verified", "tcb_current", "tee_debug_disabled", "event_log_replayed",
+        "compose_hash_committed", "report_data_binds_key", "nonce_bound")) and registry_ok and model_ok
     boot_ok = boot["boot_config"] is True and boot["hardware_config"] is True
     if binding_ok and boot_ok:
         status, reason = "not_checked", (
@@ -646,8 +632,10 @@ def verify(api_key: str, base_url: str, model: str = "", network: str = "mainnet
         if response.status_code != 200:
             return _err(base, f"attestation HTTP {response.status_code}")
         bundle = response.json()
+        if not isinstance(bundle, dict):
+            return _err(base, "attestation body is not a JSON object")
         box = fetch_node_box(network, operator_id, node_id)
-    except (requests.RequestException, KeyError, ValueError) as exc:
+    except (requests.RequestException, KeyError, ValueError, TypeError) as exc:
         return _err(base, f"{type(exc).__name__}: {exc}")
     return verify_bundle(bundle, details, box=box, deployment=network_deployment(network),
                          base_url=base, operator_id=operator_id, node_id=node_id,
