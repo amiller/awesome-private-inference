@@ -51,7 +51,11 @@ def test_all_retained_near_quotes_validate_against_pins():
 
 
 def test_tampering_each_register_is_rejected():
-    _, os_hash, parsed = next(iter(_quotes()))
+    # Tamper a quote whose OS image is pinned; an unpinned one is rejected
+    # before its registers are compared.
+    pinned = {e["os_image_hash"] for e in
+              json.loads(dstack_boot_registers.POLICY_PATH.read_text())["entries"]}
+    _, os_hash, parsed = next(q for q in _quotes() if q[1] in pinned)
     for reg in ("mrtd", "rtmr1", "rtmr2"):
         bad = dict(parsed)
         bad[reg] = ("0" if bad[reg][0] != "0" else "1") + bad[reg][1:]
