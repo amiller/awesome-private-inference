@@ -46,6 +46,9 @@ AUDIT_LEDGERS = {
     "tinfoil": ("tinfoil_confidential-model-router.json", "bundle_digest", 64),
     "chutes": ("chutes_tee.json", "mrtd", 96),
 }
+# A ledger covers only these models' identities; other rows of the provider are
+# counted as unledgered, never as backlog the ledger could clear.
+LEDGER_MODELS = {"tinfoil": {"router"}}
 
 # What string names the running code version, per provider, whether it is a content
 # hash (a real audit unit) or a mutable tag (names nothing), and — critically — where
@@ -166,12 +169,15 @@ def compute(latest: dict | None = None) -> dict:
     for prov, (fname, keyf, keylen) in AUDIT_LEDGERS.items():
         path = DATA / "audits" / fname
         entries, meta = load_audit_ledger(path, keyf, key_length=keylen)
-        obs = {v for (p, _), o in versions.items() if p == prov for _, v in o}
+        scope = LEDGER_MODELS.get(prov)
+        obs = {v for (p, m), o in versions.items() if p == prov and (scope is None or m in scope) for _, v in o}
+        unledgered = {v for (p, m), o in versions.items() if p == prov and scope is not None and m not in scope for _, v in o} - obs
         aud = {v for v in obs if audit_match(v, entries)}
         la = max((e["audited_at"] for e in meta.values()), default=None)
         audit_by_provider[prov] = {
             "builds_observed": len(obs), "builds_reviewed": len(aud),
             "backlog": len(obs) - len(aud), "last_audit": la,
+            "unledgered": len(unledgered),
         }
         # tuple-key the union so a chutes mrtd and a tinfoil digest can't collide
         all_observed |= {(prov, v) for v in obs}
@@ -236,6 +242,7 @@ def compute(latest: dict | None = None) -> dict:
             "builds_reviewed": len(all_reviewed),
             "backlog": len(all_observed) - len(all_reviewed),
             "last_audit": last_audit,
+            "unledgered": sum(v["unledgered"] for v in audit_by_provider.values()),
             "days_since_last_audit": (today - datetime.date.fromisoformat(last_audit)).days if last_audit else None,
             "by_provider": audit_by_provider,
         },
