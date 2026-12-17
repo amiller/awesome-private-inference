@@ -1,5 +1,5 @@
 {
-  "captures": 27,
+  "captures": 28,
   "changes": [
     {
       "at": "2026-11-19T21:32:19.000000Z",
@@ -392,6 +392,30 @@
         "prod/glm-5.3-flash-vllm-pd2x2.yaml@4a1236e4fdf919345b42071597a4c0e907fc544e:1c92e074af96b33f7dd7d12482c79700fd022d515f80860c1d6612c93e6b6e3d"
       ],
       "run_id": "20261211T063612.602802Z-966a3d7a9e55"
+    },
+    {
+      "at": "2026-12-16T06:34:28.847504Z",
+      "field": "machine_facts_sha256",
+      "new": [
+        "0185ca8c5f64dd0e3c694d20b45d9d303d5b568e2a0816a7359a3bcd40fe9186"
+      ],
+      "old": [
+        "7a4cf333919d3f07305790775891c9f189f64cb6a9b9179ba83957e43dbd1a3d"
+      ],
+      "run_id": "20261216T063428.847512Z-7f4a65869f68"
+    },
+    {
+      "at": "2026-12-16T06:34:28.847504Z",
+      "field": "running",
+      "new": [
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@0a51138ef3ec104706c40a53dab0c3bcea75d7b3:b2d8b87cf185ff809f662ce276c2487da852e9903fe5fe0f0dbc3980af49f4ba",
+        "prod/glm-5.3-flash-vllm-pd2x2.yaml@9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1:b417a8f3c580e72ab5a8aa970f6185af5fd444aed94a43029d7f34a429a04ea7"
+      ],
+      "old": [
+        "prod/GLM-5.3-Flash-SGL-TP4.yaml@0a51138ef3ec104706c40a53dab0c3bcea75d7b3:b2d8b87cf185ff809f662ce276c2487da852e9903fe5fe0f0dbc3980af49f4ba",
+        "prod/glm-5.3-flash-vllm-pd2x2.yaml@4a1236e4fdf919345b42071597a4c0e907fc544e:1c92e074af96b33f7dd7d12482c79700fd022d515f80860c1d6612c93e6b6e3d"
+      ],
+      "run_id": "20261216T063428.847512Z-7f4a65869f68"
     }
   ],
   "deploy_actions": [
@@ -4889,10 +4913,106 @@
       "sha256": "5c96f21954139c78222c11d09e798d77c949efa7c1181d4127d02c21cc947b64",
       "tag": "ef96e7f8e54ce28c2bfbbe94c579606bdf56368f",
       "timestamp": "2026-12-07T00:58:19.191057315+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "b417a8f3c580e72ab5a8aa970f6185af5fd444aed94a43029d7f34a429a04ea7",
+      "services": [
+        "model-vllm-glm53-a-decode0",
+        "model-vllm-glm53-a-prefill0",
+        "model-vllm-glm53-b-decode0",
+        "model-vllm-glm53-b-prefill0",
+        "pd-router-glm53-a",
+        "pd-router-glm53-b",
+        "proxy-glm53",
+        "nginx",
+        "dcgm-glm53",
+        "node-exporter-glm53",
+        "otelcol-contrib",
+        "model-proxy-registrar"
+      ],
+      "sha256": "9349599d035634b09a42d432f0f00970de0c7662953fa420c9aecb0f1af4101e",
+      "tag": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "timestamp": "2026-12-16T05:17:39.035030+00:00"
+    },
+    {
+      "action": "compose_down",
+      "bound": true,
+      "commit": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "services": [
+        "model-proxy-registrar"
+      ],
+      "sha256": "ac7b4e81ad7a6bc3fec74986d79d112311d0675a70c63f34006e646320b75af6",
+      "tag": "4a1236e4fdf919345b42071597a4c0e907fc544e",
+      "timestamp": "2026-12-16T05:22:12.066806484+00:00"
+    },
+    {
+      "action": "compose_down",
+      "bound": true,
+      "commit": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "services": [
+        "nginx"
+      ],
+      "sha256": "e0cb4202c77c88dbdc0b5e2e8bd71f8626c85fdb4d0085220e5cd62effbd0d9b",
+      "tag": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "timestamp": "2026-12-16T06:02:56.837482269+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "b417a8f3c580e72ab5a8aa970f6185af5fd444aed94a43029d7f34a429a04ea7",
+      "services": [
+        "model-vllm-glm53-a-decode0",
+        "model-vllm-glm53-a-prefill0",
+        "model-vllm-glm53-b-decode0",
+        "model-vllm-glm53-b-prefill0",
+        "pd-router-glm53-a",
+        "pd-router-glm53-b",
+        "proxy-glm53",
+        "dcgm-glm53",
+        "node-exporter-glm53",
+        "otelcol-contrib"
+      ],
+      "sha256": "aae6db8c297378b929ab4b0939934b7a0a93246aec96d3614ef320b25fe887f1",
+      "tag": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "timestamp": "2026-12-16T06:02:57.236389790+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "b417a8f3c580e72ab5a8aa970f6185af5fd444aed94a43029d7f34a429a04ea7",
+      "services": [
+        "nginx"
+      ],
+      "sha256": "5a39f0dc17484acfa9760500a1e715d32c0a4f5cf206adcfd56095d9bac4d8ba",
+      "tag": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "timestamp": "2026-12-16T06:03:45.705497181+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "file": "prod/glm-5.3-flash-vllm-pd2x2.yaml",
+      "file_sha256": "b417a8f3c580e72ab5a8aa970f6185af5fd444aed94a43029d7f34a429a04ea7",
+      "services": [
+        "model-proxy-registrar"
+      ],
+      "sha256": "0937274db80ce77a4ba1a8d8622f3a9e22458ef82ec85cafa9bfdd7ea324d430",
+      "tag": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "timestamp": "2026-12-16T06:04:01.530484140+00:00"
     }
   ],
   "first_seen": "2026-11-17T21:45:37.000000Z",
   "instance_id": "19aea1693533dc2d529db03e3f725f20bde8d66d",
   "label": "gpu03",
-  "last_seen": "2026-12-15T10:49:11.021295Z"
+  "last_seen": "2026-12-16T06:34:28.847504Z"
 }

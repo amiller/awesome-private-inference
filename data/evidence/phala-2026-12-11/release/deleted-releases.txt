@@ -29,13 +29,31 @@ gateway-prod-2026-11-20 | 2026-11-17 13:17 (beat 2026-11-17:25) | 261760d004c92e
 
 gateway-prod-2026-11-28 (release deleted, tag kept) | 2026-11-25 18:01 (beat 2026-11-26:20) | 4ce92f8712ffe9070c583035bd09d6c36fc4658a92001bd0a172bc165e06e2d6 (changelog) | yes, briefly. The changelog says it served from 07:09 to 07:29 PST on 2026-11-29 and was then withdrawn. This repository did not observe it (daily captures). A DCAP-verified quote from that deployment is public: tests/fixtures/gateway-attestation-live.json, added to Dstack-TEE/private-ai-gateway in commit bfce5eaf (2026-11-29) and removed in b07671a5. Checked 2026-12-12 with verifiers/dstack_tdx: TCB UpToDate, the event log replays to the quote, app-id 89c51ab8…, compose-hash 4ce92f87…, os-image-hash 4771a29e… (dstack-0.6.5), MRTD 2a674327… | false/false
 
-gateway-prod-2026-11-29 | 2026-11-26 18:40 (beat 2026-11-27:16) | not recovered from public sources | no: replaced the same day by gateway-prod-2026-11-29-2, before its window ("the window is unchanged"), not observed | cannot check without the hash
+gateway-prod-2026-11-29 | 2026-11-26 18:40 (beat 2026-11-27:16) | not recoverable: the file was not kept, and no public copy exists | no: replaced the same day by gateway-prod-2026-11-29-2, before its window ("the window is unchanged"), not observed. No compose hash was added to the stable app contract between 2026-11-24 19:59 and 2026-11-29 13:49 (see "On-chain additions" below). So its compose was allowed only if it was the same as a compose added before 2026-11-24, that is an earlier release's or one of the five unidentified hashes | its hash is unknown; see "On-chain additions"
 
 gateway-prod-2026-11-29-2 | 2026-11-26 21:41 (beat 2026-11-27:16) | 6129af5d7c7fd1df6dc2e320632726212ab42313ab861b9d93c89fec70a46340 (changelog) | no: withdrawn on 2026-11-29 before its window (changelog), not observed | false/false
 
 gateway-prod-2026-12-02 | 2026-11-29 15:43 (beat 2026-11-30:19) | 9f3e68e45ebd09a008ca8325a66bc4b67c3df3bd85e9dbddbf9e211706da645c (changelog) | no: withdrawn before its window and replaced by gateway-stable-2026-12-02 (changelog), not observed | false/false
 
-gateway-stable-2026-12-02 | 2026-12-01 12:06 (changelog: "published on December 1 at 04:06 PST"; beat 2026-12-01:20) | not recovered from public sources | no: replaced at 14:10 by gateway-stable-2026-12-01, whose compose e5b009c0… then rolled out (changelog), not observed | cannot check without the hash
+gateway-stable-2026-12-02 | 2026-12-01 12:06 (changelog: "published on December 1 at 04:06 PST"; beat 2026-12-01:20) | e5b009c0d5c3dd7bb543d890b935463f49d892deadc6bda341c80ba9e1ae2e08 [inferred]: the only stable compose hash added on chain that day, added at 12:05:29 UTC, one minute before publication. It is the compose of gateway-stable-2026-12-01 (published 14:10, still public), so the release was re-tagged with the correct date. If it had carried a different compose, that compose was never authorized | ran as gateway-stable-2026-12-01 | false/false (e5b009c0 was removed 2026-12-05)
+
+# On-chain additions to the stable app contract (0x89c51ab856bee41efe78c40309a4deb277a02a0f, Base), added 2026-12-15:
+# - ComposeHashAdded events, fetched with eth_getLogs (topic 0xfecb3430…) from
+#   https://base-rpc.publicnode.com over blocks 61800000 (2026-11-24 19:59 UTC)
+#   to 64400000. Exactly two:
+#     block 63849094, 2026-11-29 13:49 UTC, 4ce92f87… (gateway-prod-2026-11-28)
+#       tx 0x935373844c05782df7bf92409d2b136e6c8f8626e57021dc683514d6252adf92
+#     block 64205396, 2026-11-30 09:37 UTC, 9f3e68e4… (gateway-prod-2026-12-02)
+#       tx 0xe25de11ef51fcb0e234279da0f8ae5bed068c3d6a53480d2461fdc88152ac64e
+# - From 2026-11-30 the owner is the Safe 0x1F2309c1856B73821919Dc3fEe40845703C87D4C.
+#   Its executed transactions (Safe Transaction Service, Base) add one stable
+#   compose hash on 2026-12-01: e5b009c0… at 12:05:29 UTC, block 64681769,
+#   tx 0x705d6debe2992a3c3cc8e761aa7f7f2c6104ea6bd396bbd53ef476a4200f0ac9.
+# - The five hashes the Safe removed on 2026-12-01 that are not named above
+#   (075b0b00…, 592e4f83…, 66e91ac6…, 6daac313…, 8652d7ef…) were added before
+#   2026-11-24 19:59 UTC, before gateway-prod-2026-11-29 was published.
+# - So no new compose was authorized between gateway-prod-2026-11-29's publication
+#   and gateway-prod-2026-11-28's rollout on 2026-11-29.
 
 # Immutable releases and these deletions (gateway-release-immutability.txt):
 # - GitHub applies immutability when a release is published, and only to releases

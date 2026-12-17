@@ -1,5 +1,5 @@
 {
-  "captures": 47,
+  "captures": 48,
   "changes": [
     {
       "at": "2026-11-20T21:04:38.000000Z",
@@ -567,6 +567,28 @@
         "prod/pack-small-models.yaml@ef96e7f8e54ce28c2bfbbe94c579606bdf56368f:3de1958fe517193c0b439a234faddc00ed3a1de96b0cefbd0925c5b9d368588b"
       ],
       "run_id": "20261215T104911.021303Z-9268e868ea8e"
+    },
+    {
+      "at": "2026-12-16T06:34:28.847504Z",
+      "field": "machine_facts_sha256",
+      "new": [
+        "59b8be6e2c37a82114f67c2795a05b98bdbe91307f1ad90b4a98b5152e39c187"
+      ],
+      "old": [
+        "f96a69e4db5d5feac7978aaa5b69a170fb037c3bb0e4a41036af8f11657ae778"
+      ],
+      "run_id": "20261216T063428.847512Z-7f4a65869f68"
+    },
+    {
+      "at": "2026-12-16T06:34:28.847504Z",
+      "field": "running",
+      "new": [
+        "prod/pack-small-models.yaml@93fc07fc2d98342b465b77bf701e4652327b1742:5acd98e0538dbcf76eae63221bf56ab0c0dc99fa27c3fdcf6235002a0f9a4b22"
+      ],
+      "old": [
+        "prod/pack-small-models.yaml@7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5:a08263aadb1e47efa5e4c9750f87a6c8369ae2096fa7a1e50141a0b7f2347111"
+      ],
+      "run_id": "20261216T063428.847512Z-7f4a65869f68"
     }
   ],
   "deploy_actions": [
@@ -4496,10 +4518,146 @@
       "sha256": "b317cf402ff699406ad4e981b4e68b8ec941d60c4f11d6b1d8c6c750f142e979",
       "tag": "7b1b611c99a5ca1353cc9e07c93445d4b9eb64a5",
       "timestamp": "2026-12-09T03:10:46.690301952+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "93fc07fc2d98342b465b77bf701e4652327b1742",
+      "file": "prod/util-pull-sage.yaml",
+      "file_sha256": "f8a08a62309d2a0f9ba835c334a7684e4cc865b6cfc4302142ee46e3bdf9a45f",
+      "services": [
+        "sage-pull"
+      ],
+      "sha256": "3f91048d9aed17c3d16426c782bd3d4451f46d3dbe9276de8f9732ba63391cd2",
+      "tag": "93fc07fc2d98342b465b77bf701e4652327b1742",
+      "timestamp": "2026-12-15T17:30:32.615255142+00:00"
+    },
+    {
+      "action": "compose_down",
+      "bound": true,
+      "commit": "93fc07fc2d98342b465b77bf701e4652327b1742",
+      "file": "prod/util-pull-sage.yaml",
+      "services": [
+        "sage-pull"
+      ],
+      "sha256": "4dce0d7afda28e25e19d398339a52e8a0d473866f139c71811574e96d2543d7d",
+      "tag": "93fc07fc2d98342b465b77bf701e4652327b1742",
+      "timestamp": "2026-12-15T17:31:34.582399232+00:00"
+    },
+    {
+      "action": "compose_up",
+      "bound": true,
+      "commit": "93fc07fc2d98342b465b77bf701e4652327b1742",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "5acd98e0538dbcf76eae63221bf56ab0c0dc99fa27c3fdcf6235002a0f9a4b22",
+      "services": [
+        "sage"
+      ],
+      "sha256": "890b1c5c298a8123d1f04a5e690e41e2047cb248fe9c486fb715b7238f5b654d",
+      "tag": "93fc07fc2d98342b465b77bf701e4652327b1742",
+      "timestamp": "2026-12-15T17:31:51.396617164+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "b573800c2fbb51d22ffc08841eb1fce928664bad8b25e570ccc05f50d2d94161",
+      "services": [
+        "model-sg-flux2-klein-4b-tp1",
+        "model-sg-glm53-w4afp8-tp2-r1",
+        "model-sg-glm53-w4afp8-tp2-r2",
+        "model-sg-qwen36-35b-a3b-fp8-tp1-r1",
+        "model-sg-qwen38-27b-fp8-tp1-coloc",
+        "proxy-flux2-klein-4b",
+        "proxy-glm53",
+        "proxy-privacy-filter",
+        "proxy-qwen3-embedding-0.6b",
+        "proxy-qwen3-reranker-0.6b",
+        "proxy-qwen36-35b-a3b",
+        "proxy-qwen38-27b",
+        "proxy-qwen38-27b-abliterated",
+        "proxy-qwen3vl-30b-a3b",
+        "proxy-whisper-large-v3",
+        "otelcol-contrib",
+        "nginx",
+        "nginx-qwen38"
+      ],
+      "sha256": "fab8e665870addd10f38369d6a19ad41ca9bc80e280a2aa76b337c031bce5bcd",
+      "tag": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "timestamp": "2026-12-16T06:22:11.813713309+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "b573800c2fbb51d22ffc08841eb1fce928664bad8b25e570ccc05f50d2d94161",
+      "services": [
+        "model-downloader",
+        "nginx",
+        "model-proxy-registrar",
+        "model-downloader-qwen36",
+        "proxy-qwen36-35b-a3b",
+        "model-sg-qwen36-35b-a3b-fp8-tp1-r1",
+        "model-downloader-qwen38",
+        "proxy-qwen38-27b",
+        "model-sg-qwen38-27b-fp8-tp1-coloc",
+        "nginx-qwen38",
+        "qwen38-lora-adapter-downloader",
+        "proxy-qwen38-27b-abliterated",
+        "proxy-glm53",
+        "sidecar-glm53-netns-a",
+        "model-vllm-glm53-a-prefill0",
+        "model-vllm-glm53-a-decode0",
+        "pd-router-glm53-a",
+        "model-sg-glm53-w4afp8-tp2-r1",
+        "model-sg-glm53-w4afp8-tp2-r2",
+        "glm53-ghost-aggregator",
+        "model-downloader-flux2",
+        "proxy-flux2-klein-4b",
+        "model-sg-flux2-klein-4b-tp1",
+        "model-downloader-qwen3vl",
+        "proxy-qwen3vl-30b-a3b",
+        "model-vllm-qwen3vl-30b-a3b-fp8-tp1",
+        "model-downloader-qwen3-embedding",
+        "proxy-qwen3-embedding-0.6b",
+        "model-vllm-qwen3-embedding-0.6b-tp1",
+        "model-downloader-qwen3-reranker"
+      ],
+      "sha256": "3da27791f796f87f976e50d2ef5b7c9e9a9a4878ddb080ca5e7b180a31c494ed",
+      "tag": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "timestamp": "2026-12-16T06:29:32.562383221+00:00"
+    },
+    {
+      "action": "compose_stage",
+      "bound": true,
+      "commit": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "file": "prod/pack-small-models.yaml",
+      "file_sha256": "b573800c2fbb51d22ffc08841eb1fce928664bad8b25e570ccc05f50d2d94161",
+      "services": [
+        "proxy-qwen3-reranker-0.6b",
+        "model-vllm-qwen3-reranker-0.6b-tp1",
+        "model-downloader-whisper",
+        "proxy-whisper-large-v3",
+        "model-vllm-whisper-large-v3-tp1",
+        "model-downloader-privacy-filter",
+        "proxy-privacy-filter",
+        "model-privacy-filter",
+        "dcgm-privacy-filter",
+        "dcgm-qwen36-35b-a3b",
+        "dcgm-glm53",
+        "dcgm-shared-gpu3",
+        "engine-egress-probe",
+        "otelcol-contrib"
+      ],
+      "sha256": "51ad6f4eacbf720b5d2ee29676cb3737d459fffd95411f1f7a0e276d499d2aee",
+      "tag": "9a35b9fb514e09ecb3a39ec3820f11a8d447b4a1",
+      "timestamp": "2026-12-16T06:31:20.582375244+00:00"
     }
   ],
   "first_seen": "2026-11-16T22:52:58.000000Z",
   "instance_id": "a8a25faab3ef437d2da809382e05e59e3c55a0f5",
   "label": "gpu13",
-  "last_seen": "2026-12-15T10:49:11.021295Z"
+  "last_seen": "2026-12-16T06:34:28.847504Z"
 }
