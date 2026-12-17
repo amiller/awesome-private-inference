@@ -32,6 +32,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import datetime
 import glob
 import json
 import sys
@@ -45,7 +46,7 @@ DAMP_RUNS = 2  # consecutive failing snapshots before a "down" finding
 
 
 def parse_ts(ts: str) -> float:
-    return time.mktime(time.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
+    return datetime.datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp()
 
 
 def recent_snapshots(n: int = 4) -> list[dict]:
