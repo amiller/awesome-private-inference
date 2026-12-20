@@ -37,8 +37,6 @@ B. Write the brief to {{ARCHIVE}}/{{DATE}}-brief.md. This is what people read, s
    - End with one open question the items raise.
    - Last line: "Full ledger: https://github.com/amiller/awesome-private-inference/blob/main/watch/beat/{{DATE}}.md"
    Previous briefs are the {{HISTORY}}/*-brief.md files; do not repeat their headlines unless something changed.
-C. If there is at least one new item, publish ONE entry to each router instance, both carrying the brief, not the ledger:
-   - shaperotator: call `mcp__shaperotator__router_write` with summary = the brief's first paragraph as plain text, oneliner = the brief's title without "# ", tags = ["private-inference", "beat-digest", "holding:llm-tee-inference-provider-logs"], content = the brief markdown, client = "code", model = your model id, _skill_executed = true, _confirmed = true.
-   - public: call `mcp__public__router_write_entry` with client = "code", entry = the brief markdown, search_keywords = ["private-inference", "beat-digest", "tee"], sensitivity_check = "Automated digest of public news and public repositories only."
+C. If there is at least one new item, publish ONE entry to the shaperotator router carrying the brief, not the ledger: call `mcp__shaperotator__router_write` with summary = the brief's first paragraph as plain text, oneliner = the brief's title without "# ", tags = ["private-inference", "beat-digest", "holding:llm-tee-inference-provider-logs"], content = the brief markdown, client = "code", model = your model id, _skill_executed = true, _confirmed = true. The public router gets only the weekly roundup (watch/beat-weekly.sh), never the daily brief.
    If nothing is new, write both files and do not post.
-D. Finally, print the brief and each router call's result.
+D. Finally, print the brief and the router call's result.

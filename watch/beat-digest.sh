@@ -87,7 +87,7 @@ if [ "$MODE" = dry ]; then
 else
   BASE_TOOLS="$BASE_TOOLS,Bash"
   TOOLS="$TOOLS,Bash(gh:*),Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(jq:*),Bash(ls:*)"
-  [ "$BRIEF" = yes ] && TOOLS="$TOOLS,mcp__shaperotator__router_write,mcp__public__router_write_entry"
+  [ "$BRIEF" = yes ] && TOOLS="$TOOLS,mcp__shaperotator__router_write"
   PUBLISH_INSTRUCTION="LIVE RUN: follow the publication instructions below."
 fi
 # --tools restricts the base tool inventory as well as the approval allowlist;
