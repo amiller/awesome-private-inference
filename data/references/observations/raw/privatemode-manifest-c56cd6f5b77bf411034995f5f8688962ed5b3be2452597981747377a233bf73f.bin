@@ -1,0 +1,155 @@
+{
+  "Policies": {
+    "1100c5c1143ae4b819a63fe13f37425de1a217561f4a0b25a3c897e991b8a30a": {
+      "SANs": [
+        "continuum-etcd-client",
+        "workload-gpt-oss-120b"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-8bdb2a/workload-gpt-oss-120b"
+    },
+    "2f85c01eb60717c74d891c70c7456c1ef8568e2ecc45d00db8fb255067788be3": {
+      "SANs": [
+        "continuum-etcd-client",
+        "workload-deepseek-v4-1-flash"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-8bdb2a/workload-deepseek-v4-1-flash"
+    },
+    "305d2e20e13c875c8304fe07b5d9c92a7444fba46bea19e95c3d6992b300e36a": {
+      "SANs": [
+        "coordinator"
+      ],
+      "WorkloadSecretID": "apps/v1/StatefulSet/continuum-8bdb2a/coordinator",
+      "Role": "coordinator"
+    },
+    "378662a54dae4b3f727576d197f4e89efd8127eb14729909ccf0388a85ab3c11": {
+      "SANs": [
+        "continuum-etcd-client",
+        "workload-deepseek-ocr-2"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-8bdb2a/workload-deepseek-ocr-2"
+    },
+    "39b227e58bd1770419f274064409463700830c9e48f8846fe794ae2a16760391": {
+      "SANs": [
+        "continuum-etcd-client",
+        "workload-glm-5-3"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-8bdb2a/workload-glm-5-3"
+    },
+    "608dbfef0d1580dc30744e45b0737ae942bf61914d822c42777b44d3dee6bb9b": {
+      "SANs": [
+        "continuum-etcd-client",
+        "workload-glm-5-3-flash"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-8bdb2a/workload-glm-5-3-flash"
+    },
+    "7b32b2af9913e27f070006461137a87c377c0a806751fd92d217528fc2829e69": {
+      "SANs": [
+        "continuum-etcd-client",
+        "workload-whisper-qwen3-voxtral"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-8bdb2a/workload-whisper-qwen3-voxtral"
+    },
+    "809e32726ae019cc74df3efcb478412e4c0eeecf30237156c4331d9ab63c8292": {
+      "SANs": [
+        "root",
+        "secret-service",
+        "secret-service-internal.continuum-8bdb2a.svc.cluster.local",
+        "*.secret-service-headless.continuum-8bdb2a.svc.cluster.local"
+      ],
+      "WorkloadSecretID": "apps/v1/StatefulSet/continuum-8bdb2a/secret-service"
+    },
+    "b69708d7c7b06ba708c70fe7cfffa468dc6faea59244cba8153d94038cd83563": {
+      "SANs": [
+        "continuum-etcd-client",
+        "unstructured-api"
+      ],
+      "WorkloadSecretID": "apps/v1/Deployment/continuum-8bdb2a/unstructured-api"
+    }
+  },
+  "ReferenceValues": {
+    "snp": [
+      {
+        "Platform": "Metal-QEMU-SNP-GPU",
+        "ProductName": "Genoa",
+        "TrustedMeasurement": "8c9128b5b5b21292665970b3e7db98282ce43881b0077a7a1e914957ce4452798a623e954fa94e866a8edd049b68b872",
+        "APEIP": "0080b004",
+        "MinimumTCB": {
+          "BootloaderVersion": 12,
+          "TEEVersion": 0,
+          "SNPVersion": 30,
+          "MicrocodeVersion": 91
+        },
+        "GuestPolicy": {
+          "ABIMinor": 58,
+          "ABIMajor": 1,
+          "SMT": false,
+          "MigrateMA": false,
+          "Debug": false,
+          "SingleSocket": true,
+          "CXLAllowed": false,
+          "MemAES256XTS": true,
+          "RAPLDis": false,
+          "CipherTextHidingDRAM": false,
+          "PageSwapDisable": true
+        },
+        "PlatformInfo": {
+          "SMTEnabled": false,
+          "ECCEnabled": true,
+          "AliasCheckComplete": true
+        },
+        "MinimumMitigationVector": 1023,
+        "AllowedChipIDs": [
+          "06B3977C15C8E92E9897EBC3A0BE1E6EF6E2E70F9B57A327854F8E735A608EC1E528821C2FA770E0DD175CFD421E492C45A164457C4C669674B695368C08D36D",
+          "11495177E7796396BC5E4B8F239727AE12D8E8B0A7C2D3866D14ADC385D931DB6EC9AC27810CF8B8593E6C278C16DEA882036ABBF6820BC4EBF10E9A8F44FBF9",
+          "1886AFB73CF8656295B87CC64457DF576C43F95F00B713B7F79F88239582CF423EFD9023E211AFEC216696078D30F39D13149699F184B4B30411F91FAF3F0D86",
+          "5050718946CB028EAB9D7BB648468B4807F25229C3EE639B70F1D80251EF19CC18D3E47A991178A1A841112461D297E522F4E9C166EB20E612AB35F60E29FB1C"
+        ]
+      }
+    ],
+    "tdx": [
+      {
+        "Platform": "Metal-QEMU-TDX-GPU",
+        "MinTCBEvaluationDataNumber": 21,
+        "MrTd": "30d33f01b74fcf106dfa0d34f49fdc59dcdff6a03c36ed9ba23409303fd09d45b58e0e166d60088506475d7396284502",
+        "MrSeam": "ab62561a173acbd18ee50ff37750db44184c6cf5e886df74247cc575e163b04c34b9e18374757c235affa614d4127f6b",
+        "Rtmrs": [
+          "3a57ae743d61d8431a9996cfeb262ee920de9072295e53352959b96c6dee54b46bf251291efb428de418a571d11a5244",
+          "2eb682e6c16bf74b4de2bbb859b1a975dadbbac3d5867230ca8e975847b5c9f702cb6843737bdbd51d67d4c65c5e9f5f",
+          "983b7f4269c51d8b0860c1786eae91ba64176ad1c25899f08e556c0677fc0bb04f3ca4490c616febdf53c313c7dd3b0b",
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "Xfam": "e702060000000000",
+        "AllowedPIIDs": [
+          "0c47f6f7587ddb0cfbb0fed9e4537ea7",
+          "6454aa54f4f7490d2b946b6a3c20742c",
+          "8aa932ac20e69d905aa0a5deb1666ab7"
+        ],
+        "MemoryIntegrity": false,
+        "SMTDisabled": false,
+        "StaticPlatform": false
+      },
+      {
+        "Platform": "Metal-QEMU-TDX-GPU",
+        "MinTCBEvaluationDataNumber": 21,
+        "MrTd": "30d33f01b74fcf106dfa0d34f49fdc59dcdff6a03c36ed9ba23409303fd09d45b58e0e166d60088506475d7396284502",
+        "MrSeam": "eddfa0c1750b39ba6c9b039c579a5039baea307f8290fc5e3636d70e6001749dc95a368b9d8a9c50c84d1c22b5642d3c",
+        "Rtmrs": [
+          "3a57ae743d61d8431a9996cfeb262ee920de9072295e53352959b96c6dee54b46bf251291efb428de418a571d11a5244",
+          "2eb682e6c16bf74b4de2bbb859b1a975dadbbac3d5867230ca8e975847b5c9f702cb6843737bdbd51d67d4c65c5e9f5f",
+          "983b7f4269c51d8b0860c1786eae91ba64176ad1c25899f08e556c0677fc0bb04f3ca4490c616febdf53c313c7dd3b0b",
+          "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "Xfam": "e702060000000000",
+        "AllowedPIIDs": [
+          "a524f8dfc71f20037064ff88d5a9528f"
+        ],
+        "MemoryIntegrity": false,
+        "SMTDisabled": false,
+        "StaticPlatform": false
+      }
+    ]
+  },
+  "SeedshareOwnerPubKeys": [
+    "3082020a0282020100ee81502299bd78cf4aeec57bafb4dae5dbcc3dac69f93aaf1bf96dd4a120d262df5df390d19da849769815b21ba1ae28dd6ee115dcdbcfffc57c0601a3163ff4afeffed767a4edfa4430e07c36efc815877689589a53e4a4579b68eaf2c5ab5151f1c3b03997f82373840d845907eebb255ce83b04b447a0175e5dc5eff0bcd3d6665166cc374f52f4058394b002c28723b7628adae82c0b71c1751e7ae6113e21c476df15edfdf57154a438320841f9da83f84bec21ea7a00fa35284919dc28aadd876d6d0e91e9a1a4eabf22b3a30f5f43a7f3745792a41c4d77d6a741082940293c8005afdfc4f269df7a7f284adfa220463bf4ccde8915d1f201c4b65c8519af7d96aaae5cf2e574c8f97627267bf2b7605bc4e42e26c4a9103721dbfc17b52cd676a7ea1b0e10dc417d660fb3459ab3a3d39601c914b3b93b0182e2d38db07ad898a366998f9cbfdcf6b6d2aeafe0c276971adc8d6e6c16b5804d26c5ec82fb723b4f723953f8ef0d25642e19a4eb7b7ad41267c0e6eb03a974f0c040063c5526d0f901f39c1964f574429b912f0e0513818ea20c65fa2b1a4f7cbf9d07ff692a91d39a7fae4ed017f26b41b7813891ba9a04911c94e23e1dddbfb758ff37fe52723c039b0ef9c010248ea34e8f96e96913a862b455c16e59c3beaddb7f33e708178dcede5d4bc685fd49aed180c9cdc7b8b04c2ef695a7ad1833dbe2b90203010001"
+  ]
+}
