@@ -1,0 +1,241 @@
+{
+  "captured_at": "2026-12-26T18:04:49Z",
+  "checks": {
+    "attested_serving_enforced": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "backend_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "catalog_nonempty": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "catalog_serves": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "client_nonce_supported": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "code_measurement_reproducible": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "compose_hash_committed": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "event_log_replayed": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gateway_reference_audited": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gpu_attested": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "hardware_signature_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "hpke_pubkey_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "key_derives_to_address": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "measurement_matches_release": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "nonce_bound": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "os_image_archive_declares_production": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "prod_os_image": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "release_provenance_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "report_data_binds_key": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "runtime_config_fully_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "serving_code_attested": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "sessions_publish_evidence_digests": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tcb_current": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tdx_verified": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "tee_boot_config": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tee_debug_disabled": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tee_hardware_config": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tls_pubkey_pinned": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    }
+  },
+  "evidence": {
+    "adapter_report": {
+      "attestation_type": "chutes-tee",
+      "details": {
+        "fleet": [
+          {
+            "advisory_ids": [],
+            "gpu_attested": false,
+            "gpu_reason": null,
+            "instance_id": "d00c2416-4ded-431b-9784-15cc5b93bd5a",
+            "matched_rows": [
+              {
+                "expected_gpus": [
+                  "h200"
+                ],
+                "fingerprint": "44b568b6d16d07520c7a29cd489fe0df89765986ea255a27498f7c7c6b62306e",
+                "gpu_count": 8,
+                "mrtd": "261CE538B435E2D0E85FC97E254BC99154C507B7A8E13D59B69F8532384F1D0BFAADFDDF3FCCC6E0A411203840BBEE8D",
+                "name": "8xh200 [10.2.1, numa-124c-1128g-nvsw-node1]",
+                "version": "1.6.2"
+              }
+            ],
+            "mrtd": "261ce538b435e2d0e85fc97e254bc99154c507b7a8e13d59b69f8532384f1d0bfaadfddf3fccc6e0a411203840bbee8d",
+            "no_match_reason": null,
+            "outcome": "rejected",
+            "reason": "report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]",
+            "rtmr0": "58c724a0130b15a706cad280220c6ebd30147c4573380bc7da1a499db516ad8a18e54016a12edde32824c33ac3364cc3",
+            "rtmr1": "d715721abacf639b21cdbebc48eec7872b0969938c40d542c005a964aa8ed4a1efa7ed88326413c2158a45758ec30c54",
+            "rtmr2": "118969d210afebb40eb2cc46147e204a3f6dd441abc95a22225bf57c06807b84aa5ab95f3afafc7ebc982a4e7d33b0b7",
+            "rtmr3": "b4882bb2531ff7f6a7834b7b8b2868c6d6871e638bb7be0564f7cd3b52b6ed3feb6e5dc0c62f36d10739879d98ba0e9f",
+            "tcb_status": "UpToDate"
+          }
+        ],
+        "fleet_all_instances_pass": false,
+        "fleet_size": 1,
+        "fleet_size_semantics": "count of instances listed by /e2e/instances at verification time; the response carries no pagination or total-fleet field, so a listing cap cannot be ruled out from the response alone",
+        "golden_publication": {
+          "canonical_json_sha256": "0a9fe1a3ed0bf34d372fa860b1e897937875200daafde3503dca71fde520f5f0",
+          "captured_at": "2026-12-26T18:04:32Z",
+          "rows": 132,
+          "url": "https://api.chutes.ai/servers/tee/measurements"
+        },
+        "golden_set_sha256": "0a9fe1a3ed0bf34d372fa860b1e897937875200daafde3503dca71fde520f5f0",
+        "gpu_evidence_count": 8,
+        "instance_id": "d00c2416-4ded-431b-9784-15cc5b93bd5a",
+        "mrtd": "261ce538b435e2d0e85fc97e254bc99154c507b7a8e13d59b69f8532384f1d0bfaadfddf3fccc6e0a411203840bbee8d",
+        "raw_evidence_ref": "observations/evidence/sha256/f280d92ba01d9849b44ec2853b1ed60e667596e5933e7ea9906816dbdf0df05f.json",
+        "raw_evidence_sha256": "f280d92ba01d9849b44ec2853b1ed60e667596e5933e7ea9906816dbdf0df05f",
+        "shape": "chutes-tee",
+        "verification_reason": "instance(s) failed appraisal or evidence unavailable \u2014 d00c2416-4ded-431b-9784-15cc5b93bd5a: report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]",
+        "verification_status": "rejected"
+      },
+      "error": null,
+      "latency_s": 17.36,
+      "model": "DeepSeek-V3.2-TEE",
+      "provider": "chutes",
+      "scorecard": {
+        "attested_serving_enforced": null,
+        "backend_attested": null,
+        "catalog_nonempty": null,
+        "catalog_serves": null,
+        "client_nonce_supported": null,
+        "code_measurement_reproducible": null,
+        "compose_hash_committed": null,
+        "event_log_replayed": null,
+        "gateway_reference_audited": null,
+        "gpu_attested": false,
+        "hardware_signature_verified": null,
+        "hpke_pubkey_attested": null,
+        "key_derives_to_address": null,
+        "measurement_matches_release": null,
+        "nonce_bound": false,
+        "os_image_archive_declares_production": null,
+        "prod_os_image": null,
+        "release_provenance_verified": null,
+        "report_data_binds_key": false,
+        "runtime_config_fully_attested": null,
+        "serving_code_attested": false,
+        "sessions_publish_evidence_digests": null,
+        "tcb_current": null,
+        "tdx_verified": true,
+        "tee_boot_config": null,
+        "tee_debug_disabled": null,
+        "tee_hardware_config": null,
+        "tls_pubkey_pinned": null
+      },
+      "signing_address": "d00c2416-4ded-431b-9784-15cc5b93bd5a",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "PQWKteNZA1S7ajS94ISU9nCHV4YwhZxQgUJQNAscaLV7LoU7YoOfd0I3iQrI+7smeigAAVSsJ7mkH8eZ1DMyWmjFkQmRuXOyUlFG5vgP1UvLo1J9HOAlInfCm0xbaLkdJEmb7XY+VWKy00FB1mp/PwWNjxgzKQGl9ay9zwJGtWdSboJgFOPPUCqh0lgJexoCtqcvCIcyruJYQtaIP9dvBecCeutGl8mHtYUr8+tEJKtl0Gm6zeZpqEI1/EtygBRafYJG11wGZJK4WjcPgRUv3vEavcJ1sppHJBZCKwl2CXkI17se9lVZOXi18xYoPEIbnygqsPUbApVLD4RTzsaxuqo8O3KKbIg9j7F7D2Z2xbuECDYxBwtOSpyRs2AvK/UVsfGprXlTafdCARchzqmIl4wmwPozHHInqwAJTAvGXbkoQuSzzitAsQLKdMl4qNxJpVa0KDtS52oFIWYaH4aYxUddpnK75zDFLLMo+BpI2vYFcpoDxYA7K6EXF4dPISRej0ZRo6etljoMckGJVss5zxVHxOp/mzdsk0l35OiyJiCuySnNUGVMptyRY7RVruKYhNcwQSQvoqiNZ3AitMQR3wOWUKGKtjK0+bx1ivQAKOtUEGkPIFia5hwxR2i2JgJ7KcpvVlN+fCzKn8dVpVyRXiNB49VW1OfFszJ1mdhkyMQ322kYGoOqMKlRNMd8NVdWnqul/DPFIxGFrYJySXdzRnOVKOUURnca4NOajTrNzeWW15oF2qQXm1IdgTuWMlQL+Zaz2yen3IN4HCaqmOYg2GU8CIkZ7AR5gYwy98wSWNw35AozRMYGZGsYvEKc3bSLyaRvO6pnOCQyytAH0rkFs2MhYNZ2owxCFhxXaJs9GAaopoCA+PHOVFYj2QcQSzXDBeagLrJw7zbOawovDNh6gQqzo3UbapbPbqtgwbyKtQo5e2zFx3ck8exRN2GGbipxKnkaOUbKMcYqflu/liZKAVMZQQK7JXYvxzpLP3cLnVlHkuEp+dNEQmgU60SqgPmt9TKepbcLhyqFw/SGpvaVHDSy8KeU4ZowtbFfS6hKGEOoc1ZRWjiXBfa+sZctAwqKWgMlzlRW7oK0CVuUJ8e/29N2GJa+bXCaYCYk/yugAXNJzoodOQAukPwLBBABUkhYkVd8xVeJk2SMS+FL+3rFKbdFxtRKjUpcWqe/Cpiud1M3cSYW56wwBIENxZwmg/XBmke8UUwPzSO1OxpZTbcVk8RWYdqTrBuQKMiz/hGa4wZK+2M4bGYvC5a7+dA457M/Z9aPXew+P2dfx6y/MSO45EOFVdcmPgnLUGZuhhJd8Ypu7ggodGszN7g+35Ul09c6yGcL3rhbWaoBfJiHVKJrDYelZ9IdNoh34dCzyHog4BhvjNOJtbqKKZxrmxyRNBGRxOkInXyhF6qM+hKVeXO7JENZrpyMgttQSuG8YzWv1ponjTOX97GnwBt/aVdVW/k+CQd0ImQjRzoGzCKnwHVxF3gD9QuQBifBSae26nmPVcAUrBIweuQ1N1HMtMGTl6UDLbgyaOR+FGj62EdazRGSBju6bUZ7nbKT4v3uS9sYsUo=",
+      "valid": false,
+      "verified_at": "2026-12-26T18:04:49Z"
+    },
+    "adapter_report_ref": null,
+    "adapter_report_sha256": "6c274f0832bef931e688fd00f96799d2c9514cbf8fd6bce8a0ec4359b54e8f62",
+    "raw_evidence_ref": "observations/evidence/sha256/f280d92ba01d9849b44ec2853b1ed60e667596e5933e7ea9906816dbdf0df05f.json",
+    "raw_evidence_sha256": "f280d92ba01d9849b44ec2853b1ed60e667596e5933e7ea9906816dbdf0df05f",
+    "raw_evidence_status": "stored_separately",
+    "stored_report_sha256": "ea75b640a655089bf5987468878058b52d010e75ff30e631641846740ab798a9"
+  },
+  "identities": [
+    {
+      "component_id": "chutes/instance",
+      "kind": "mrtd",
+      "model_scope": "DeepSeek-V3.2-TEE",
+      "value": "261ce538b435e2d0e85fc97e254bc99154c507b7a8e13d59b69f8532384f1d0bfaadfddf3fccc6e0a411203840bbee8d"
+    }
+  ],
+  "identity_trust": "untrusted_report",
+  "instance_id": "d00c2416-4ded-431b-9784-15cc5b93bd5a",
+  "legacy": false,
+  "model": "DeepSeek-V3.2-TEE",
+  "observation_id": "20261226T180414.927125Z-2dc02ff24bf2/a0b09435b8e2f51056367ab9",
+  "observer": "daily-probe",
+  "outcome": "rejected",
+  "policy_revision": "unknown",
+  "provider": "chutes",
+  "reason": "unspecified",
+  "reason_detail": "instance(s) failed appraisal or evidence unavailable \u2014 d00c2416-4ded-431b-9784-15cc5b93bd5a: report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]",
+  "route_id": "chutes/DeepSeek-V3.2-TEE",
+  "run_id": "20261226T180414.927125Z-2dc02ff24bf2",
+  "schema_version": "1",
+  "source_snapshot": null,
+  "verification_scope": "current_adapter_result",
+  "verifier_revision": "b2847251b98a2d05c0dabd38f728fa40061ee595a503dab1c0d64f72ee745667"
+}
