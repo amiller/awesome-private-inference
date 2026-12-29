@@ -1,0 +1,357 @@
+{
+  "captured_at": "2026-12-29T20:52:00Z",
+  "checks": {
+    "attested_serving_enforced": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "backend_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "catalog_nonempty": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "catalog_serves": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "client_nonce_supported": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "code_measurement_reproducible": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "compose_hash_committed": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "event_log_replayed": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gateway_reference_audited": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "gpu_attested": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "hardware_signature_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "hpke_pubkey_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "key_derives_to_address": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "measurement_matches_release": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "nonce_bound": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "os_image_archive_declares_production": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "prod_os_image": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "release_provenance_verified": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "report_data_binds_key": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "runtime_config_fully_attested": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "serving_code_attested": {
+      "outcome": "rejected",
+      "reason": "adapter_claim"
+    },
+    "sessions_publish_evidence_digests": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tcb_current": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tdx_verified": {
+      "outcome": "verified",
+      "reason": "adapter_claim"
+    },
+    "tee_boot_config": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tee_debug_disabled": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tee_hardware_config": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    },
+    "tls_pubkey_pinned": {
+      "outcome": "not_checked",
+      "reason": "adapter_not_evaluated"
+    }
+  },
+  "evidence": {
+    "adapter_report": {
+      "attestation_type": "chutes-tee",
+      "details": {
+        "fleet": [
+          {
+            "advisory_ids": null,
+            "gpu_attested": null,
+            "gpu_reason": null,
+            "instance_id": "75ad90db-9262-4178-b1e1-77352582f146",
+            "matched_rows": null,
+            "mrtd": null,
+            "no_match_reason": null,
+            "outcome": "unavailable",
+            "reason": "ReadTimeout: HTTPSConnectionPool(host='api.chutes.ai', port=443): Read timed out. (read timeout=90)",
+            "rtmr0": null,
+            "rtmr1": null,
+            "rtmr2": null,
+            "rtmr3": null,
+            "tcb_status": null
+          },
+          {
+            "advisory_ids": [],
+            "gpu_attested": false,
+            "gpu_reason": null,
+            "instance_id": "2f39e968-48fc-45df-b01b-923322dd6bb3",
+            "matched_rows": [
+              {
+                "expected_gpus": [
+                  "h200"
+                ],
+                "fingerprint": "5cc3777496109c1c989989a4ab8b2034b1f9e7bafa647632d26b29e9fb3429de",
+                "gpu_count": 8,
+                "mrtd": "261CE538B435E2D0E85FC97E254BC99154C507B7A8E13D59B69F8532384F1D0BFAADFDDF3FCCC6E0A411203840BBEE8D",
+                "name": "8xh200 [10.2.1, numa-188c-1128g-nvsw-node1]",
+                "version": "1.6.0"
+              },
+              {
+                "expected_gpus": [
+                  "h200"
+                ],
+                "fingerprint": "96441690f18f413c47ab190b94f3f0bba61345750f5cb5811659ef6abcdc482c",
+                "gpu_count": 8,
+                "mrtd": "261CE538B435E2D0E85FC97E254BC99154C507B7A8E13D59B69F8532384F1D0BFAADFDDF3FCCC6E0A411203840BBEE8D",
+                "name": "8xh200 [10.2.1, numa-188c-1128g-nvsw-node1]",
+                "version": "1.6.0"
+              }
+            ],
+            "mrtd": "261ce538b435e2d0e85fc97e254bc99154c507b7a8e13d59b69f8532384f1d0bfaadfddf3fccc6e0a411203840bbee8d",
+            "no_match_reason": null,
+            "outcome": "rejected",
+            "reason": "report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]",
+            "rtmr0": "e1df7202f45ca19ae8ca7f07567604651d7dfaea25b907ac2880ae028cd986113413ce213f9ed56a7d28682b8dbe75b4",
+            "rtmr1": "d715721abacf639b21cdbebc48eec7872b0969938c40d542c005a964aa8ed4a1efa7ed88326413c2158a45758ec30c54",
+            "rtmr2": "bf258939c66258bd1f3174da42ca6fe306fa392864da1f95ab3f0efa444b2f3e28b253e5f5edcce3026104e458929431",
+            "rtmr3": "6656c2baad6ae4191f0cd49449da57c9eb1dd1247a7b2c405b6a749cd05bc90fd8ed2fd64e6d7c591cc8011582101431",
+            "tcb_status": "UpToDate"
+          },
+          {
+            "advisory_ids": [],
+            "gpu_attested": false,
+            "gpu_reason": null,
+            "instance_id": "cb2df0dc-26c7-4b08-801f-00a59f1216ce",
+            "matched_rows": [
+              {
+                "expected_gpus": [
+                  "h200"
+                ],
+                "fingerprint": "5cc3777496109c1c989989a4ab8b2034b1f9e7bafa647632d26b29e9fb3429de",
+                "gpu_count": 8,
+                "mrtd": "261CE538B435E2D0E85FC97E254BC99154C507B7A8E13D59B69F8532384F1D0BFAADFDDF3FCCC6E0A411203840BBEE8D",
+                "name": "8xh200 [10.2.1, numa-188c-1128g-nvsw-node1]",
+                "version": "1.6.1"
+              },
+              {
+                "expected_gpus": [
+                  "h200"
+                ],
+                "fingerprint": "96441690f18f413c47ab190b94f3f0bba61345750f5cb5811659ef6abcdc482c",
+                "gpu_count": 8,
+                "mrtd": "261CE538B435E2D0E85FC97E254BC99154C507B7A8E13D59B69F8532384F1D0BFAADFDDF3FCCC6E0A411203840BBEE8D",
+                "name": "8xh200 [10.2.1, numa-188c-1128g-nvsw-node1]",
+                "version": "1.6.1"
+              }
+            ],
+            "mrtd": "261ce538b435e2d0e85fc97e254bc99154c507b7a8e13d59b69f8532384f1d0bfaadfddf3fccc6e0a411203840bbee8d",
+            "no_match_reason": null,
+            "outcome": "rejected",
+            "reason": "report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]",
+            "rtmr0": "e1df7202f45ca19ae8ca7f07567604651d7dfaea25b907ac2880ae028cd986113413ce213f9ed56a7d28682b8dbe75b4",
+            "rtmr1": "d715721abacf639b21cdbebc48eec7872b0969938c40d542c005a964aa8ed4a1efa7ed88326413c2158a45758ec30c54",
+            "rtmr2": "2ffd2cb173ce25b71f940eafc0eff4bfd7dbc9ec9a97b4e5bfa804b2261977afad8857d94eecf7f2d6589d6d7349b8e9",
+            "rtmr3": "5d0daee83876c6e9028ae83e47c2941d23591c6f9d8c2ea7a4f5fe2b47e76cfd7275edce9b7de53cb3c21bef0913b7d7",
+            "tcb_status": "UpToDate"
+          },
+          {
+            "advisory_ids": [],
+            "gpu_attested": false,
+            "gpu_reason": null,
+            "instance_id": "74fd3ae4-6b84-4cb6-9a9c-001bf211edc6",
+            "matched_rows": [
+              {
+                "expected_gpus": [
+                  "h200"
+                ],
+                "fingerprint": "5cc3777496109c1c989989a4ab8b2034b1f9e7bafa647632d26b29e9fb3429de",
+                "gpu_count": 8,
+                "mrtd": "261CE538B435E2D0E85FC97E254BC99154C507B7A8E13D59B69F8532384F1D0BFAADFDDF3FCCC6E0A411203840BBEE8D",
+                "name": "8xh200 [10.2.1, numa-188c-1128g-nvsw-node1]",
+                "version": "1.6.0"
+              },
+              {
+                "expected_gpus": [
+                  "h200"
+                ],
+                "fingerprint": "96441690f18f413c47ab190b94f3f0bba61345750f5cb5811659ef6abcdc482c",
+                "gpu_count": 8,
+                "mrtd": "261CE538B435E2D0E85FC97E254BC99154C507B7A8E13D59B69F8532384F1D0BFAADFDDF3FCCC6E0A411203840BBEE8D",
+                "name": "8xh200 [10.2.1, numa-188c-1128g-nvsw-node1]",
+                "version": "1.6.0"
+              }
+            ],
+            "mrtd": "261ce538b435e2d0e85fc97e254bc99154c507b7a8e13d59b69f8532384f1d0bfaadfddf3fccc6e0a411203840bbee8d",
+            "no_match_reason": null,
+            "outcome": "rejected",
+            "reason": "report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]",
+            "rtmr0": "e1df7202f45ca19ae8ca7f07567604651d7dfaea25b907ac2880ae028cd986113413ce213f9ed56a7d28682b8dbe75b4",
+            "rtmr1": "d715721abacf639b21cdbebc48eec7872b0969938c40d542c005a964aa8ed4a1efa7ed88326413c2158a45758ec30c54",
+            "rtmr2": "bf258939c66258bd1f3174da42ca6fe306fa392864da1f95ab3f0efa444b2f3e28b253e5f5edcce3026104e458929431",
+            "rtmr3": "6656c2baad6ae4191f0cd49449da57c9eb1dd1247a7b2c405b6a749cd05bc90fd8ed2fd64e6d7c591cc8011582101431",
+            "tcb_status": "UpToDate"
+          },
+          {
+            "advisory_ids": null,
+            "gpu_attested": null,
+            "gpu_reason": null,
+            "instance_id": "79079bda-12a0-4812-84cb-d9840c295853",
+            "matched_rows": null,
+            "mrtd": null,
+            "no_match_reason": null,
+            "outcome": "unavailable",
+            "reason": "ReadTimeout: HTTPSConnectionPool(host='api.chutes.ai', port=443): Read timed out. (read timeout=90)",
+            "rtmr0": null,
+            "rtmr1": null,
+            "rtmr2": null,
+            "rtmr3": null,
+            "tcb_status": null
+          }
+        ],
+        "fleet_all_instances_pass": false,
+        "fleet_size": 5,
+        "fleet_size_semantics": "count of instances listed by /e2e/instances at verification time; the response carries no pagination or total-fleet field, so a listing cap cannot be ruled out from the response alone",
+        "golden_publication": {
+          "canonical_json_sha256": "0a9fe1a3ed0bf34d372fa860b1e897937875200daafde3503dca71fde520f5f0",
+          "captured_at": "2026-12-29T20:46:54Z",
+          "rows": 132,
+          "url": "https://api.chutes.ai/servers/tee/measurements"
+        },
+        "golden_set_sha256": "0a9fe1a3ed0bf34d372fa860b1e897937875200daafde3503dca71fde520f5f0",
+        "gpu_evidence_count": 0,
+        "instance_id": "75ad90db-9262-4178-b1e1-77352582f146",
+        "mrtd": "261ce538b435e2d0e85fc97e254bc99154c507b7a8e13d59b69f8532384f1d0bfaadfddf3fccc6e0a411203840bbee8d",
+        "raw_evidence_ref": "observations/evidence/sha256/e50a847882b8709b0b8aba76286e61b9e93bfcdc969d937cd004157d54976dd1.json",
+        "raw_evidence_sha256": "e50a847882b8709b0b8aba76286e61b9e93bfcdc969d937cd004157d54976dd1",
+        "shape": "chutes-tee",
+        "verification_reason": "instance(s) failed appraisal or evidence unavailable \u2014 75ad90db-9262-4178-b1e1-77352582f146: ReadTimeout: HTTPSConnectionPool(host='api.chutes.ai', port=443): Read timed out. (read timeout=90); 2f39e968-48fc-45df-b01b-923322dd6bb3: report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]; cb2df0dc-26c7-4b08-801f-00a59f1216ce: report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]; 74fd3ae4-6b84-4cb6-9a9c-001bf211edc6: report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]; 79079bda-12a0-4812-84cb-d9840c295853: ReadTimeout: HTTPSConnectionPool(host='api.chutes.ai', port=443): Read timed out. (read timeout=90)",
+        "verification_status": "rejected"
+      },
+      "error": null,
+      "latency_s": 306.47,
+      "model": "GLM-5.1-TEE",
+      "provider": "chutes",
+      "scorecard": {
+        "attested_serving_enforced": null,
+        "backend_attested": null,
+        "catalog_nonempty": null,
+        "catalog_serves": null,
+        "client_nonce_supported": null,
+        "code_measurement_reproducible": null,
+        "compose_hash_committed": null,
+        "event_log_replayed": null,
+        "gateway_reference_audited": null,
+        "gpu_attested": false,
+        "hardware_signature_verified": null,
+        "hpke_pubkey_attested": null,
+        "key_derives_to_address": null,
+        "measurement_matches_release": null,
+        "nonce_bound": false,
+        "os_image_archive_declares_production": null,
+        "prod_os_image": null,
+        "release_provenance_verified": null,
+        "report_data_binds_key": false,
+        "runtime_config_fully_attested": null,
+        "serving_code_attested": false,
+        "sessions_publish_evidence_digests": null,
+        "tcb_current": null,
+        "tdx_verified": true,
+        "tee_boot_config": null,
+        "tee_debug_disabled": null,
+        "tee_hardware_config": null,
+        "tls_pubkey_pinned": null
+      },
+      "signing_address": "75ad90db-9262-4178-b1e1-77352582f146",
+      "signing_algo": "ecdsa",
+      "signing_public_key": "GNk7T8hh50kNUrE6XUJMDbhXFnEcC+hufsqFPvt9VaUywxSV+jOt6AZPlEKMJ6vBglcpJQM5Hsmk3WQx6PLG00Gahjw6SJYQsSaWSvXJGNHGMVtuRKIdHjPGLfjHF/tapIA9UwGhgOpI8JgFhncIG4zGqdVXV6w8OSPO76N5q6y+B3E4GrwFRMjP/egPtilvRrSUOCy4sTELkctfYophDUwi+1o6+7FQHcKbb0UVoTjAyFUYdKKZB9B9O6gftulLogx882DPMkC96kkTBPumOekipjYvVIHIMXggeRCywIo5NNqiqPTEEPseziaRHJSPcEfKGnxPDKJDrTdZJxwhjzgOIRIaFmWichWos/EZOGJRRLU4IUmgC5FgOGw7HTk0yuUcsEKnO8cjfUiXYdVDq8a2oocBhEEC1xwXzpStU3JLEozOnQwpPDsjnQhhD+SO/FgrmTsyEsc/8OXA51pfSGiI/qayOFgdYWJ/FeIBpPBQB2BeA9Aq2SdVJlUGXKnKaSNMHbjObLWO/6a7qNg2A/RmUFyhXdRkWnUgP9eLoGyksEVsTagZG6E4gFeKLtmzyIYqK6qvBXKMCBOqxRKkY5GlRZLDDYpzxLhyr8vDpkHPn3QjfUNgw6RuBPrPQirMOyJBiHuJh1EuQ+kVAVkwO4EYBlKfRfUm1jh550x37soo8wBIiXzC4+Q2SkFCLeK1tTcexSLMcqoEC0cqB/rLMJChFDpFByMjaHKNv/hBNoUdNFUHWGkw6nCBY5YAc5gr9DPJwcoYYfbAhGAshxcVhdYhnWcsYpQTl+A+mSAT6jN4fZVaAVxOZuG9+WW87Ciig3tPBZmVhECjnGc6eANNt4inX7kNz9EyM+RtW0Ojc0OAvoafn3OAw1KvOFRglZR81zNRZOOziMlNncwM6/PNp7dEOzQs2jG0rnlPn7kp9jWfdoyiGmUzmWRpUCWC/zUGoqvInsWUyNa1XskI87JmOCZQzBe89IyyxaC+7jUeThG6mxJUSklOm6dfe0YDImUymHqDQNqYYJI0GDdoJsVzcMwo2pit+Ve75lWoaqO4OVTGLTK/4ZSZ/1ag2+KFwggS8OgiqoaIuRUtyJa5t5Qr8XYUQ1lw5ONivxs8YbCNSDADqXCSFEmJmnicw6q272VsguMmfNm7Ucd9akR90Nh51ldd2ogGIPR4x0Q76OGNc6HIVBVZYNRjOCYvUjlFqaVcR8CAWyqbCjJj0wu16uHDaxUHYvqMsFBRCSsMcQyNmXEudvAG6gpBv5t3mKUG+og8ZDSMhflPrYoX65tSxwmKCSWenOgo5GBVZBKnbcU2Aflk91rLb/lwmberXWYmtBK7uDM1yrnC7LiGAqOvWJFLTgMHeOiJqlCF9AAe0ow/MFUvHNfJcFXNDANkfklJfCd0xje/giYxzydhLEt5PyUpxeB56UtUNqFGA/oIOjSJOSprlbMyLAJvqtFd8cNIfCAtj1GrosO/NCQ1G6BmeYixAmuOfbay2YHOqRqQ0oaFbAwUsfhHDHofCSnBBixlJVuw1CbSOl8q/RKYGGZb5YKU/tIQ7441HO4dM6BbISGNPfM=",
+      "valid": false,
+      "verified_at": "2026-12-29T20:52:00Z"
+    },
+    "adapter_report_ref": null,
+    "adapter_report_sha256": "0c8eeb67f3a4fd88258999a878b6f464626eaf19d16c127053cd931fc0e12610",
+    "raw_evidence_ref": "observations/evidence/sha256/e50a847882b8709b0b8aba76286e61b9e93bfcdc969d937cd004157d54976dd1.json",
+    "raw_evidence_sha256": "e50a847882b8709b0b8aba76286e61b9e93bfcdc969d937cd004157d54976dd1",
+    "raw_evidence_status": "stored_separately",
+    "stored_report_sha256": "a144588cfd570e6a63eccef06ae67f1a873978d5633810012188d1aa755fc56e"
+  },
+  "identities": [
+    {
+      "component_id": "chutes/instance",
+      "kind": "mrtd",
+      "model_scope": "GLM-5.1-TEE",
+      "value": "261ce538b435e2d0e85fc97e254bc99154c507b7a8e13d59b69f8532384f1d0bfaadfddf3fccc6e0a411203840bbee8d"
+    }
+  ],
+  "identity_trust": "untrusted_report",
+  "instance_id": "75ad90db-9262-4178-b1e1-77352582f146",
+  "legacy": false,
+  "model": "GLM-5.1-TEE",
+  "observation_id": "20261229T204638.936316Z-70891f713298/b235d29e0611a47a6545e128",
+  "observer": "daily-probe",
+  "outcome": "rejected",
+  "policy_revision": "unknown",
+  "provider": "chutes",
+  "reason": "unspecified",
+  "reason_detail": "instance(s) failed appraisal or evidence unavailable \u2014 75ad90db-9262-4178-b1e1-77352582f146: ReadTimeout: HTTPSConnectionPool(host='api.chutes.ai', port=443): Read timed out. (read timeout=90); 2f39e968-48fc-45df-b01b-923322dd6bb3: report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]; cb2df0dc-26c7-4b08-801f-00a59f1216ce: report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]; 74fd3ae4-6b84-4cb6-9a9c-001bf211edc6: report_data_binds_key=False; gpu_appraisal_rejected: gpu_evidence_nonce_not_bound_to_td_report_data: item[0],item[1],item[2],item[3],item[4],item[5],item[6],item[7]; 79079bda-12a0-4812-84cb-d9840c295853: ReadTimeout: HTTPSConnectionPool(host='api.chutes.ai', port=443): Read timed out. (read timeout=90)",
+  "route_id": "chutes/GLM-5.1-TEE",
+  "run_id": "20261229T204638.936316Z-70891f713298",
+  "schema_version": "1",
+  "source_snapshot": null,
+  "verification_scope": "current_adapter_result",
+  "verifier_revision": "b2847251b98a2d05c0dabd38f728fa40061ee595a503dab1c0d64f72ee745667"
+}
